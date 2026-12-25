@@ -15,6 +15,7 @@ public sealed partial class Arena // 실제 경기와 모의 검수에서 같은
         if(!CanInterrupt || pauseChoice==PauseChoice.None)return; // 연속 입력으로 두 경기가 생성되는 것을 막는다.
         bool retry=pauseChoice==PauseChoice.Restart; // 설정창을 닫기 전에 요청을 기억한다.
         selectedStage=game.Stage; // 경기 선택 화면과 관계없이 현재 대전을 기준으로 삼는다.
+        ClearFlight(); // 포기 또는 재시작 시 도중에 예약한 턴 종료도 취소한다.
         game=null;drag=-1;picks.Clear();due=0; // 손패 선택과 재생 대기 상태를 정리한다.
         saveError="";screen=retry?"Battle":"Lobby"; // 포기 시 정산이나 보상 지급 없이 로비로 이동한다.
         Settings(false); // 확인하지 않은 옵션은 폐기하고 전투 또는 로비의 속도를 복원한다.

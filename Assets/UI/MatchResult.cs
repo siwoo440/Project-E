@@ -7,7 +7,7 @@ public sealed partial class Arena // 경기 정산과 이후 이동을 한 패�
         string damage=game.Delta==0?(en?"No damage":"체력 변화 없음"):(game.Delta>0?"상대":"아군")+" HP  −"+Mathf.Abs(game.Delta); // 동점인 턴을 아군 피해 0으로 표시하지 않는다.
         Art("Control/Tab",new Rect(310,459,660,48)); // 전장과 손패 사이의 안내 띠를 유지한다.
         Label(new Rect(320,462,612,40),"턴 결과   ·   "+damage,18); // 최종 정산 전에는 골드 보상을 노출하지 않는다.
-        if(Button(next,"다음 턴")){game.Next();} // 새 배치에서 첫 편성 페이지를 표시한다.
+        if(Button(next,"다음 턴"))NextWithDraw(); // 턴을 넘긴 뒤 실제로 늘어난 손패만 뒤집어 보여 준다.
     }
     void FinalSide(Rect box,string name,int hp,bool right) // 양쪽 소환사의 초상과 최종 체력을 비교한다.
     {

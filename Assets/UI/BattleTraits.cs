@@ -8,16 +8,20 @@ public sealed partial class Arena // 배치 카드나 생존 수가 바뀌어도
     {
         GUI.DrawTexture(box,Texture2D.whiteTexture,ScaleMode.StretchToFill,true,1f,color,0,radius); // 같은 모서리 곡률로 배경을 맞춘다.
     }
+    static void DrawCardBack(Rect box) // 정지한 더미와 이동 중인 카드가 같은 뒷면을 사용한다.
+    {
+        var back=ArtTexture("Cards/Back"); // 기존 카드 뒷면 텍스처를 공유한다.
+        if(back!=null)GUI.DrawTextureWithTexCoords(box,back,new Rect(.178f,.078f,.651f,.863f),true); // 원본의 투명 여백을 제외한다.
+    }
     static void Pile(bool grave,int count) // 덱과 무덤 모두 현재 수량에 따라 두께와 숫자를 구분한다.
     {
-        var r=PileRect(grave);var back=ArtTexture("Cards/Back"); // 양쪽은 같은 카드 뒷면을 쓴다.
-        var uv=new Rect(.178f,.078f,.651f,.863f); // 제공된 뒷면 원본에서 바깥쪽 빈 여백을 제외한다.
-        Color tint=GUI.color;int layers=Mathf.Min(4,Mathf.CeilToInt(count/4f)); // 네 장 단위로 최대 네 겹을 보여 준다.
+        var r=PileRect(grave);var tint=GUI.color; // 더미의 기준 좌표와 원래 색상을 보관한다.
+        int layers=Mathf.Min(4,grave?count:Mathf.CeilToInt(count/4f)); // 무덤은 두 번째 카드부터 한 장씩 쌓이는 모습을 보여 준다.
         RoundBand(new Rect(r.x-2,r.y+4,r.width+4,r.height+7),new Color(.03f,.05f,.14f,.46f),8); // 카드가 놓인 위치를 비어 있을 때도 구별한다.
         for(int i=Mathf.Max(0,layers-1);i>=0;i--) // 가장 아래쪽부터 같은 뒷면을 겹쳐 그린다.
         {
             GUI.color=count==0?new Color(.67f,.7f,.81f,.38f):i==0?Color.white:new Color(.72f,.76f,.91f); // 비어 있는 더미의 뒷면은 흐리게 남긴다.
-            if(back!=null)GUI.DrawTextureWithTexCoords(new Rect(r.x,r.y+i*3,r.width,r.height),back,uv,true); // 두 더미 모두 세로 비율을 유지한다.
+            DrawCardBack(new Rect(r.x,r.y+i*3,r.width,r.height)); // 위에 놓이는 카드의 마지막 위치를 이동 경로와 맞춘다.
         }
         GUI.color=tint; // 다음 텍스트와 프레임에는 원래 색상을 사용한다.
         string caption=grave?(prefs.English?"Grave":"무덤 더미"):(prefs.English?"Draw":"뽑을 더미"); // 놓인 위치와 이름으로 더미를 식별한다.
@@ -29,9 +33,9 @@ public sealed partial class Arena // 배치 카드나 생존 수가 바뀌어도
     void HandPiles() // 실제 손패 모델의 두 목록을 직접 읽는다.
     {
         if(Event.current.type!=EventType.Repaint)return; // 프레임을 그릴 때만 텍스처를 가져온다.
-        Pile(false,game.Hand.DrawPile.Count);Pile(true,game.Hand.Grave.Count); // 턴 전환과 무덤 재순환을 즉시 반영한다.
+        Pile(false,VisibleDrawCount);Pile(true,VisibleGraveCount); // 출발과 착지에 맞춰 카드 두께와 숫자를 같이 바꾼다.
     }
-    bool PointingAtTrait(int i)=>draft==null && drag<0 && !game.Finished && (traitProbe==i || !capturing && TraitBand(i).Contains(Event.current.mousePosition)); // 카드 드래그와 설정에서는 설명을 가린다.
+    bool PointingAtTrait(int i)=>!InFlight && draft==null && drag<0 && !game.Finished && (traitProbe==i || !capturing && TraitBand(i).Contains(Event.current.mousePosition)); // 카드 드래그와 설정에서는 설명을 가린다.
     void BattleTraits() // 문장, 편성 수량, 특징명과 두 문턱을 나란히 표시한다.
     {
         if(Event.current.type!=EventType.Repaint)return; // 입력 판정과 별도로 실제 화면에만 장식한다.

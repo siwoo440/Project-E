@@ -5,7 +5,7 @@ public sealed partial class Arena // 카드를 고르기 전에 능력과 배치
     void InspectBattle(System.Collections.Generic.List<Unit> view) // 패널이 카드를 가리지 않도록 포인터 반대편에 배치한다.
     {
         if(Event.current.type!=EventType.Repaint)return; // 레이아웃 갱신 때 포인터 대기 시간이 초기화되지 않게 한다.
-        if(draft!=null || drag>=0 || game.Locked){inspectKey="";return;} // 조작과 전투 재생 중에는 안내창을 닫는다.
+        if(InFlight || draft!=null || drag>=0 || game.Locked){inspectKey="";return;} // 조작과 전투 재생 중에는 안내창을 닫는다.
         Vector2 mouse=BattlePointer;Card c=null;Unit unit=null;string id=""; // 현재 가리키는 카드를 찾는다.
         for(int i=0;i<game.Hand.Held.Count;i++) // 손패 수에 맞춘 실제 좌표를 사용한다.
         {

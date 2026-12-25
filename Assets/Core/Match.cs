@@ -25,11 +25,23 @@ public sealed partial class Match // 한 경기 안의 배치 명령을 처리�
     public int MaxMp => System.Math.Min(10,Turn+4); // 기본 최대 마나를 계산한다.
     public Match(Hand hand){Hand=hand;Deck=hand.Held.Concat(hand.DrawPile).ToArray();} // 최초 편성 수량을 저장한다.
     public bool CanPlace(int index,int cell) => Hand.Ready && !Locked && Board.Home(cell) && index>=0 && index<Hand.Held.Count && Hand.Held[index].Cost<=Mp && !Plans.Any(u=>u.Cell==cell); // 자원과 빈칸 여부를 검사한다.
+    int OriginalSlot(int index) // 이미 전장에 올려 둔 아군까지 포함해 손패 순서를 복원한다.
+    {
+        foreach(var unit in Plans.Where(a=>!a.Enemy).OrderBy(a=>a.Slot))if(unit.Slot<=index)index++; // 앞서 비운 자리를 순서대로 센다.
+        return index; // 같은 카드가 여러 장이어도 위치로 구분한다.
+    }
+    public bool Discard(int index) // 배치와 취소 사이에 카드가 빠져도 원래 손패 순서를 지킨다.
+    {
+        if(Locked || !Hand.Discard(index))return false; // 실패한 버리기는 위치를 변경하지 않는다.
+        int removed=OriginalSlot(index); // 버린 카드를 기준으로 취소할 위치를 보정한다.
+        foreach(var unit in Plans)if(!unit.Enemy && unit.Slot>removed)unit.Slot--; // 오른쪽의 아군만 한 칸씩 당긴다.
+        return true; // 실제로 이동한 한 장만 연출에 넘긴다.
+    }
     public bool Place(int index,int cell) // 합법적인 배치만 예약한다.
     {
         if(!CanPlace(index,cell)) return false; // 비용을 변경하기 전에 검사한다.
         var card=Hand.Held[index]; Mp-=card.Cost; Hand.Held.RemoveAt(index); // 비용과 손패를 차감한다.
-        foreach(var earlier in Plans.Where(a=>!a.Enemy).OrderBy(a=>a.Slot)) if(earlier.Slot<=index) index++; // 빠진 카드도 포함한 원래 손패 위치를 구한다.
+        index=OriginalSlot(index); // 재배치와 버리기에서 같은 순서 기준을 사용한다.
         Plans.Add(new Unit(card,cell){Slot=index,PlanId=++nextPlanId}); return true; // 취소할 위치를 기억한다.
     }
     public Unit SourceOf(Unit shown) => shown==null || shown.Enemy?null:Plans.Find(u=>!u.Enemy && u.PlanId==shown.PlanId); // 화면에 표시된 아군의 원래 배치 명령을 찾는다.

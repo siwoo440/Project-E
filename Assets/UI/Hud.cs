@@ -20,7 +20,7 @@ public sealed partial class Arena // 게임 상태별로 안내를 전환한다.
     }
     void BattleKeys() // 손패와 무덤 더미의 오른쪽 여백에 조작 안내를 배치한다.
     {
-        bool en=prefs.English,held=game.Hand.Held.Count>0; // 언어와 손패에 따라 안내를 바꾼다.
+        bool en=prefs.English,held=!InFlight && game.Hand.Held.Count>0; // 언어와 손패에 따라 안내를 바꾼다.
         RoundBand(new Rect(1149,477,126,111),new Color(.79f,.63f,.33f,.92f),10); // 턴 종료 버튼과 어울리는 얇은 금빛 테두리를 만든다.
         RoundBand(new Rect(1150,478,124,109),new Color(.036f,.076f,.167f,.94f),9); // 배경 그림과 키 안내의 명암을 분리한다.
         KeyHint(484,"Drag",en?"Place":"배치",held); // 왼쪽 버튼으로 카드를 끌어 배치한다.
@@ -44,7 +44,7 @@ public sealed partial class Arena // 게임 상태별로 안내를 전환한다.
         RivalFace(game.Stage,new Rect(portrait.x+3,0,122,122)); // 상대의 얼굴이 일시정지 버튼과 전장 첫 행을 가리지 않게 한다.
         Nameplate(allyPanel,false,"루미"); // 왼쪽 이름표 중앙에 주인공 이름을 표시한다.
         Nameplate(enemyPanel,true,Match.Names[game.Stage-1]); // 오른쪽 이름표 중앙에 선택한 경기명을 표시한다.
-        Mark(172,68,"HP",game.AllyHp+"/10",82);Mark(276,68,"MP",game.Mp+"/"+(game.MaxMp+game.ManaBonus),88);Mark(392,68,"Deck",game.Hand.DrawPile.Count.ToString()); // 현재 마나와 다음에 뽑을 수량을 확인한다.
+        Mark(172,68,"HP",game.AllyHp+"/10",82);Mark(276,68,"MP",game.Mp+"/"+(game.MaxMp+game.ManaBonus),88);Mark(392,68,"Deck",VisibleDrawCount.ToString()); // 현재 마나와 다음에 뽑을 수량을 확인한다.
         int cost=game.Plans.Where(u=>u.Enemy).Sum(u=>u.Card.Cost); // 상대가 사용한 소환 비용을 계산한다.
         Mark(808,68,"HP",game.EnemyHp.ToString());Mark(896,68,"MP",(game.MaxMp-cost)+"/"+game.MaxMp,87); // 적의 체력과 남은 마나를 표시한다.
         Ink(new Rect(995,60,110,40),game.Enraged?"각성  ATK +1":"STAGE "+game.Stage,15); // 전열 강화 상태를 표시한다.

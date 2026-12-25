@@ -40,7 +40,7 @@ public sealed partial class Arena // 우선 순위와 교란까지 반영한 첫
     static string Square(int cell)=>Board.X(cell)+", "+Board.Y(cell); // 기획서의 열과 행을 모두 1부터 표시한다.
     void PathHint(List<Unit> view,Unit ghost) // 배치 중 아군이나 적을 가리키거나 유효한 칸에 카드를 끌 때만 표시한다.
     {
-        if(Event.current.type!=EventType.Repaint || game.Locked || draft!=null || drag>=0 && ghost==null)return; // 전투 재생, 정지, 불법 배치에서는 잘못된 예고를 생략한다.
+        if(Event.current.type!=EventType.Repaint || InFlight || game.Locked || draft!=null || drag>=0 && ghost==null)return; // 전투 재생, 정지, 불법 배치에서는 잘못된 예고를 생략한다.
         var mouse=BattlePointer;int index=-1; // 가리킨 소환수를 찾아 배치 사본의 인덱스를 구한다.
         for(int i=0;i<view.Count;i++) // 교란된 가상 배치도 칸 대신 고유 번호로 추적한다.
         {

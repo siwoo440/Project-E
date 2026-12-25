@@ -6,6 +6,7 @@ public sealed partial class Arena // 자동 행동을 시간 순서대로 재생
     {
         Soundtrack();if(draft!=null)return; // 멈춘 동안에는 전투 판정을 중단한다.
         Time.timeScale=screen=="Battle"?prefs.Rate:1f; // 시간에 따라 동작과 애니메이션이 함께 빨라진다.
+        if(!reviewFlight)AdvanceFlight(Time.deltaTime); // 시간 배율을 반영하고 정지 화면 검수에서는 수동으로 시간을 맞춘다.
         if(screen!="Battle" || game==null || !game.Locked || Time.time<due || game.Fight.Ended) return; // 대기 중에는 진행하지 않는다.
         ResolveBeat();if(game.Fight.Victim!=null)Cue("05");if(game.Fight.Ended)Cue("09"); due=Time.time+.42f; // 움직임과 타격을 구분할 간격을 둔다.
     }
