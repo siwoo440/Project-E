@@ -49,7 +49,7 @@ public sealed partial class Arena // 현재 편성한 덱과 보유 카드를 �
         bool en=prefs.English;var c=opened; // 등록된 카드만 이 화면으로 연결한다.
         Fill(new Rect(0,0,1280,720),new Color(.02f,.04f,.12f,.57f)); // 아래 카드 목록을 흐리게 한다.
         Art("Frame/Lesson",new Rect(344,39,592,643));Label(new Rect(420,77,440,54),c.Name,25); // 이름을 크게 나타낸다.
-        Art("Units/"+c.Art,new Rect(462,167,356,173),ScaleMode.ScaleToFit); // 선택한 소환수의 원화를 확인한다.
+        ArtPair(new Rect(436,155,184,184),new Rect(661,155,184,184),c.Art); // 카드 그림 옆에 같은 소환수의 전장 모습을 보여 준다.
         Ink(new Rect(418,344,366,44),c.Faction+"   ·   "+TraitName(c.Trait)+"   ·   "+CardInfo.Element(c,en),20); // 소속과 특징 및 속성을 표시한다.
         Grade(new Rect(791,347,77,37),c.Rarity); // 도감 상세 화면에 크게 표시한다.
         Ink(new Rect(405,394,470,43),"MP  "+c.Cost+"      ATK  "+c.Attack+"      HP  "+c.Hp,20); // 전투 능력치를 읽는다.

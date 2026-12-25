@@ -5,7 +5,7 @@ public sealed partial class Arena // 전투 손패의 원화와 금테를 카드
     static Rect GridCardRect(int index)=>new Rect(458+index%gridColumns*123,127+index/gridColumns*155,106,146); // 그림과 클릭 판정에 같은 영역을 쓴다.
     static void CardIllustration(Card card,Rect area) // 카드 전용 원화가 없는 소환수도 속성에 맞는 배경을 사용한다.
     {
-        if(HasCardArt(card)){Art("Cards/"+card.Art,area);return;} // 웨이브 가디언을 비롯한 손패 전용 삽화는 그대로 표시한다.
+        if(ArtTexture("Cards/"+card.Art)!=null){Art("Cards/"+card.Art,area,ScaleMode.ScaleAndCrop);return;} // 카드 전용 원화의 비율을 유지하며 테두리 내부를 채운다.
         string scene=card.ElementKo=="불"?"Fire":card.ElementKo=="물"?"Water":card.ElementKo=="풀"?"Grove":"Light"; // 프로젝트의 기존 배경 네 가지를 속성으로 구분한다.
         Art("Cards/Backdrop"+scene,area,ScaleMode.ScaleAndCrop); // 원본의 비율을 유지하면서 사각형을 가득 채운다.
         Fill(area,new Color(.025f,.045f,.13f,.20f)); // 밝은 배경과 소환수의 윤곽을 분리한다.

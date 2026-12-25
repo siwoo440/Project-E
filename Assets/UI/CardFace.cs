@@ -16,7 +16,6 @@ public sealed partial class Arena // 같은 수치와 아이콘을 여러 화면
         Art("Control/EndTurn",box);Label(new Rect(box.x,box.y+4,box.width,box.height),"턴 종료",23); // 금테 버튼을 표시한다.
         return GUI.Button(box,"",GUIStyle.none); // 배치 중에만 클릭을 전달한다.
     }
-    static bool HasCardArt(Card c)=>c.Art=="N-01" || c.Art=="N-05" || c.Art=="N-09" || c.Art=="R-08" || c.Art=="EX-01" || c.Art=="EX-02" || c.Art=="EX-03"; // 전투 손패와 편성 목록에서 같은 전용 삽화를 고른다.
     static void Face(Rect r,Card c,bool active,bool shortMp=false) // 원화와 비용 및 기본 능력치를 표시한다.
     {
         if(active){r.y-=8;Fill(new Rect(r.x-2,r.y-2,r.width+4,r.height+4),gold);} // 선택한 카드를 들어 올린다.

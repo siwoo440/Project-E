@@ -84,6 +84,7 @@ public sealed partial class Arena // 실제 게임 창의 프레임 버퍼만 �
     }
     void CaptureScreenState(string key) // 한 장면의 검색 조건과 설정이 다른 촬영에 섞이지 않게 한다.
     {
+        SelectArt(-1); // 직전 검수에서 열린 원화 패널을 정리한다.
         traitProbe=-1;saveSlot=0;slotPicker=false; // 촬영마다 처음 슬롯을 가리키고 선택 패널을 닫는다.
         profile=new Profile{Unlocked=4};selectedStage=1; // 실사용 저장을 열지 않고 새 검수 프로필을 만든다.
         draft=null;prefs=new Options();Time.timeScale=1;screen=key; // 배속과 언어를 기본값으로 되돌린다.
@@ -117,8 +118,22 @@ public sealed partial class Arena // 실제 게임 창의 프레임 버퍼만 �
         capturing=true;Application.runInBackground=true; // 창이 활성화되지 않아도 프레임을 그린다.
         yield return null; // 현재 플레이어 창의 초기화를 기다린다.
         if(Application.platform==RuntimePlatform.WindowsPlayer) EnumThreadWindows(GetCurrentThreadId(),PrepareSurface,System.IntPtr.Zero); // 본인 게임 창만 백그라운드로 유지한다.
-        while(paints<5 && Time.realtimeSinceStartup<9f) yield return null; // 실제 출력 완료를 확인한다.
-        if(paints<5){Application.Quit(2);yield break;} // 렌더링이 없으면 빈 이미지를 생성하지 않는다.
+        float paintDeadline=Time.realtimeSinceStartup+25f; // 최초 리소스 로딩 시간을 제외하고 실제 렌더링을 기다린다.
+        while(paints<5 && Time.realtimeSinceStartup<paintDeadline)yield return null; // 초기 다섯 프레임이 모두 출력됐는지 확인한다.
+        if(paints<5){Debug.LogError("출력 준비 시간 초과 "+paints);Application.Quit(2);yield break;} // 렌더링이 없으면 빈 이미지를 생성하지 않는다.
+        var artKeys=new System.Collections.Generic.HashSet<string>();int available=0; // 원화 ID와 전투 등록 수를 별도로 센다.
+        foreach(var item in SummonArt.All) // 덱에 없는 원화 후보도 확인한다.
+        {
+            if(!artKeys.Add(item.Key))throw new System.InvalidOperationException("원화 중복 "+item.Key); // 같은 관리 번호가 중복되면 검수를 중단한다.
+            if(item.Playable!=null)available++; // 전투용 카드와 미채택 후보를 구분한다.
+            foreach(var path in new[]{"Cards/","Units/"}) // 카드 원화와 전장용 스프라이트를 한 쌍으로 확인한다.
+            {
+                string src=Path.Combine(Application.streamingAssetsPath,path+item.Key+".png"); // 실제 빌드에 포함한 파일 경로를 확인한다.
+                if(!File.Exists(src))throw new System.InvalidOperationException("원화 누락 "+src); // 한쪽이 누락된 채 촬영되는 것을 막는다.
+            }
+        }
+        if(artKeys.Count!=92 || available!=Card.All.Length || !artKeys.Contains("EX-07"))throw new System.InvalidOperationException("원화 목록 오류"); // 편성 카드와 합체 원화의 등록 여부를 함께 확인한다.
+        Debug.Log("Album OK "+artKeys.Count+" pairs "+available+" deck cards"); // 배포본에도 원화 수와 편성 수 검증을 남긴다.
         foreach(string grade in CardCatalog.Grades)if(ArtTexture("Icon/Grade"+grade)==null)throw new System.InvalidOperationException("등급 이미지 누락 "+grade); // 화면을 찍기 전에 네 종류의 글자 원화를 검사한다.
         Debug.Log("Capture "+SystemInfo.graphicsDeviceName+" "+Screen.width+" x "+Screen.height); // 검수한 장치와 해상도를 기록한다.
         string dir=Path.Combine(Application.dataPath,"..","Captures");Directory.CreateDirectory(dir); // 게임 내부에 별도 캡처 폴더를 만든다.
@@ -200,6 +215,21 @@ public sealed partial class Arena // 실제 게임 창의 프레임 버퍼만 �
                 Debug.Log("Piles OK "+key+" draw "+game.Hand.DrawPile.Count+" grave "+game.Hand.Grave.Count+" held "+game.Hand.Held.Count); // 카드 이동 결과를 검수 기록으로 남긴다.
             }
             if(key=="TraitSearch"){screen="Deck";query="지원";if(!Matches(Card.Get("N-01")) || !Matches(Card.Get("R-08")) || Matches(Card.Get("EX-01")))throw new System.Exception("특징 검색 오류");} // 서로 다른 진영의 같은 특징을 찾는다.
+            if(key=="Gallery" || key=="GallerySSR" || key=="GalleryEX" || key=="GalleryEN" || key=="GalleryLast") // 도감의 첫 항목과 주요 등급을 검수한다.
+            {
+                screen="Collection";prefs.English=key=="GalleryEN"; // 도감에서 실제 원화 패널을 사용한다.
+                SelectArt(key=="GallerySSR"?60:key=="GalleryEX"?86:key=="GalleryLast"?91:key=="GalleryEN"?25:1); // 신규 카드와 강화형 및 미등록 후보를 각각 확인한다.
+            }
+            if(key=="Vines") // 실제로 소환할 수 있는 교체 원화를 검사한다.
+            {
+                profile=Profile.MixedReviewDeck();selectedStage=2;screen="Battle"; // 일반전에서 추가 카드가 섞인 덱을 불러온다.
+                var dragon=Card.Get("R-10");int chosen=-1; // 비네스 드래곤의 손패 위치를 확인한다.
+                for(int seed=1;seed<=100 && chosen<0;seed++) // 드래곤이 첫 손패에 들어오는 정상 경기를 찾는다.
+                {
+                    game=Match.Create(profile,selectedStage,false,seed);chosen=game.Hand.Held.IndexOf(dragon); // 실제 덱과 드로우 규칙을 그대로 적용한다.
+                }
+                if(chosen<0 || !game.Place(chosen,9))throw new System.InvalidOperationException("비네스 드래곤 소환 불가"); // 파란 칸에 소환해야 실제 촬영을 진행한다.
+            }
             if(key=="Battle"){Begin();game.Place(2,9);game.Place(2,15);} // 실제 배치 규칙으로 두 기를 놓는다.
             yield return null;yield return null;yield return new WaitForEndOfFrame(); // 글꼴과 사용자 인터페이스가 그려지길 기다린다.
             yield return new WaitForSecondsRealtime(.4f);yield return new WaitForEndOfFrame(); // 그래픽 장치가 초기화될 때까지 기다린다.

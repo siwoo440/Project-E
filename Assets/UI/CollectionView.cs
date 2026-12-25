@@ -5,8 +5,10 @@ public sealed partial class Arena // 실제 보유량과 편성 가능 장수를
     {
         Art("Campus",new Rect(0,0,1280,720)); // 도감 배경을 덱 편성실과 연결한다.
         Art("Frame/Archive",new Rect(17,0,1246,720)); // 덱 편성과 같은 금테의 가로형 도감을 편다.
-        Label(new Rect(150,37,980,68),(prefs.English?"Collection   ·   Gold ":"소환수 도감   ·   보유 골드 ")+profile.Gold,28); // 남색 머리글에 현재 소지 골드를 알린다.
+        if(artIndex>=0){ArtAlbum();return;} // 원화 목록은 소유한 카드와 별도로 열람한다.
+        Label(new Rect(235,37,810,68),(prefs.English?"Collection   ·   Gold ":"소환수 도감   ·   보유 골드 ")+profile.Gold,28); // 남색 머리글에 현재 소지 골드를 알린다.
         if(opened!=null){InspectBook();return;} //  닫기 전에는 목록에 입력이 전달되지 않는다.
+        if(Button(new Rect(930,45,215,51),prefs.English?"Gallery":"원화 보기",18)){SelectArt(0);return;} // 도감에서 미채택 후보와 합체 원화를 포함한 전체 목록을 연다.
         Browse(ref bookPage,(Card.All.Length+11)/12,574,613,228); // 도감에 등록된 카드 전체를 열두 장씩 본다.
         for(int i=0;i<12 && bookPage*12+i<Card.All.Length;i++) // 잠긴 항목도 표시한다.
         {
