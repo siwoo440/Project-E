@@ -18,6 +18,10 @@ public sealed class Card // 변하지 않는 카드 정의를 보관한다.
         new Card("EX-01","EX-01","탄야","Tanya","N","성운관",2,2,1), // 탄야의 기초 수치를 등록한다.
         new Card("EX-02","EX-02","페인트폭스","Feint Fox","R","열정관",3,3,2), // 페인트폭스의 기초 수치를 등록한다.
         new Card("EX-03","EX-03","웨이브 가디언","Wave Guardian","R","해류관",3,2,4), // 웨이브 가디언의 기초 수치를 등록한다.
+        new Card("CARD_N_003","N-03","파이어스파크","Fire Spark","N","성운관",2,4,3), // 파이어스파크의 기초 수치를 등록한다.
+        new Card("CARD_R_001","R-01","블레이즈 워리어","Blaze Warrior","R","유산관",4,5,5), // 블레이즈 워리어의 기초 수치를 등록한다.
+        new Card("CARD_SSR_001","SSR-01","인페르노 제네시스","Inferno Genesis","SSR","유산관",7,9,8), // 인페르노 제네시스의 기초 수치를 등록한다.
+        new Card("EX-06","EX-06","블레이즈 에이스","Blaze Ace","SSR","열정관",8,8,8), // 블레이즈 에이스의 기초 수치를 등록한다.
     };
     public static Card Get(string key) => All.First(c=>c.Art==key || c.Id==key); // 관리 번호와 게임 ID를 모두 지원한다.
     public static bool Valid(Card[] list) => list.Select(c=>c.Id).Distinct().Count()==list.Length && list.All(c=>c.Cost>=0 && c.Hp>0 && c.Attack>=0 && !string.IsNullOrEmpty(c.Faction)); // 중복 카드와 잘못된 수치를 차단한다.

@@ -5,6 +5,7 @@ public sealed partial class Arena // 새 게임과 이어하기를 구분한다.
     string screen="Start";bool replace; // 새 저장의 덮어쓰기 확인 상태를 보관한다.
     bool Menu() // 전투 전에 표시할 화면을 선택한다.
     {
+        if(screen=="Collection"){Collection();return true;} // 도감을 연다.
         if(screen=="Deck"){Builder();return true;} // 덱 편성 화면으로 진입한다.
         if(screen=="Battle") return false; // 준비가 되면 전투 화면으로 진입한다.
         Fill(new Rect(0,0,1280,720),new Color(.05f,.10f,.23f)); // 전투 화면을 가린다.

@@ -16,9 +16,10 @@ public sealed partial class Arena // 덱 편성 화면을 제공한다.
         GUI.skin.textField.fontSize=20;query=GUI.TextField(new Rect(567,38,315,38),query,24); // 부분 이름으로 검색한다.
         filter=GUI.Toolbar(new Rect(900,38,300,38),filter,new[]{"전체","N","R"}); // 등급을 고른다.
         int k=0; // 필터를 통과한 카드의 순서를 센다.
-        foreach(var c in Card.All.Where(c=>c.Name.Contains(query) && (filter==0 || c.Rarity==(filter==1?"N":"R")))) // 필터를 적용한다.
+        if(GUI.Button(new Rect(52,625,350,58),"소환수 도감")) screen="Collection"; // 도감에 진입한다.
+        foreach(var c in Card.All.Where(c=>profile.Owned(c)>0 && c.Name.Contains(query) && (filter==0 || c.Rarity==(filter==1?"N":"R")))) // 보유 카드만 편성한다.
         {
-            var rect=new Rect(450+k%4*193,115+k/4*174,181,159);k++; // 네 칸을 가로로 배치한다.
+            var rect=new Rect(450+k%4*193,110+k/4*124,181,116);k++; // 세 줄까지 표시한다.
             if(GUI.Button(rect,c.Name+"\n"+c.Faction+" · "+c.Rarity+"\nMP "+c.Cost+"   +")) profile.Change(c,1); // 후보 카드를 추가한다.
         }
         Label(new Rect(40,554,370,50),"평균 비용  "+profile.Average.ToString("0.0"),19); // 평균 소모량을 표시한다.

@@ -27,7 +27,7 @@ public sealed partial class Profile // 한 계정의 진행과 지급 이력을 
     {
         if(key==Last || result==0) return 0; // 중복 및 무승부에는 지급하지 않는다.
         Last=key; int gain=result>0?50:10; Gold+=gain; // 첫 스테이지 보상 기준을 적용한다.
-        if(result>0 && stage==Unlocked){FirstCards++;Unlocked++;} // 첫 승리에만 이후 스테이지를 연다.
+        if(result>0 && stage==Unlocked){if(stage==1)Acquire(Card.Get("N-03"));FirstCards++;Unlocked++;} // 첫 N 카드를 지급한다.
         return gain; // 실제 지급액을 전달한다.
     }
 }
