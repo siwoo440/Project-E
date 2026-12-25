@@ -166,6 +166,10 @@ public sealed partial class Arena // 실제 게임 창의 프레임 버퍼만 �
             for(int j=0;j<i;j++)if(area.Overlaps(CampusSlot(j)))throw new System.Exception("로비 버튼 중첩"); // 이웃 버튼을 가리지 않아야 한다.
         }
         Debug.Log("Campus buttons OK 6 icons"); // 메뉴 검증 성공을 기록한다.
+        var hues=new System.Collections.Generic.HashSet<Color>(); // 동일한 캐릭터가 화면마다 다른 색을 쓰는 실수를 막는다.
+        foreach(var pair in dialogueThemes)if(ArtTexture(pair.Key)==null || !hues.Add(pair.Value.Accent))throw new System.Exception("대화창 인물 또는 색상 오류 "+pair.Key); // 모든 대화 색이 고유하고 원화가 있어야 한다.
+        if(hues.Count!=7 || Rival.At(1).Portrait!="Portrait/Yui")throw new System.Exception("실습과 경기 인물 연결 오류"); // 유이는 두 화면에서 같은 팔레트를 써야 한다.
+        Debug.Log("Dialogue OK 7 speakers"); // 실제 검수 로그에 확인한 인물 수를 남긴다.
         Debug.Log("Capture "+SystemInfo.graphicsDeviceName+" "+Screen.width+" x "+Screen.height); // 검수한 장치와 해상도를 기록한다.
         string dir=Path.Combine(Application.dataPath,"..","Captures");Directory.CreateDirectory(dir); // 게임 내부에 별도 캡처 폴더를 만든다.
         foreach(string key in args[index+1].Split(',')) // 변경된 장면만 요청 순서대로 저장한다.
@@ -227,7 +231,7 @@ public sealed partial class Arena // 실제 게임 창의 프레임 버퍼만 �
             if(key=="BookDetail"){screen="Collection";opened=Card.Get("EX-01");} // 도감의 탄야 상세와 합체 설명을 확인한다.
             if(key=="DeckSlot"){screen="Deck";profile.SwitchDeck(1);profile.Change(Card.Get("N-09"),-1);focused=Card.Get("N-09");} // 19장 초안의 추가 버튼과 다른 슬롯을 확인한다.
             if(key=="Synergy" || key=="SynergyOff" || key=="SynergyEN"){screen="Deck";prefs.English=key=="SynergyEN";synergyTab=key=="SynergyOff"?3:1;} // 두 단계가 활성화된 지원과 한 단계만 활성화된 강습을 구분한다.
-            if(key=="LearnPair" || key=="LearnRefund" || key=="LearnSynergy" || key=="LearnEnd")CheckLessonCase(key); // 직접 조작이 필요한 세부 단계를 검증한다.
+            if(key=="LearnPair" || key=="LearnUndo" || key=="LearnRefund" || key=="LearnSynergy" || key=="LearnEnd")CheckLessonCase(key); // 직접 조작이 필요한 세부 단계를 검증한다.
             StageCapture(key); // 경기별 적 구성과 최초·재승·잠김 안내를 검수한다.
             ResultCapture(key); // 경기별 승리·재승·패배·동점과 보상 중복 여부를 검증한다.
             if(key=="Shop" || key=="ShopEN" || key=="Pack" || key=="TeamPack" || key=="SealShop" || key=="ShopConfirm") // 검수용 캠페인의 경기 보상으로 상품을 확인한다.

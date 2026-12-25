@@ -477,7 +477,23 @@ Unity의 Battle 장면에서 게임 상태에 따라 아래 화면으로 전환�
 
 루미 옆에서 실습 업적 두 개와 1막 승리 수, 다음 상대를 확인할 수 있습니다.
 
+인물의 이름은 대화창 왼쪽 위에 표시됩니다.
+
+이름표의 색은 대화창 테두리와 오른쪽 아래 장식에도 이어집니다.
+
+| 인물 | 이름표 색상 | 대화 장면 |
+|:---|:---|:---|
+| 루미 | 아이리스 블루 | [로비](Docs/Screenshots/LobbyTrack.png) |
+| 유이 | 분홍 | [소환 실습](Docs/Screenshots/Push.png) · [소환학 개론](Docs/Screenshots/StageIntro.png) |
+| 학원장 | 금갈색 | [첫 파트너와의 만남](Docs/Screenshots/Lesson.png) |
+| 레이든 교수 | 보라 | [마나와 배치 취소](Docs/Screenshots/LearnRefund.png) |
+| 열정관 학생 | 주황 | [열정관 실습전](Docs/Screenshots/StageTrial.png) |
+| 성운관 에이스 | 청록 | [성운관 모의전](Docs/Screenshots/StageNebula.png) |
+| 카이 | 루비 레드 | [카이 보스전](Docs/Screenshots/Stages.png) |
+
 유이와 열정관 학생, 성운관 에이스, 카이는 첫 만남과 재대결에서 다른 인사를 건넵니다.
+
+재대결을 하거나 언어 설정을 바꿔도 같은 인물의 이름표 색은 유지됩니다.
 
 ![실습 수료와 진행 상황](Docs/Screenshots/LobbyTrack.png)
 
@@ -702,7 +718,8 @@ Esc로 일시정지한 뒤 같은 경기 재시작 또는 로비 복귀를 고�
 | [66일차](https://github.com/siwoo440/Project-E/blob/b4d4be7ef5b3d6078a69ea1ccf4f3dedbebafbf9/README.md) | 카드 뽑기와 버리기에 이동 및 뒤집기 연출 추가 | 첫 손패 · 턴 보충 · 무덤 더미 |
 | [67일차](https://github.com/siwoo440/Project-E/blob/d627eaf410501774057fb7b42b652544268f9b05/README.md) | 조작 키 배정 설정과 키보드 이미지 152종 추가 | 설정 · 키 변경 · 전투 안내 · 전투 검수 |
 | [68일차](https://github.com/siwoo440/Project-E/blob/2d64491e8697f0b843c3edce513891cf63010866/README.md) | 로비 메뉴 아이콘 6종 추가와 버튼 배치 개선 | 첫 로비 · 실습 수료 후 · 1막 완료 |
-| 69일차 | 소환수가 쓰러질 때 빛에서 카드로 바뀌어 무덤에 쌓이는 연출 추가 | 자동 전투 · 사망과 부활 · 무덤 더미 |
+| [69일차](https://github.com/siwoo440/Project-E/blob/b52bf58ef6e1a07719f474d43e7caf391f93b248/README.md) | 소환수가 쓰러질 때 빛에서 카드로 바뀌어 무덤에 쌓이는 연출 추가 | 자동 전투 · 사망과 부활 · 무덤 더미 |
+| 70일차 | 일곱 캐릭터의 대화창에 전용 색상과 이름표 적용 | 아카데미 로비 · 입학 실습 · 경기 선택 |
 
 ## Windows 데모 0.1.0 검증
 

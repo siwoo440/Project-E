@@ -61,14 +61,14 @@ public sealed partial class Arena // 현재 프로필의 재화와 실제 수료
         string next=record.Complete?(en?"All matches cleared":"모든 경기 승리"):(en?"Next   ·   ":"다음 경기   ·   ")+record.Upcoming; // 다음 상대나 완료 상태를 고른다.
         Ink(new Rect(900,panel.y+366,321,42),next,16); // 업적판 하단에 다음 목표를 표시한다.
         var banner=new Rect(612,panel.yMax+6,636,100); // 재화 패널의 좌우 끝과 같은 폭을 사용하는 안내 영역이다.
-        Art("Control/Tab",banner); // 루미의 발 아래에 안내 띠를 한 번만 그린다.
-        var caption=new Rect(banner.x+17,banner.y,banner.width-65,banner.height); // 오른쪽 화살촉을 제외한 영역에 글자를 맞춘다.
-        if(record.Complete) // 수료한 저장에서는 인사 대신 최종 성적을 표시한다.
+        if(record.Complete) // 완료 기록은 인물 대사와 별개로 유지한다.
         {
+            Art("Control/Tab",banner); // 네 경기의 완료 상태를 기존 배너로 표시한다.
+            var caption=new Rect(banner.x+17,banner.y,banner.width-65,banner.height); // 완료 수치를 배너 중앙에 둔다.
             Label(caption,(en?"Act 1 cleared":"1막 경기 완료")+"   ·   "+progress,25); // 완료 문구도 같은 위치에 표시한다.
             return; // 대사와 성적이 겹치지 않게 한다.
         }
         string line=!record.Welcome?(en?"Let’s practise our first link!":"파트너와 첫 링크를 연습해 보자!"):(en?"Let’s play one more match together!":"오늘도 파트너랑 한 경기 더 뛰어 볼까?"); // 실습 진행에 맞는 인사를 고른다.
-        Label(caption,(en?"Lumi":"루미")+"    “"+line+"”",19); // 진행 중에는 한 줄로 대사를 표시한다.
+        Dialogue(new Rect(617,582,621,102),"Portrait/LumiCampus",en?"Lumi":"루미",line,22); // 루미의 이름과 대사를 분리해 실습 기록 아래에 표시한다.
     }
 }

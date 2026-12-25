@@ -32,13 +32,10 @@ public sealed partial class Arena // 튜토리얼의 진행과 저장을 관리�
         GUI.BeginGroup(new Rect(63,155,184,145)); // 상반신만 보이게 초상 표시 범위를 한정한다.
         Art("Portrait/"+face,new Rect(-98,0,380,380),ScaleMode.ScaleToFit); // 안내자의 얼굴과 상체를 크게 표시한다.
         GUI.EndGroup(); // 아래의 이름표는 잘리지 않게 원래 좌표를 복원한다.
-        Art("Control/Tab",new Rect(59,278,193,45)); // 초상 하단을 금테 명패로 마감한다.
-        Label(new Rect(65,278,166,45),speaker,18); // 명패 안에 담당자 이름을 중앙 정렬한다.
         string emblem=step>=8 && step<10?traitArt[(int)SummonTrait.Support]:step==10?"Faction/Legacy":step>=6?"Icon/MP":step>=4?"Units/EX-01":"Units/N-01"; // 해당 단원에서 배울 대상을 그림으로 예고한다.
         Art(emblem,new Rect(365,165,117,92),ScaleMode.ScaleToFit); // 소환수 또는 진영 문장을 제목 위에 배치한다.
         Ink(new Rect(250,260,344,53),lessonTitles[chapter-1],26); // 현재 단원의 제목을 강조한다.
-        Fill(new Rect(73,337,508,2),new Color(.74f,.55f,.27f,.62f)); // 설명과 인물 영역을 얇은 금색 선으로 구분한다.
-        Ink(new Rect(59,346,536,103),LessonText(step),19); // 지시문을 밝은 바탕에 남색 글자로 표시한다.
+        Dialogue(new Rect(63,294,527,154),"Portrait/"+face,speaker,LessonText(step),19); // 인물의 초상 아래에서 이름과 실습 대사를 함께 읽게 한다.
     }
     static void LessonValue(int slot,string icon,string title,string amount) // 상태값별로 같은 크기의 작은 칸을 만든다.
     {

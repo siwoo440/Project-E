@@ -12,12 +12,11 @@ public sealed partial class Arena // 상대에 맞는 스탠딩 상단과 대사
     static void RivalLine(int stage,int hp,bool replay) // 선택한 인물과 도전 상태에 맞춰 한 줄 대사를 보여 준다.
     {
         bool en=prefs.English;var rival=Rival.At(stage); // 경기 번호와 언어를 대사와 동일하게 유지한다.
-        Art("Control/ListRow",new Rect(642,143,566,73)); // 이전 상대 편성 영역만 사용해 보상과 공략을 가리지 않는다.
-        RivalFace(stage,new Rect(652,147,63,63)); // 전투에 표시할 상대의 상반신을 먼저 보여 준다.
-        Ink(new Rect(720,147,269,30),rival.Name(en)+(en?"   ·   Enemy lineup":"   ·   상대 편성"),16); // 상대와 등장 소환수의 관계를 적는다.
-        Art("Icon/HP",new Rect(1005,153,20,20),ScaleMode.ScaleToFit); // 전투와 같은 하트 원화를 사용한다.
-        Ink(new Rect(1025,147,160,30),(en?"Enemy HP   ":"상대 체력   ")+hp,16); // 실제 시작 체력과 동일한 수치를 표시한다.
-        Ink(new Rect(717,176,471,30),"“"+rival.Greeting(en,replay)+"”",15); // 같은 경기를 다시 선택할 때는 재대결 대사로 바꾼다.
+        RivalFace(stage,new Rect(645,146,67,67)); // 대화창 왼쪽에 상대의 실제 초상을 표시한다.
+        Dialogue(new Rect(715,145,489,68),rival.Portrait,rival.Name(en),rival.Greeting(en,replay),16); // 첫 대결과 재대결 모두 같은 인물색으로 표시한다.
+        Ink(new Rect(899,147,136,26),en?"Enemy lineup":"상대 편성",14); // 이름 옆에서 상대의 편성 안내를 구분한다.
+        Art("Icon/HP",new Rect(1037,151,20,20),ScaleMode.ScaleToFit); // 전투와 같은 하트 원화를 사용한다.
+        Ink(new Rect(1057,147,142,26),(en?"Enemy HP   ":"상대 체력   ")+hp,15); // 실제 시작 체력을 상대 대사와 구분한다.
     }
     void AcademyCapture(string key) // 별도 검수 프로필에서만 로비와 상대 모습을 재현한다.
     {

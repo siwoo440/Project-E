@@ -91,6 +91,14 @@ public sealed partial class Arena // 상세 열람과 실제 경기 입장을 �
     void StageCapture(string key) // 기존 검수 순서에 관계없이 상세 화면을 재현한다.
     {
         previewStage=0; // 이전에 선택한 경기 상태를 지운다.
+        if(key.StartsWith("Greet",System.StringComparison.Ordinal) || key.StartsWith("Rematch",System.StringComparison.Ordinal)) // 상대마다 양 언어의 첫 대사와 재대결을 확인한다.
+        {
+            bool replay=key.StartsWith("Rematch",System.StringComparison.Ordinal); // 완료한 경기의 인사를 선택한다.
+            prefs.English=key.EndsWith("EN",System.StringComparison.Ordinal); // 검수 회차에 따라 언어를 전환한다.
+            previewStage=key[replay?7:5]-'0'; // 지정된 상대 번호를 추출한다.
+            if(previewStage<1 || previewStage>Match.Names.Length)throw new System.Exception("대화 검수 번호 오류"); // 등록된 인물만 조회한다.
+            screen="Stages";profile.Unlocked=previewStage+(replay?1:0);return; // 화면의 실제 도전 이력 분기를 사용한다.
+        }
         if(key!="StageIntro" && key!="StageLocked" && key!="StageTrial" && key!="StageNebula" && key!="StageNebulaEN" && key!="StageBossEN" && key!="StageReplay")return; // 다른 촬영 화면은 초기 상태로 유지한다.
         screen="Stages";prefs.English=key=="StageBossEN" || key=="StageNebulaEN"; // 한국어와 영어 상세 화면을 분리한다.
         previewStage=key=="StageIntro"?1:key=="StageTrial"?2:(key=="StageNebula" || key=="StageNebulaEN")?3:4; // 검수할 경기 번호를 선택한다.

@@ -10,7 +10,7 @@ internal static class NumberText // 글자와 숫자가 섞인 문구의 배치�
     {
         public GUIStyle Style; // 이 구간의 글꼴과 크기를 보관한다.
         public GUIContent Content; // 원문의 공백까지 그대로 보존한다.
-        public float X,Y,Width; // 표시 영역 중앙을 기준으로 한 위치와 너비다.
+        public float X,Y,Width,Left; // 가운데와 왼쪽을 각각 기준으로 하는 위치를 함께 보관한다.
     }
     public static void Load(Font fallback,bool capturing) // 씬을 열 때 숫자 글꼴이 정상인지 확인한다.
     {
@@ -59,7 +59,7 @@ internal static class NumberText // 글자와 숫자가 섞인 문구의 배치�
                     while(end<line.Length && Numeric(line,end)==numeric)end++; // 같은 글꼴을 쓰는 연속 구간을 찾는다.
                     var content=new GUIContent(line.Substring(start,end-start)); // 화면에 출력할 실제 문자열을 담는다.
                     var style=Style(fontSize,numeric);float advance=style.CalcSize(content).x; // 각 글꼴의 실제 폭을 측정한다.
-                    runs.Add(new Run{Style=style,Content=content,X=x,Y=y,Width=advance}); // 현재 구간의 그리기 정보를 저장한다.
+                    runs.Add(new Run{Style=style,Content=content,X=x,Left=x,Y=y,Width=advance}); // 현재 구간의 그리기 정보를 저장한다.
                     x+=advance;start=end; // 다음 문구를 겹치지 않게 배치한다.
                 }
                 if(x>width && fontSize>11){runs.RemoveRange(first,runs.Count-first);continue;} // 긴 번역문이나 누적 보상도 영역 안에 맞춘다.
@@ -69,11 +69,11 @@ internal static class NumberText // 글자와 숫자가 섞인 문구의 배치�
         }
         return runs.ToArray(); // 매 프레임 재측정하지 않도록 결과를 캐시에 넘긴다.
     }
-    public static bool Draw(Rect area,string text,int size) // 숫자가 섞인 문구만 전용 처리한다.
+    public static bool Draw(Rect area,string text,int size,bool left=false) // 대사와 수치에 동일한 글꼴 측정 방식을 사용한다.
     {
-        if(numbers==null || string.IsNullOrEmpty(text))return false; // 글꼴이 없거나 빈 문구라면 원래 표시 방식을 사용한다.
+        if((!left && numbers==null) || string.IsNullOrEmpty(text))return false; // 글꼴이 없거나 빈 문구라면 원래 표시 방식을 사용한다.
         int i=0;while(i<text.Length && !Digit(text[i]))i++; // 숫자가 처음 나타나는 곳을 찾는다.
-        if(i==text.Length)return false; // 이름표처럼 숫자가 없는 문구의 크기와 정렬은 바꾸지 않는다.
+        if(!left && i==text.Length)return false; // 숫자가 없는 기존 가운데 정렬 문구는 일반 라벨을 유지한다.
         if(Event.current.type!=EventType.Repaint)return true; // 입력 이벤트에는 그리기 비용을 들이지 않는다.
         int width=Mathf.FloorToInt(area.width);var key=(text,size,width); // 이동하는 전장에서도 같은 배치 결과를 사용한다.
         if(!layouts.TryGetValue(key,out var runs)) // 새 문자열만 글꼴별로 나눈다.
@@ -83,7 +83,7 @@ internal static class NumberText // 글자와 숫자가 섞인 문구의 배치�
         }
         foreach(var run in runs) // 각 구간의 글꼴만 구분하고 위치와 색상은 기존 UI에 맞춘다.
         {
-            var box=new Rect(area.center.x+run.X,area.y+run.Y,run.Width,area.height); // 구간을 원래 컨트롤의 중앙에 배치한다.
+            var box=new Rect(left?area.x+run.Left:area.center.x+run.X,area.y+run.Y,run.Width,area.height); // 구간을 원래 컨트롤의 중앙에 배치한다.
             run.Style.Draw(box,run.Content,false,false,false,false); // 버튼과 드래그의 입력 영역을 바꾸지 않고 문구를 그린다.
         }
         return true; // 원래 라벨이 같은 문구를 한 번 더 그리지 않게 한다.

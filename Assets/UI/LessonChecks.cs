@@ -26,6 +26,7 @@ public sealed partial class Arena // 개인 저장과 분리한 임시 실습을
         if(!school.WaitingUndo || school.BoardView.Mp!=3 || school.Accept(7,profile))throw new System.InvalidOperationException("환급 건너뛰기"); // 취소 전까지 환급 처리를 막는다.
         if(key=="LearnRefund")return; // 배치된 아군을 눌러야 하는 단계에서 촬영한다.
         TryLessonPointer(EventType.MouseDown,PracticeCell(Board.Cell(3,3)).center,0); // 전장의 아군을 직접 눌러 마나를 돌려받는다.
+        if(key=="LearnUndo" && school.Refunded)return; // 다음 단계로 넘어가기 전에 환급 직후의 대사를 촬영한다.
         if(!school.Refunded || school.BoardView.Mp!=5 || !school.Accept(7,profile) || school.AddSample(3) || !school.AddSample(2) || school.Accept(8,profile))throw new System.InvalidOperationException("환급 또는 덱 표시 오류"); // 세 장에서 두 번째 효과가 열리지 않게 한다.
         if(key=="LearnSynergy")return; // 덱 3장과 남은 1칸을 보여 준다.
         if(!school.AddSample(3) || !school.Accept(8,profile) || profile.Learned || !school.Accept(9,profile) || !profile.Learned || profile.TutorialDone || string.Join(",",profile.Deck)!=deck)throw new System.InvalidOperationException("시너지와 학습 저장 오류"); // 실제 덱을 변경하지 않고 학습과 수료를 구분한다.
