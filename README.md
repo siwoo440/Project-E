@@ -336,7 +336,7 @@ Unity의 Battle 장면에서 게임 상태에 따라 아래 화면으로 전환�
 
 취소하거나 Esc를 누르면 해당 창의 변경을 버립니다.
 
-![화면 설정](Docs/Screenshots/Video.png)
+![화면 설정과 오른쪽에 표시되는 배치 조작 안내](Docs/Screenshots/Video.png)
 
 ### 영어 전투 화면
 
@@ -585,7 +585,8 @@ Esc로 일시정지한 뒤 같은 경기 재시작 또는 로비 복귀를 고�
 | [60일차](https://github.com/siwoo440/Project-E/blob/d52a465b258105c61a111628180e150544c905ec/README.md) | EX 소환수 5종 속성 확정과 번개 보석 추가 | 원화 도감 · 스파크 위스프 |
 | [61일차](https://github.com/siwoo440/Project-E/blob/98461cc0de7d6b2d2e9f7b31e5a152f1c7c48f1e/README.md) | 재화와 보상 아이콘 및 카드 팩 5종 추가 | 로비 · 상점 · 도감 · 경기 상세와 정산 |
 | [62일차](https://github.com/siwoo440/Project-E/blob/94060f6c693da1b648778f6433bc69463d212ace/README.md) | 전장 오른쪽에 키 이미지와 조작 안내 배치 | 배치 · 손패 · 합체 예약 |
-| 63일차 | 합체 소환 팝업 삭제와 골드 표기 통일 | 탄야 합체 전후 · 로비 · 상점 · 도감 |
+| [63일차](https://github.com/siwoo440/Project-E/blob/9fa990f22db5ca888800262dbb6a447251e9d103/README.md) | 합체 소환 팝업 삭제와 골드 표기 통일 | 탄야 합체 전후 · 로비 · 상점 · 도감 |
+| 64일차 | 화면 설정 뒤 전장의 조작 안내 스크린샷 갱신 | 화면 설정 · 실행 파일 변경 없음 |
 
 ## Windows 데모 0.1.0 검증
 
