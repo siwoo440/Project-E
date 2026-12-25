@@ -143,10 +143,14 @@ public sealed partial class Arena // 실제 게임 창의 프레임 버퍼만 �
             if(ArtTexture("Frame/"+kind+grade)==null)throw new System.InvalidOperationException("카드 프레임 누락 "+kind+grade); // 표시 오류를 촬영 전에 감지한다.
         }
         var elements=new System.Collections.Generic.HashSet<string>(); // 그림 후보와 전투 카드의 모든 속성을 확인한다.
-        foreach(var item in SummonArt.All)if(!string.IsNullOrEmpty(item.Element))elements.Add(item.Element); // 미정인 원화는 대상에서 뺀다.
+        foreach(var item in SummonArt.All) // 추가형까지 모든 원화에 실제 아이콘이 필요한지 확인한다.
+        {
+            if(string.IsNullOrWhiteSpace(item.Element))throw new System.InvalidOperationException("속성 미정 "+item.Key); // 빈 속성을 남기지 않는다.
+            elements.Add(item.Element); // 같은 속성은 한 번만 불러온다.
+        }
         foreach(var key in elements)if(ArtTexture("Icon/Element"+key)==null)throw new System.InvalidOperationException("속성 누락 "+key); // 실제 텍스처가 로드되는지 확인한다.
-        if(elements.Count!=6)throw new System.InvalidOperationException("속성 개수 불일치"); // 어둠과 바람을 포함한 여섯 종류가 필요하다.
-        Debug.Log("Card art OK 5 logos 17 frames 6 elements"); // 각 해상도의 실행 기록에 검수 결과를 남긴다.
+        if(elements.Count!=7)throw new System.InvalidOperationException("속성 개수 불일치"); // 번개 정령을 포함한 일곱 가지를 확인한다.
+        Debug.Log("Card art OK 5 logos 17 frames 7 elements"); // 각 해상도의 실행 기록에 검수 결과를 남긴다.
         Debug.Log("Capture "+SystemInfo.graphicsDeviceName+" "+Screen.width+" x "+Screen.height); // 검수한 장치와 해상도를 기록한다.
         string dir=Path.Combine(Application.dataPath,"..","Captures");Directory.CreateDirectory(dir); // 게임 내부에 별도 캡처 폴더를 만든다.
         foreach(string key in args[index+1].Split(',')) // 변경된 장면만 요청 순서대로 저장한다.
@@ -227,10 +231,13 @@ public sealed partial class Arena // 실제 게임 창의 프레임 버퍼만 �
                 Debug.Log("Piles OK "+key+" draw "+game.Hand.DrawPile.Count+" grave "+game.Hand.Grave.Count+" held "+game.Hand.Held.Count); // 카드 이동 결과를 검수 기록으로 남긴다.
             }
             if(key=="TraitSearch"){screen="Deck";query="지원";if(!Matches(Card.Get("N-01")) || !Matches(Card.Get("R-08")) || Matches(Card.Get("EX-01")))throw new System.Exception("특징 검색 오류");} // 서로 다른 진영의 같은 특징을 찾는다.
-            if(key=="Gallery" || key=="GallerySSR" || key=="GalleryEX" || key=="GalleryEN" || key=="GalleryLast" || key=="GalleryDark" || key=="GalleryPending") // 도감의 첫 항목과 주요 등급을 검수한다.
+            if(key=="Gallery" || key=="GallerySSR" || key=="GalleryEX" || key=="GalleryEN" || key=="GalleryLast" || key=="GalleryDark" || key=="GalleryCoach" || key=="GallerySupport" || key=="GalleryLord" || key=="GalleryLink" || key=="GalleryLightning" || key=="GalleryLightningEN") // 도감의 첫 항목과 주요 등급을 검수한다.
             {
-                screen="Collection";prefs.English=key=="GalleryEN"; // 도감에서 실제 원화 패널을 사용한다.
-                SelectArt(key=="GalleryDark"?78:key=="GalleryPending"?83:key=="GallerySSR"?60:key=="GalleryEX"?86:key=="GalleryLast"?91:key=="GalleryEN"?25:1); // 신규 카드와 강화형 및 미등록 후보를 각각 확인한다.
+                screen="Collection";prefs.English=key=="GalleryEN" || key=="GalleryLightningEN"; // 도감에서 실제 원화 패널을 사용한다.
+                string id=key=="GalleryCoach"?"EX-04":key=="GallerySupport"?"EX-05":key=="GalleryLord"?"EX-08":key=="GalleryLink"?"EX-09":key.StartsWith("GalleryLightning")?"EX-11":null; // 추가형 원화는 관리 번호로 찾는다.
+                int artIndex=id!=null?System.Array.FindIndex(SummonArt.All,x=>x.Key==id):key=="GalleryDark"?78:key=="GallerySSR"?60:key=="GalleryEX"?86:key=="GalleryLast"?91:key=="GalleryEN"?25:1; // 기존 검수 화면의 선택 항목은 유지한다.
+                if(artIndex<0)throw new System.InvalidOperationException("원화 누락 "+id); // 찾지 못한 항목을 다른 원화로 대체하지 않는다.
+                SelectArt(artIndex); // 선택한 속성의 보석과 전체 원화를 함께 확인한다.
             }
             if(key=="Vines") // 실제로 소환할 수 있는 교체 원화를 검사한다.
             {

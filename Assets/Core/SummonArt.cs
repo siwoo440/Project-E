@@ -94,14 +94,14 @@ public sealed class SummonArt // 전투 수치와 무관하게 기획서의 관�
         new SummonArt("EX-01","탄야","Tanya"), // 탄야의 카드와 소환 이미지를 연결한다.
         new SummonArt("EX-02","페인트폭스","Paint Fox"), // 페인트폭스의 카드와 소환 이미지를 연결한다.
         new SummonArt("EX-03","웨이브 가디언","Wave Guardian"), // 웨이브 가디언의 카드와 소환 이미지를 연결한다.
-        new SummonArt("EX-04","코치 벤","Coach Ben"), // 코치 벤의 카드와 소환 이미지를 연결한다.
-        new SummonArt("EX-05","블레이즈 서포터","Blaze Supporter"), // 블레이즈 서포터의 카드와 소환 이미지를 연결한다.
+        new SummonArt("EX-04","코치 벤","Coach Ben","Light"), // 별 문양과 아군 전체의 공격력을 높이는 응원 효과를 빛으로 표현한다.
+        new SummonArt("EX-05","블레이즈 서포터","Blaze Supporter","Fire"), // 지팡이의 불꽃과 아군에게 힘을 넘기는 효과를 불로 표현한다.
         new SummonArt("EX-06","블레이즈 에이스","Blaze Ace"), // 블레이즈 에이스의 카드와 소환 이미지를 연결한다.
         new SummonArt("EX-07","탄야 (강화형)","Tanya (Ascended)","Wind"), // 탄야 (강화형)의 카드와 소환 이미지를 연결한다.
-        new SummonArt("EX-08","웨이브 로드","Wave Lord"), // 웨이브 로드의 카드와 소환 이미지를 연결한다.
-        new SummonArt("EX-09","링크업 블레이즈 에이스","Link-Up Blaze Ace"), // 링크업 블레이즈 에이스의 카드와 소환 이미지를 연결한다.
+        new SummonArt("EX-08","웨이브 로드","Wave Lord","Water"), // 웨이브 가디언 두 기가 합체해 물 속성과 재생 능력을 이어받는다.
+        new SummonArt("EX-09","링크업 블레이즈 에이스","Link-Up Blaze Ace","Fire"), // 블레이즈 서포터와 블레이즈 에이스가 합체해 불 속성을 이어받는다.
         new SummonArt("EX-10","아크 드래곤","Arc Dragon","Light"), // 아크 드래곤의 카드와 소환 이미지를 연결한다.
-        new SummonArt("EX-11","스파크 위스프","Spark Wisp"), // 스파크 위스프의 카드와 소환 이미지를 연결한다.
+        new SummonArt("EX-11","스파크 위스프","Spark Wisp","Lightning"), // 번개 정령의 빠른 공격과 방전 연출을 번개로 표현한다.
         new SummonArt("EX-12","쉐도우 나이트","Shadow Knight","Dark"), // 쉐도우 나이트의 카드와 소환 이미지를 연결한다.
     };
 }

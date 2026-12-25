@@ -14,6 +14,6 @@ public static partial class Check // 그림의 표시 기준과 게임 규칙이
         for(int i=0;i<80;i++)Expect(SummonArt.All[i].Element==normal[i%20/4],"도감 속성 "+SummonArt.All[i].Key); // 등급별 네 장씩 대응한다.
         Expect(Card.Get("EX-01").Rarity=="N" && Card.Get("EX-03").Rarity=="R" && Card.Get("EX-06").Rarity=="SSR","추가형 편성 등급"); // 원화 분류와 전투 등급을 분리한다.
         Expect(SummonArt.All.Single(x=>x.Key=="EX-07").Element==CardCatalog.AscendedTanya().ElementEn,"강화 탄야 바람"); // 합체 후에도 같은 속성을 표시한다.
-        Expect(SummonArt.All.Where(x=>x.Element=="").Select(x=>x.Key).SequenceEqual(new[]{"EX-04","EX-05","EX-08","EX-09","EX-11"}),"속성 미정 원화"); // 미정 속성에 임의의 보석을 붙이지 않는다.
+        Expect(SummonArt.All.All(x=>!string.IsNullOrWhiteSpace(x.Element)),"전체 원화의 속성"); // 모든 소환수에 속성 키를 지정한다.
     }
 }

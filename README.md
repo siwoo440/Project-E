@@ -90,9 +90,9 @@ EX에는 탄야와 웨이브 가디언을 포함한 추가 소환수와 강화�
 | <img src="Assets/StreamingAssets/Icon/GradeSSR.png" height="30" alt="SSR"> | 월계 장식과 황금 | 전설 카드 |
 | <img src="Assets/StreamingAssets/Icon/GradeEX.png" height="30" alt="EX"> | 청록색 오팔 | 추가형 원화 도감 |
 
-| 불 | 물 | 풀 | 바람 | 빛 | 어둠 |
-|:---:|:---:|:---:|:---:|:---:|:---:|
-| <img src="Assets/StreamingAssets/Icon/ElementFire.png" height="42" alt="불꽃"> | <img src="Assets/StreamingAssets/Icon/ElementWater.png" height="42" alt="물방울"> | <img src="Assets/StreamingAssets/Icon/ElementGrass.png" height="42" alt="잎사귀"> | <img src="Assets/StreamingAssets/Icon/ElementWind.png" height="42" alt="회오리"> | <img src="Assets/StreamingAssets/Icon/ElementLight.png" height="42" alt="별빛"> | <img src="Assets/StreamingAssets/Icon/ElementDark.png" height="42" alt="초승달"> |
+| 불 | 물 | 풀 | 바람 | 빛 | 어둠 | 번개 |
+|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
+| <img src="Assets/StreamingAssets/Icon/ElementFire.png" height="42" alt="불꽃"> | <img src="Assets/StreamingAssets/Icon/ElementWater.png" height="42" alt="물방울"> | <img src="Assets/StreamingAssets/Icon/ElementGrass.png" height="42" alt="잎사귀"> | <img src="Assets/StreamingAssets/Icon/ElementWind.png" height="42" alt="회오리"> | <img src="Assets/StreamingAssets/Icon/ElementLight.png" height="42" alt="별빛"> | <img src="Assets/StreamingAssets/Icon/ElementDark.png" height="42" alt="초승달"> | <img src="Assets/StreamingAssets/Icon/ElementLightning.png" height="42" alt="번개"> |
 
 덱 편성 검색창에 **바람**이나 **Wind**를 입력하면 바람 속성을 가진 탄야를 찾을 수 있습니다.
 
@@ -100,13 +100,23 @@ EX에는 탄야와 웨이브 가디언을 포함한 추가 소환수와 강화�
 
 예를 들어 탄야는 원화 도감의 EX 탭에서 청록색 테두리로 보이고 덱과 손패에서는 실제 등급인 N의 은색 테두리로 보입니다.
 
-속성이 정해지지 않은 원화에는 보석이 표시되지 않습니다.
+원화 도감 92종 모두에 속성 보석이 표시됩니다.
 
 ![덱 편성에 표시된 네 등급의 테두리와 속성 보석](Docs/Screenshots/DeckPageTwo.png)
 
 ![금빛 SSR 테두리와 어둠 속성의 다크니스 제네시스](Docs/Screenshots/GalleryDark.png)
 
 ![바람 속성으로 검색한 탄야](Docs/Screenshots/ElementSearch.png)
+
+### EX 소환수 5종 속성 확정과 번개 보석 추가
+
+코치 벤은 별 문양과 응원 효과를 살려 빛으로 정했습니다.
+
+블레이즈 서포터와 링크업 블레이즈 에이스는 불, 웨이브 로드는 물, 스파크 위스프는 번개로 표시합니다.
+
+다섯 소환수의 카드 원화와 전장 원화는 도감에서 확인할 수 있습니다.
+
+![스파크 위스프의 번개 속성](Docs/Screenshots/GalleryLightning.png)
 
 ## 게임 화면
 
@@ -527,7 +537,8 @@ Esc로 일시정지한 뒤 같은 경기 재시작 또는 로비 복귀를 고�
 | [56일차](https://github.com/siwoo440/Project-E/blob/640dc6dc1b11ac9112e937f242378829690ed9f5/README.md) | 등급 글자 이미지와 카드 배지 | 덱 편성 · 소환수 도감 · 상점 · 전투 |
 | [57일차](https://github.com/siwoo440/Project-E/blob/9707101286326f219190a38aab2059b91c52025a/README.md) | 소환수 원화 도감과 전장 이미지 | 원화 도감 · 소환수 상세 · 덱 편성 · 손패 · 비네스 드래곤 소환 |
 | [58일차](https://github.com/siwoo440/Project-E/blob/fcbf4f09a35e9fb9e1574bc0b6cc10abade6c692/README.md) | 성운관 상대 편성과 자동 전투 화면 갱신 | 성운관 모의전 · 자동 전투 |
-| 59일차 | 카드 테두리와 속성 아이콘 | EX 원화 도감 · N/R/SR/SSR 테두리 · 속성 검색 · 손패와 상점 |
+| [59일차](https://github.com/siwoo440/Project-E/blob/8a30401e8b8fdcaa4e0b5cd13d41c0f7c3f93eb3/README.md) | 카드 테두리와 속성 아이콘 | EX 원화 도감 · N/R/SR/SSR 테두리 · 속성 검색 · 손패와 상점 |
+| 60일차 | EX 소환수 5종 속성 확정과 번개 보석 추가 | 원화 도감 · 스파크 위스프 |
 
 ## Windows 데모 0.1.0 검증
 
