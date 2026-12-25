@@ -46,6 +46,7 @@ public sealed partial class Arena : MonoBehaviour // 전투 장면의 화면과 
             Fill(new Rect(127,122,1025,350),new Color(.92f,.68f,.31f)); // 전장 외곽의 황금 테두리를 두른다.
             for(int i=0;i<Board.Count;i++)Art(Board.Home(i)?"Tile/Ally":Board.X(i)==4?"Tile/Neutral":"Tile/Enemy",Tile(i)); // 3열씩 양 진영과 중립 열을 구분한다.
         }
+        RouteControls(Event.current); // 메뉴와 키 입력 대기를 먼저 처리한 뒤 아래 화면에 넘긴다.
         GUI.enabled=draft==null; // 설정 중에는 뒤쪽 화면의 버튼을 막는다.
         Overlay(); // 전투 정보를 전장 위에 표시한다.
         GUI.enabled=true;OptionsMenu(); // 정지 메뉴를 최상단에 표시한다.

@@ -13,7 +13,7 @@ public sealed partial class Arena // 로비의 별도 단축키로만 밸런스 
     bool BalanceShortcut() // 로비와 검수 표에서만 F8을 처리한다.
     {
         var input=Event.current; // 키 입력이 있는 프레임만 전환을 시도한다.
-        if(draft==null && (screen=="Lobby" || screen=="Balance") && input.type==EventType.KeyDown && input.keyCode==KeyCode.F8) // 설정 중이거나 플레이 중에는 입력을 건드리지 않는다.
+        if(draft==null && (screen=="Lobby" || screen=="Balance") && prefs.Keys.Matches(ControlAction.Balance,InputKey(input.type,input.button,input.keyCode))) // 설정 중이거나 플레이 중에는 입력을 건드리지 않는다.
         {
             if(screen=="Lobby")InspectBalance(42);else screen="Lobby"; // 처음에는 기준 시드로 열고 다시 누르면 로비로 돌아간다.
             input.Use(); // 같은 입력이 다른 메뉴에 전해지지 않게 한다.
@@ -46,7 +46,9 @@ public sealed partial class Arena // 로비의 별도 단축키로만 밸런스 
         }
         string note=en?"Mixed deck = 8 starter cards + 12 welcome cards. Simulations use no player saves.":"혼합 덱은 기본 8장과 입학 선물 7종 12장을 사용합니다. 검수 결과는 저장되지 않습니다."; // 두 덱의 차이와 저장 분리를 안내한다.
         Ink(new Rect(72,530,1135,46),note,17); // 결과 표 아래에 사용한 편성 조건을 남긴다.
-        if(Button(new Rect(102,596,310,62),en?"Lobby   F8":"로비   F8",19))screen="Lobby"; // 사용자 로비로 복귀한다.
+        if(Button(new Rect(102,596,310,62),"",19))screen="Lobby"; // 기존 버튼으로도 로비에 돌아간다.
+        Label(new Rect(147,596,123,62),en?"Lobby":"로비",19); // 단축키 그림을 위한 공간을 남긴다.
+        KeyPicture(new Rect(272,606,65,42),prefs.Keys.Get(ControlAction.Balance)); // 새 검수 키를 버튼에 표시한다.
         if(Button(new Rect(482,596,310,62),en?"First sample":"첫 표본",19))InspectBalance(42); // 원래 시드로 동일 결과를 재확인한다.
         if(Button(new Rect(861,596,310,62),en?"Next sample":"다음 표본",19))InspectBalance(balanceFirstSeed+BalanceSeeds); // 중복되지 않는 다음 구간을 계산한다.
     }

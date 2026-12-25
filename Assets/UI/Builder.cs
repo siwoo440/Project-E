@@ -17,6 +17,7 @@ public sealed partial class Arena // 덱 편성 화면을 제공한다.
             searchStyle.normal.textColor=searchStyle.hover.textColor=searchStyle.focused.textColor=searchStyle.active.textColor=navy; // 포커스에 관계없이 글씨 색을 유지한다.
         }
         var cursor=GUI.skin.settings.cursorColor;GUI.skin.settings.cursorColor=navy; // 밝은 바탕에 맞춰 입력 커서를 짙게 표시한다.
+        GUI.SetNextControlName("DeckQuery");  // 검색어 입력은 일시정지 단축키보다 우선한다.
         query=GUI.TextField(new Rect(field.x+13,field.y+6,144,36),query,24,searchStyle); // 한글과 영문 검색어를 받는다.
         GUI.skin.settings.cursorColor=cursor; // 다른 입력칸의 설정을 복구한다.
         if(query.Length>0) // 검색 중에만 지우기 버튼을 제공한다.

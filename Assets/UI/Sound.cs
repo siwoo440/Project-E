@@ -22,6 +22,7 @@ public sealed partial class Arena // 메뉴와 전투의 음원을 관리한다.
         {
             try{prefs=JsonUtility.FromJson<Options>(PlayerPrefs.GetString("options"))??new Options();}catch(System.Exception){prefs=new Options();} // 손상된 설정은 초기값으로 연다.
         }
+        RestoreControls(prefs); // 이전 버전이나 손상된 키 설정을 복원한다.
         ApplyAudio(prefs); // 저장 음량을 먼저 반영한다.
     }
     void ApplyAudio(Options o) // 저장 전에도 음량을 미리 듣게 한다.

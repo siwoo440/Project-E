@@ -84,6 +84,7 @@ public sealed partial class Arena // 실제 게임 창의 프레임 버퍼만 �
     }
     void CaptureScreenState(string key) // 한 장면의 검색 조건과 설정이 다른 촬영에 섞이지 않게 한다.
     {
+        controlsOpen=false;listening=-1;shortcutDown.Clear(); // 조작 검수가 다른 캡처에 영향을 주지 않게 한다.
         reviewFlight=false;ClearFlight(); // 수동으로 맞춘 이동 시점을 다른 검수 장면으로 넘기지 않는다.
         SelectArt(-1); // 직전 검수에서 열린 원화 패널을 정리한다.
         traitProbe=-1;saveSlot=0;slotPicker=false; // 촬영마다 처음 슬롯을 가리키고 선택 패널을 닫는다.
@@ -237,6 +238,7 @@ public sealed partial class Arena // 실제 게임 창의 프레임 버퍼만 �
             if(key=="Saves" || key=="SavesEN"){screen="Start";prefs.English=key=="SavesEN";replace=true;ChooseSlot(1);if(saveSlot!=1 || replace)throw new System.InvalidOperationException("슬롯 전환 오류");slotPicker=true;} // 덮어쓰기 경고가 사라진 두 번째 저장 칸을 확인한다.
             if(key=="DealMotion" || key=="DrawMotion" || key=="DiscardMotion" || key=="FlightCheck" || key=="FlightClip")SampleTransfer(key); // 실제 배치 단계 이동을 확인한다.
             if(key=="FlightClip")yield return TransferFrames(dir); // 별도 요청 때만 연속 촬영한다.
+            if(key=="KeySettings" || key=="KeySettingsEN" || key=="KeyConflict" || key=="KeyBattle" || key=="KeyBattleEN")CheckControls(key); // 키 충돌, 취소와 변경 후 전장 입력을 검수한다.
             AcademyCapture(key); // 실습 수료와 중간 승리 기록 및 네 상대의 전투 초상을 점검한다.
             if(key=="DeckWave" || key=="DeckWaveEN" || key=="DeckPageTwo" || key=="DeckPageThree" || key=="DeckPageThreeEN")CheckCardGrid(key); // 전용 삽화와 속성 배경을 비교한다.
             if(key=="Piles" || key=="TraitTip" || key=="TraitTipEN" || key=="PilesEmpty") // 전투의 두 더미와 특징 상세를 실제 입력으로 확인한다.

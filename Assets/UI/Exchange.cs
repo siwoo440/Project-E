@@ -35,13 +35,14 @@ public sealed partial class Arena // 교환과 배치 조작을 구분한다.
     bool Handle(EventType type,Vector2 point,int button,KeyCode key) // 기준 해상도 좌표와 키 입력을 처리한다.
     {
         if(draft!=null || game.Locked || !game.Hand.Ready)return false; // 정지 화면과 확정 상태를 보호한다.
-        if(type==EventType.KeyDown && (key==KeyCode.Return || key==KeyCode.KeypadEnter)){ConfirmTurn();return true;} // 엔터로 배치를 마친다.
+        string binding=InputKey(type,button,key); // 마우스 오른쪽 버튼과 키보드 입력을 같은 방식으로 판단한다.
+        if(prefs.Keys.Matches(ControlAction.Confirm,binding)){ConfirmTurn();return true;} // 사용자가 지정한 키로 턴을 확정한다.
         if(InFlight)return false; // 이동 중에는 이전 슬롯을 클릭해 다른 카드를 버리거나 배치하지 않는다.
         int count=game.Hand.Held.Count; // 현재 카드 수에 맞춰 좌표를 검사한다.
         for(int i=0;i<count;i++) // 카드와 겹치는 마우스 입력만 처리한다.
         {
             if(!CardSlot(i,count).Contains(point))continue; // 해당 위치의 카드만 선택한다.
-            if((type==EventType.MouseDown && button==1) || (type==EventType.KeyDown && key==KeyCode.Delete)) // 마우스와 키보드가 동일한 버리기 규칙을 따른다.
+            if(prefs.Keys.Matches(ControlAction.Discard,binding)) // 지정한 키가 손패 위에서 눌렸을 때만 버린다.
             {
                 drag=-1;var card=game.Hand.Held[i]; // 손에서 사라질 카드와 원래 칸을 기억한다.
                 bool discarded=game.Discard(i); // 버리기 횟수와 취소할 배치 순서를 확인한다.

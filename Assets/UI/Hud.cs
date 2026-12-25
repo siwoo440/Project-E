@@ -13,7 +13,8 @@ public sealed partial class Arena // 게임 상태별로 안내를 전환한다.
     {
         var tint=GUI.color; // 앞서 설정한 화면색을 보존한다.
         if(!enabled)GUI.color=new Color(tint.r,tint.g,tint.b,tint.a*.46f); // 이번 턴에 쓸 수 없는 조작을 흐리게 표시한다.
-        Art("Control/Key"+key,new Rect(1155,y,42,28),ScaleMode.ScaleToFit); // 누를 쪽이 금색인 마우스와 엔터 키를 표시한다.
+        var area=new Rect(1155,y,42,28); // 기존 조작 안내의 크기와 위치를 유지한다.
+        if(key=="Drag")Art("Control/KeyDrag",area,ScaleMode.ScaleToFit);else KeyPicture(area,key); // 드래그만 고정하고 다른 키는 설정에서 읽는다.
         Label(new Rect(1198,y-1,10,30),":",15); // 기호를 키와 설명 사이의 같은 위치에 놓는다.
         Label(new Rect(1209,y-1,60,30),action,15); // 설명은 오른쪽 버튼 너비 안에서 읽을 수 있도록 한다.
         GUI.color=tint; // 다음 행과 전투 버튼에는 원래 색상을 사용한다.
@@ -24,8 +25,8 @@ public sealed partial class Arena // 게임 상태별로 안내를 전환한다.
         RoundBand(new Rect(1149,477,126,111),new Color(.79f,.63f,.33f,.92f),10); // 턴 종료 버튼과 어울리는 얇은 금빛 테두리를 만든다.
         RoundBand(new Rect(1150,478,124,109),new Color(.036f,.076f,.167f,.94f),9); // 배경 그림과 키 안내의 명암을 분리한다.
         KeyHint(484,"Drag",en?"Place":"배치",held); // 왼쪽 버튼으로 카드를 끌어 배치한다.
-        KeyHint(518,"Right",en?"Discard":"버리기",held && !game.Hand.Discarded); // 턴에 한 번만 버릴 수 있다.
-        KeyHint(552,"Enter",en?"Confirm":"턴 확정",true); // 손패가 없어도 현재 배치를 확정할 수 있다.
+        KeyHint(518,prefs.Keys.Get(ControlAction.Discard),en?"Discard":"버리기",held && !game.Hand.Discarded); // 턴에 한 번만 버릴 수 있다.
+        KeyHint(552,prefs.Keys.Get(ControlAction.Confirm),en?"Confirm":"턴 확정",true); // 손패가 없어도 현재 배치를 확정할 수 있다.
         if(game.Hand.Empty) // 뽑을 카드가 없을 때도 기존 알림을 유지한다.
         {
             RoundBand(new Rect(170,473,185,33),navy,7); // 뽑을 더미 위에만 안내한다.
