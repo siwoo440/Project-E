@@ -1,0 +1,14 @@
+using UnityEngine; // 플랫폼의 로컬 저장 위치를 조회한다.
+public sealed partial class Arena // 결과와 단일 저장 슬롯을 연결한다.
+{
+    Profile profile=new Profile(); // 실행 중의 상태를 보관한다.
+    string SavePath => System.IO.Path.Combine(Application.persistentDataPath,"profile.xml"); // 저장 슬롯 경로를 정한다.
+    string saveError=""; // 오류가 발생하면 재시도를 안내한다.
+    bool Record() // 확정된 결과만 저장한다.
+    {
+        if(game.Saved) return true; // 이미 저장된 결과를 다시 쓰지 않는다.
+        if(game.Attempt!=profile.Last) game.Gain=profile.Award(game.Attempt,game.Result,game.Stage); // 저장 재시도와 재지급을 구분한다.
+        try{profile.Save(SavePath); game.Saved=true;saveError=""; return true;} // 저장 완료 후 재도전을 허용한다.
+        catch(System.Exception){saveError="저장 실패 · 다시 시도"; return false;} // 정상 파일을 보존하고 실패를 표시한다.
+    }
+}
