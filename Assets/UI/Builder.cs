@@ -21,6 +21,12 @@ public sealed partial class Arena // 덱 편성 화면을 제공한다.
             var rect=new Rect(450+k%4*193,115+k/4*174,181,159);k++; // 네 칸을 가로로 배치한다.
             if(GUI.Button(rect,c.Name+"\n"+c.Faction+" · "+c.Rarity+"\nMP "+c.Cost+"   +")) profile.Change(c,1); // 후보 카드를 추가한다.
         }
+        Label(new Rect(40,554,370,50),"평균 비용  "+profile.Average.ToString("0.0"),19); // 평균 소모량을 표시한다.
+        for(int i=0;i<4;i++) // 진영마다 두 단계 표시를 제공한다.
+        {
+            var f=Profile.Factions[i];int t=profile.Tier(f); // 덱에 넣은 장수만 센다.
+            Label(new Rect(447+193*i,480,184,88),f+"\n"+(t==2?"◆ 2장   ◆ 4장":t==1?"◆ 2장   ◇ 4장":"◇ 2장   ◇ 4장"),16); // 해당 단계의 활성 여부를 표시한다.
+        }
         if(GUI.Button(new Rect(467,625,200,58),"초안 저장")) // 유효한 장수가 아니어도 기록한다.
         {
             try{profile.Save(SavePath);saveError="저장 완료";}catch(System.Exception){saveError="저장 실패";} // 저장 결과를 표시한다.

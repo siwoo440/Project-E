@@ -22,7 +22,7 @@ public sealed partial class Match // 배치 순서에 따라 효과 예측을 �
             u.Buff(list); // 임시 복제본에만 강화한다.
             if(u.Card.Art=="EX-01") Push(list,u,2); // 탄야의 밀어내기를 적용한다.
         }
-        return list; // 예측 상태를 돌려준다.
+        Synergy(list); return list; // 경기 시작 시의 편성을 적용한다.
     }
     public void Confirm() // 동일 명령의 중복 적용을 막는다.
     {
