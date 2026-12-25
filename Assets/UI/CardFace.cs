@@ -56,7 +56,7 @@ public sealed partial class Arena // 같은 수치와 아이콘을 여러 화면
     void Piece(Unit u) // 전장에서 유닛의 실제 이동과 타격을 재생한다.
     {
         var fight=game.Fight;var at=Tile(u.Cell); // 유닛의 현재 칸을 읽는다.
-        float phase=game.Locked?Mathf.Clamp01(1-(due-Time.time)/.42f):1; // 한 행동을 한 번만 보간한다.
+        float phase=game.Locked?Mathf.Clamp01(1-(due-BattleClock)/.42f):1; // 한 행동을 한 번만 보간한다.
         if(fight!=null && u==fight.Acting) // 이번 행동의 당사자에게만 이동이나 돌진을 적용한다.
         {
             at.position=Vector2.Lerp(Tile(fight.From).position,at.position,Mathf.SmoothStep(0,1,phase)); // 한 칸 이동에 감속을 적용한다.

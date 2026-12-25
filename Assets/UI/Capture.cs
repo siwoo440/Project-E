@@ -245,6 +245,9 @@ public sealed partial class Arena // 실제 게임 창의 프레임 버퍼만 �
             if(key=="Saves" || key=="SavesEN"){screen="Start";prefs.English=key=="SavesEN";replace=true;ChooseSlot(1);if(saveSlot!=1 || replace)throw new System.InvalidOperationException("슬롯 전환 오류");slotPicker=true;} // 덮어쓰기 경고가 사라진 두 번째 저장 칸을 확인한다.
             if(key=="DealMotion" || key=="DrawMotion" || key=="DiscardMotion" || key=="FlightCheck" || key=="FlightClip")SampleTransfer(key); // 실제 배치 단계 이동을 확인한다.
             if(key=="FlightClip")yield return TransferFrames(dir); // 별도 요청 때만 연속 촬영한다.
+            if(key.StartsWith("Soul",System.StringComparison.Ordinal) || key=="EnemySoul")ReviewFall(key); // 1막 실전에서 사망 순간의 화면과 무덤 수량을 검사한다.
+            if(key=="SoulClip")yield return SoulFrames(dir); // 검수용으로 요청받은 경우에만 퇴장 장면을 연속 저장한다.
+            if(key=="LiveFall")yield return LiveFall(); // 일시정지와 두 배속 재개 후 턴 정산까지 확인한다.
             if(key=="KeySettings" || key=="KeySettingsEN" || key=="KeyConflict" || key=="KeyBattle" || key=="KeyBattleEN")CheckControls(key); // 키 충돌, 취소와 변경 후 전장 입력을 검수한다.
             AcademyCapture(key); // 실습 수료와 중간 승리 기록 및 네 상대의 전투 초상을 점검한다.
             if(key=="DeckWave" || key=="DeckWaveEN" || key=="DeckPageTwo" || key=="DeckPageThree" || key=="DeckPageThreeEN")CheckCardGrid(key); // 전용 삽화와 속성 배경을 비교한다.

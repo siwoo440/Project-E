@@ -9,7 +9,8 @@ public sealed partial class Arena // 체력 표시는 실제 판정과 같은 �
         journal.Before(game.Fight); // 첫 스킬과 전투 종료 시 소멸의 조건을 기록한다.
         trace.Before(game.Fight); // 전장에서 제거될 수 있는 대상의 이전 값을 기억한다.
         if(settle)game.Settle();else game.Fight.Act(); // 기존 전투 계산을 한 번만 호출한다.
-        trace.After(Time.time); // 실제로 차감하거나 회복한 수치를 구한다.
+        trace.After(Time.time); // 체력 변화를 판정 직후 수집한다.
+        defeats.Observe(game,trace);QueueSouls(); // 사망으로 퇴장한 각 카드의 이동을 등록한다.
         journal.After(trace,settle,Time.time); // 같은 행동의 체력 비교 결과로만 로그와 시각 효과를 만든다.
     }
     void HealthBar(Unit u,Rect at) // 이동하거나 공격할 때에도 원화 아래의 동일한 자리를 따른다.
@@ -51,6 +52,7 @@ public sealed partial class Arena // 체력 표시는 실제 판정과 같은 �
             float opacity=Mathf.Clamp01((1-age)*3.5f); // 일정 시간 읽을 수 있게 유지한 다음 사라지게 한다.
             var tile=Tile(hit.Cell);bool heal=hit.Delta>0; // 체력 회복과 피해를 부호로 구별한다.
             var area=new Rect(tile.center.x-37,tile.y+17-24*age,74,33); // 첫 행의 이름표 영역을 침범하지 않도록 상승 폭을 제한한다.
+            if(!heal && hit.Before+hit.Delta<=0)area.x+=hit.Target.Enemy?49:-49; // 결정타 숫자는 빛의 구체를 가리지 않도록 바깥쪽으로 옮긴다.
             var tint=heal?new Color(.44f,1,.58f,opacity):new Color(1,.47f,.32f,opacity); // 초록 회복과 주홍 피해에 서로 다른 부호도 붙인다.
             OutlinedText(area,(heal?"+":"")+hit.Delta,tint,age<.18f?27:23); // 최초 타격 시에는 수치를 약간 크게 보여 준다.
         }

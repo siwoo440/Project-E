@@ -67,7 +67,41 @@ Esc 또는 상단 일시정지 버튼으로 전투를 멈추고 소리, 언어, 
 
 </details>
 
-전장에 배치한 카드는 턴 정산 후 무덤에 들어갑니다.
+아군 소환수가 쓰러지면 그 자리에서 잠시 푸른빛의 구체가 됩니다.
+
+빛에서 나온 카드가 앞면을 보인 다음, 뒷면으로 뒤집히며 오른쪽 무덤 더미에 쌓입니다.
+
+카드가 닿을 때 무덤 장수가 늘어나고, 마지막 카드가 도착한 뒤 턴 결과가 표시됩니다.
+
+![플레임폭스가 빛으로 변한 뒤 카드로 돌아가 무덤에 쌓이는 모습](Docs/Previews/GraveReturn.gif)
+
+<details>
+<summary>소환수가 쓰러진 순간부터 카드가 도착할 때까지</summary>
+
+![결정타를 맞은 칸에 남은 빛의 구체](Docs/Screenshots/SoulOrb.png)
+
+![플레임폭스의 카드 앞면](Docs/Screenshots/SoulFront.png)
+
+![무덤 더미 쪽으로 뒤집혀 이동하는 카드](Docs/Screenshots/SoulBack.png)
+
+![카드가 도착하고 무덤이 한 장으로 바뀐 장면](Docs/Screenshots/SoulLand.png)
+
+</details>
+
+부활해 전장에 남은 소환수는 무덤 장수에 포함되지 않습니다.
+
+강화 탄야가 쓰러지면 합체에 사용한 탄야 두 장이 차례로 돌아옵니다.
+
+상대 소환수는 주황빛으로 흩어지며 내 무덤에는 들어오지 않습니다.
+
+<details>
+<summary>상대 소환수의 퇴장 보기</summary>
+
+![상대 소환수의 주황빛과 그대로 유지된 아군 무덤](Docs/Screenshots/EnemySoul.png)
+
+</details>
+
+턴 정산 때는 배치했던 원본 카드를 한 번씩만 무덤에 넣습니다.
 
 뽑을 카드가 없을 때 다음 카드를 뽑으면 무덤을 다시 섞습니다.
 
@@ -667,7 +701,8 @@ Esc로 일시정지한 뒤 같은 경기 재시작 또는 로비 복귀를 고�
 | [65일차](https://github.com/siwoo440/Project-E/blob/0576cf795df8abea436314714cda4f97644693f7/README.md) | 로비 오른쪽에 재화 패널과 루미의 실습 기록 정렬 | 첫 로비 · 실습 수료 후 · 1막 완료 |
 | [66일차](https://github.com/siwoo440/Project-E/blob/b4d4be7ef5b3d6078a69ea1ccf4f3dedbebafbf9/README.md) | 카드 뽑기와 버리기에 이동 및 뒤집기 연출 추가 | 첫 손패 · 턴 보충 · 무덤 더미 |
 | [67일차](https://github.com/siwoo440/Project-E/blob/d627eaf410501774057fb7b42b652544268f9b05/README.md) | 조작 키 배정 설정과 키보드 이미지 152종 추가 | 설정 · 키 변경 · 전투 안내 · 전투 검수 |
-| 68일차 | 로비 메뉴 아이콘 6종 추가와 버튼 배치 개선 | 첫 로비 · 실습 수료 후 · 1막 완료 |
+| [68일차](https://github.com/siwoo440/Project-E/blob/2d64491e8697f0b843c3edce513891cf63010866/README.md) | 로비 메뉴 아이콘 6종 추가와 버튼 배치 개선 | 첫 로비 · 실습 수료 후 · 1막 완료 |
+| 69일차 | 소환수가 쓰러질 때 빛에서 카드로 바뀌어 무덤에 쌓이는 연출 추가 | 자동 전투 · 사망과 부활 · 무덤 더미 |
 
 ## Windows 데모 0.1.0 검증
 

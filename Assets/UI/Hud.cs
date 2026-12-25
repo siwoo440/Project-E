@@ -51,7 +51,7 @@ public sealed partial class Arena // 게임 상태별로 안내를 전환한다.
         Ink(new Rect(995,60,110,40),game.Enraged?"각성  ATK +1":"STAGE "+game.Stage,15); // 전열 강화 상태를 표시한다.
         Art("HUD/Turn",new Rect(518,2,244,111)); // 가운데 턴 표시판을 배치한다.
         Label(new Rect(538,23,204,48),"TURN "+game.Turn,27); // 장식 아래의 어두운 면 중앙에 현재 턴을 맞춘다.
-        string phase=!game.Locked?"배치 단계":!game.Fight.Ended?"자동 전투":game.Finished?"경기 결과":"턴 결과"; // 종료 단계에서 전투 중 문구를 없앤다.
+        string phase=!game.Locked?"배치 단계":!game.Fight.Ended || Returning?"자동 전투":game.Finished?"경기 결과":"턴 결과"; // 종료 단계에서 전투 중 문구를 없앤다.
         Ink(new Rect(540,74,200,34),phase,18); // 아래쪽 밝은 면 중앙에 전투 단계를 맞춘다.
         Fill(new Rect(0,504,1280,216),new Color(.03f,.075f,.2f,.27f)); // 손패 주변의 배경 명도를 조절한다.
         HandPiles(); // 왼쪽 뽑을 더미와 오른쪽 무덤의 실제 장수를 표시한다.

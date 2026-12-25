@@ -6,7 +6,7 @@ public sealed partial class Arena // 카드를 선택하고 전장으로 이동�
     static Rect CardSlot(int index,int count) => new Rect(664-count*65+index*130,518,124,182); // 손패가 중앙에 놓이도록 계산한다.
     void Begin() // 첫 전투의 손패를 연다.
     {
-        ClearFlight(); // 이전 판의 이동이나 턴 종료 예약을 초기화한다.
+        souls.Clear();ClearFlight(); // 이전 판의 이동이나 턴 종료 예약을 초기화한다.
         drag=-1;due=0;picks.Clear();game=capturing?Match.Create(profile,selectedStage):Match.NewGame(profile,selectedStage); // 선택한 챕터로 진입한다.
         if(game.Hand.Ready)StartFlight(0); // 손패 교환이 없는 첫 실습도 뒷면부터 나눠 준다.
     }
@@ -45,6 +45,7 @@ public sealed partial class Arena // 카드를 선택하고 전장으로 이동�
         PathHint(view,ghost); // 다른 유닛의 선행 행동을 반영한 첫 이동과 공격을 표시한다.
         if(drag>=0 && drag<held.Count && ghost==null)Creature(held[drag],false,new Rect(evt.mousePosition.x-38,evt.mousePosition.y-36,76,72)); // 배치 범위 밖에서도 선택한 대상을 따라 그린다.
         DrawSkills(); // 타격과 회복을 먼저 그리고 그 위에 실제 숫자를 놓는다.
+        PaintSouls(); // 타격을 받은 칸부터 무덤까지 이동을 그린다.
         HealthNumbers(); // 정산과 합체 안내가 나오기 전에 소환수의 체력 변화를 표시한다.
         PaintFlight(); // 전장 위에 뒤집히는 카드를 그리되 설정과 턴 버튼은 가리지 않는다.
         TurnAction(); // 편성 상태와 진행 버튼을 표시한다.

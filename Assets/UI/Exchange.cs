@@ -30,6 +30,7 @@ public sealed partial class Arena // 교환과 배치 조작을 구분한다.
     {
         if(InFlight){endAfterFlight=true;return;} // 착지 중 누른 버튼과 엔터를 한 번의 예약으로 처리한다.
         drag=-1;game.Confirm();Cue("03");due=Time.time+.5f; // 합체 여부와 관계없이 일반 턴 확정과 같은 시점에 행동한다.
+        OpenSouls(); // 확정 전에는 충돌로 쓰러진 소환수를 무덤에 보내지 않는다.
         journal.Open(game.Fight,Time.time); // 전장에서 배치 효과를 한 번만 재생한다.
     }
     bool Handle(EventType type,Vector2 point,int button,KeyCode key) // 기준 해상도 좌표와 키 입력을 처리한다.

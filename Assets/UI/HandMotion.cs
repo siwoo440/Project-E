@@ -18,7 +18,7 @@ public sealed partial class Arena // 패의 판정은 한 번만 수행하고 �
             return game.Hand.DrawPile.Count+waiting; // 상단과 하단에 동일한 수치를 준다.
         }
     }
-    int VisibleGraveCount=>game.Hand.Grave.Count-(InFlight && leavingCard!=null?1:0); // 버린 카드가 더미에 닿은 후에 수량을 늘린다.
+    int VisibleGraveCount=>game.Hand.Grave.Count+GraveArrivals-(InFlight && leavingCard!=null?1:0); // 버린 카드가 더미에 닿은 후에 수량을 늘린다.
     void ClearFlight() // 완료나 재시작 시 이전 카드와 예약 입력을 잊는다.
     {
         movingHand=null;leavingCard=null;endAfterFlight=false;flightAge=0; // 손패 자체를 다시 바꾸지 않는다.
@@ -81,17 +81,36 @@ public sealed partial class Arena // 패의 판정은 한 번만 수행하고 �
             if(t>=0 && t<1)MovingFace(movingHand.Held[i],PileRect(false),CardSlot(i,count),t,false); // 왼쪽 뒷면이 도착할 때 앞면으로 바뀐다.
         }
     }
-    void MovingFace(Card card,Rect from,Rect to,float t,bool discard) // 하나의 카드가 영점에 가까운 두께를 지나 회전한다.
+    static Vector2 ReturnCenter(Rect from,Rect to,float t) // 빛과 카드가 같은 곡선을 따라가게 한다.
+    {
+        var center=Vector2.Lerp(from.center,to.center,Mathf.SmoothStep(0,1,t)); // 출발과 도착에서 이동 속도를 줄인다.
+        float arc=Mathf.Min(104,from.center.y-85); // 맨 윗줄의 카드는 화면 위로 잘리지 않게 한다.
+        return center-Vector2.up*(arc*Mathf.Sin(Mathf.PI*t)); // 앞면이 살짝 떠올랐다가 더미에 내려앉는다.
+    }
+    void MovingFace(Card card,Rect from,Rect to,float t,bool discard,bool returning=false) // 하나의 카드가 영점에 가까운 두께를 지나 회전한다.
     {
         float travel=Mathf.SmoothStep(0,1,t),lift=Mathf.Sin(Mathf.PI*t); // 이륙과 착지의 수평 속도를 부드럽게 낮춘다.
         var pose=BlendSlot(from,to,travel); // 손패와 더미의 서로 다른 크기를 연결한다.
         float arc=75f+Mathf.Abs(to.center.x-from.center.x)*.065f; // 멀리 갈수록 조금 더 높은 곡선을 그린다.
         Vector2 center=pose.center-Vector2.up*(lift*arc); // 양쪽 끝에서는 반드시 원래 중심에 도착한다.
-        float yaw=Mathf.PI*Mathf.SmoothStep(0,1,Mathf.InverseLerp(.09f,.91f,t)); // 앞뒷면을 수직축으로 반 바퀴 돌린다.
+        if(returning) // 소환수가 쓰러진 칸에서 무덤으로 이어지는 빛의 꼬리를 그린다.
+        {
+            center=ReturnCenter(from,to,t); // 위쪽 칸에서는 더 낮은 궤적을 쓴다.
+            for(int i=11;i>0;i--) // 먼저 흐린 꼬리를 그린 뒤 그 위에 카드를 얹는다.
+            {
+                var point=ReturnCenter(from,to,Mathf.Max(0,t-i*.016f)); // 방금 통과한 경로를 찾는다.
+                float power=(1-i/12f)*lift; // 착지 직전에는 빛을 약하게 한다.
+                Glow(point,26+i*3,26+i*3,spiritBlue,power); // 카드 뒤에 빛이 남는다.
+                if(i%2==0)Glint(point+Vector2.up*(23*Mathf.Sin(t*24+i)),28,Mathf.Sqrt(Mathf.Max(0,power))); // 궤적에 작은 금빛 입자를 흩뿌린다.
+            }
+            Glow(center,156,197,spiritGold,lift*.8f); // 떠오를 때 카드 가장자리를 비춘다.
+        }
+        float yaw=Mathf.PI*Mathf.SmoothStep(0,1,Mathf.InverseLerp(returning?.28f:.09f,.91f,t)); // 앞뒷면을 수직축으로 반 바퀴 돌린다.
         float cosine=Mathf.Cos(yaw),width=Mathf.Abs(cosine); // 옆면이 보일 때는 투영 폭을 줄인다.
         bool back=discard?cosine<0:cosine>=0; // 회전 중간에 그림을 바꿔 글자와 그림의 좌우 반전을 막는다.
         float roll=(discard?1:-1)*lift*(11f-16f*travel); // 손목으로 살짝 비틀었다가 수평으로 놓는 기울기다.
         float scale=1+.12f*lift; // 카드를 들어 올릴 때 가까워지는 느낌을 준다.
+        if(returning)scale*=Mathf.SmoothStep(.08f,1,Mathf.Clamp01(t/.205f)); // 구체 안에서 작은 카드가 펼쳐진다.
         var original=GUI.matrix;var tint=GUI.color; // 해상도별 확대와 다른 UI의 색을 보존한다.
         GUI.matrix=original*Matrix4x4.TRS(center,Quaternion.Euler(0,0,roll),new Vector3(pose.width*scale/124,pose.height*scale/182,1)); // 손패 크기의 로컬 좌표에서 그린다.
         var plane=GUI.matrix;float half=Mathf.Max(1.7f,62*width); // 옆면에도 금빛 두께가 남는다.
@@ -100,7 +119,7 @@ public sealed partial class Arena // 패의 판정은 한 번만 수행하고 �
         if(width>.055f) // 얇은 모서리에서는 글자 렌더링을 생략한다.
         {
             GUI.matrix=plane*Matrix4x4.Scale(new Vector3(width,1,1)); // 카드 내부의 숫자와 장식도 함께 회전시킨다.
-            if(back)DrawCardBack(cardBox);else Face(cardBox,card,false,game.Mp<card.Cost); // 착지한 손패와 동일한 그림을 사용한다.
+            if(back)DrawCardBack(cardBox);else Face(cardBox,card,false,!returning && game.Mp<card.Cost); // 착지한 손패와 동일한 그림을 사용한다.
             RoundBand(cardBox,new Color(.04f,.07f,.15f,.42f*(1-width)),7); // 회전하면서 비스듬해진 면의 밝기를 낮춘다.
         }
         GUI.matrix=plane; // 얇은 카드 가장자리에는 앞면의 축소 비율을 적용하지 않는다.
