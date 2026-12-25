@@ -6,6 +6,7 @@ public sealed partial class Arena // 새 게임과 이어하기를 구분한다.
     bool Menu() // 전투 전에 표시할 화면을 선택한다.
     {
         if(screen=="Lesson"){Lesson();return true;} // 실습 중에는 다른 입력을 막는다.
+        if(screen=="Shop"){Shop();return true;} // 상품 선택과 구매 확인을 진행한다.
         if(screen=="Collection"){Collection();return true;} // 도감을 연다.
         if(screen=="Deck"){Builder();return true;} // 덱 편성 화면으로 진입한다.
         if(screen=="Battle") return false; // 준비가 되면 전투 화면으로 진입한다.

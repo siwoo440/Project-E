@@ -153,6 +153,11 @@ public sealed partial class Arena // 실제 게임 창의 프레임 버퍼만 �
             if(key=="LearnPair" || key=="LearnRefund" || key=="LearnSynergy" || key=="LearnEnd")CheckLessonCase(key); // 직접 조작이 필요한 세부 단계를 검증한다.
             StageCapture(key); // 경기별 적 구성과 최초·재승·잠김 안내를 검수한다.
             ResultCapture(key); // 경기별 승리·재승·패배·동점과 보상 중복 여부를 검증한다.
+            if(key=="Shop" || key=="ShopEN" || key=="Pack" || key=="ShopConfirm") // 검수용 캠페인의 경기 보상으로 상품을 확인한다.
+            {
+                profile=Walkthrough.Check(message=>Debug.Log(message));prefs.English=key=="ShopEN"; // 사용자 계정에 접근하지 않고 실제 획득 골드를 재현한다.
+                OpenShop(key=="Pack" || key=="ShopEN"?ShopGoods.Pack:ShopGoods.Rare);shopConfirm=key=="ShopConfirm"; // 결제 전에 재화와 내용을 확인하는 화면까지 촬영한다.
+            }
             if(key=="Battle"){Begin();game.Place(2,9);game.Place(2,15);} // 실제 배치 규칙으로 두 기를 놓는다.
             yield return null;yield return null;yield return new WaitForEndOfFrame(); // 글꼴과 사용자 인터페이스가 그려지길 기다린다.
             yield return new WaitForSecondsRealtime(.4f);yield return new WaitForEndOfFrame(); // 그래픽 장치가 초기화될 때까지 기다린다.
