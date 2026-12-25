@@ -61,6 +61,27 @@ public sealed partial class Arena // 실제 게임 창의 프레임 버퍼만 �
         if(school.Step!=target || profile.Learned!=(target==10) || profile.TutorialDone)throw new System.InvalidOperationException("실습 기록 오류 "+target); // 학습과 수료가 혼동되지 않도록 확인한다.
         Debug.Log("Lesson OK step "+school.Step+" unit "+school.Number); // 세부 안내와 일곱 단원의 대응을 남긴다.
     }
+    void CheckCardGrid(string key) // 실제 편성 목록의 모든 페이지와 선택을 임시 덱으로 검사한다.
+    {
+        screen="Deck";prefs.English=key.EndsWith("EN",System.StringComparison.Ordinal); // 한글과 영어 검수 조건을 선택한다.
+        for(int i=0;i<gridCapacity;i++) // 카드끼리 겹치거나 하단 페이지 이동 영역을 침범하지 않아야 한다.
+        {
+            var rect=GridCardRect(i);if(rect.x<447 || rect.xMax>946 || rect.y<121 || rect.yMax>429)throw new System.InvalidOperationException("편성 카드 경계 오류"); // 프레임과 인접 영역의 간격을 확인한다.
+            for(int j=0;j<i;j++)if(rect.Overlaps(GridCardRect(j)))throw new System.InvalidOperationException("편성 카드 겹침"); // 각 클릭 영역이 독립적이어야 한다.
+        }
+        var wave=Card.Get("EX-03");int owned=profile.Count(wave); // 웨이브 가디언을 한 장 뺐다가 되돌린다.
+        if(!profile.Change(wave,-1))throw new System.InvalidOperationException("편성 취소 오류"); // 추가할 자리를 확보한다.
+        query="guardian";filter=2;if(!Matches(wave) || Matches(Card.Get("N-01")))throw new System.InvalidOperationException("검색 오류"); // 영문 부분 검색과 등급 조건을 함께 적용한다.
+        PickCard(wave);if(focused!=wave || profile.Count(wave)!=owned-1)throw new System.InvalidOperationException("단일 선택 오류"); // 먼저 선택했을 때 덱은 그대로 유지한다.
+        PickCard(wave);if(profile.Count(wave)!=owned || !profile.ValidDeck)throw new System.InvalidOperationException("더블클릭 오류"); // 두 번째 입력으로 같은 카드가 한 장 추가돼야 한다.
+        query="";filter=0;saveError=""; // 검색 검사를 마친 뒤 전체 목록으로 돌아간다.
+        if(key.StartsWith("DeckPage",System.StringComparison.Ordinal)) // 두 번째와 세 번째 페이지에 모든 카드를 표시한다.
+        {
+            foreach(var card in Card.All)if(profile.Owned(card)==0)profile.Acquire(card); // 실제 사용자 계정과 분리된 임시 도감만 채운다.
+            deckPage=key.Contains("Three")?2:1; // 마지막 장에 접근할 수 있는지 검수한다.
+        }
+        Debug.Log("Card grid OK "+key+" select search double click 20 cards"); // 입력 검사를 통과한 화면 이름을 기록한다.
+    }
     void CaptureScreenState(string key) // 한 장면의 검색 조건과 설정이 다른 촬영에 섞이지 않게 한다.
     {
         saveSlot=0;slotPicker=false; // 촬영마다 처음 슬롯을 가리키고 선택 패널을 닫는다.
@@ -162,6 +183,7 @@ public sealed partial class Arena // 실제 게임 창의 프레임 버퍼만 �
             if(key=="Video" || key=="VideoEN" || key=="VideoDefault" || key=="DisplaySettings")VerifyDisplay(key); // 화면 선택과 취소를 검증한 뒤 임시 선택만 촬영한다.
             if(key=="Saves" || key=="SavesEN"){screen="Start";prefs.English=key=="SavesEN";replace=true;ChooseSlot(1);if(saveSlot!=1 || replace)throw new System.InvalidOperationException("슬롯 전환 오류");slotPicker=true;} // 덮어쓰기 경고가 사라진 두 번째 저장 칸을 확인한다.
             AcademyCapture(key); // 실습 수료와 중간 승리 기록 및 네 상대의 전투 초상을 점검한다.
+            if(key=="DeckWave" || key=="DeckWaveEN" || key=="DeckPageTwo" || key=="DeckPageThree" || key=="DeckPageThreeEN")CheckCardGrid(key); // 전용 삽화와 속성 배경을 비교한다.
             if(key=="Battle"){Begin();game.Place(2,9);game.Place(2,15);} // 실제 배치 규칙으로 두 기를 놓는다.
             yield return null;yield return null;yield return new WaitForEndOfFrame(); // 글꼴과 사용자 인터페이스가 그려지길 기다린다.
             yield return new WaitForSecondsRealtime(.4f);yield return new WaitForEndOfFrame(); // 그래픽 장치가 초기화될 때까지 기다린다.

@@ -38,7 +38,7 @@ public sealed partial class Arena // 덱 편성 화면을 제공한다.
     }
     void CardBrowser() // 편성에 사용할 수 있는 소환수를 최대 네 열로 배치한다.
     {
-        var cards=Card.All.Where(Matches).ToArray(); // 검색 결과 수에 맞춰 각 카드의 높이를 결정한다.
+        var cards=Card.All.Where(Matches).ToArray(); // 보유 카드 중 이름과 등급이 일치하는 항목을 고른다.
         if(cards.Length==0) // 빈 목록에는 조건을 다시 선택하는 방법을 안내한다.
         {
             Art("Icon/Deck",new Rect(813,198,64,64),ScaleMode.ScaleToFit); // 빈 목록의 중앙에 카드 아이콘을 그린다.
@@ -47,18 +47,13 @@ public sealed partial class Arena // 덱 편성 화면을 제공한다.
             return; // 빈 목록에는 카드 입력 영역을 만들지 않는다.
         }
         if(lastQuery!=query || lastFilter!=filter){deckPage=0;lastQuery=query;lastFilter=filter;} // 새 조건은 첫 페이지에서 시작한다.
-        Browse(ref deckPage,(cards.Length+8)/9,555,430,283); // 한 쪽에 아홉 장까지만 배치한다.
-        int first=deckPage*9;int length=Mathf.Min(9,cards.Length-first); // 마지막 쪽의 실제 표시 수량을 읽는다.
-        if(focused==null || System.Array.IndexOf(cards,focused,first,length)<0)focused=cards[first]; // 페이지 밖 카드의 상세 표시를 막는다.
-        for(int i=0;i<length;i++) // 세 열과 세 행으로 오른쪽 상세 영역을 확보한다.
+        Browse(ref deckPage,(cards.Length+gridCapacity-1)/gridCapacity,555,432,283); // 검색 결과를 여덟 장씩 넘긴다.
+        int first=deckPage*gridCapacity;int length=Mathf.Min(gridCapacity,cards.Length-first); // 마지막 페이지의 빈 자리는 비워 둔다.
+        if(focused==null || System.Array.IndexOf(cards,focused,first,length)<0)focused=cards[first]; // 필터와 페이지에 맞게 상세 카드를 고른다.
+        for(int i=0;i<length;i++) // 네 열 두 줄을 채워 오른쪽 상세 영역을 확보한다.
         {
-            var box=new Rect(449+i%3*166,130+i/3*99,159,95);var c=cards[first+i]; // 실제 클릭 영역에 원화를 맞춘다.
-            var face=ButtonFace(box); // 클릭하기 전에 해당 카드를 올려 표시한다.
-            if(c==focused)Art("Control/Selected",new Rect(face.x-4,face.y-6,face.width+8,face.height+12)); // 현재 선택을 외곽 금색으로 나타낸다.
-            Art("Frame/Panel",face); // 카드 정보를 밝은 원화 위에 표시한다.
-            Art("Units/"+c.Art,new Rect(face.x+9,face.y+6,77,56),ScaleMode.ScaleToFit); // 실제 소환수의 초상을 표시한다.
-            Ink(new Rect(face.x+84,face.y+6,67,58),c.Rarity+"\nMP "+c.Cost,14); // 상세 보기 전에도 등급과 비용을 알려 준다.
-            Ink(new Rect(face.x+6,face.y+60,147,28),c.Name,14); // 긴 이름이 들어가는 폭을 보장한다.
+            var box=GridCardRect(i);var c=cards[first+i]; // 표시와 입력에 동일한 좌표를 사용한다.
+            GridCard(box,c,c==focused); // 전투 카드와 같은 세로형 프레임에 정보를 표시한다.
             if(GUI.Button(box,"",GUIStyle.none))PickCard(c); // 한 번 누르면 상세, 두 번 누르면 추가한다.
         }
         DetailPanel(focused); // 선택한 한 장에 대한 능력과 편성 상한을 표시한다.
