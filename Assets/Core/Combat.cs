@@ -3,7 +3,7 @@ using System.Linq; // 전방 유닛부터 순서를 계산한다.
 public sealed partial class Combat // 자동 전투 한 턴의 진행을 관리한다.
 {
     public readonly List<Unit> Units; // 이번 턴에 사용할 유닛을 보관한다.
-    public bool EnemyFirst; public Combat(IEnumerable<Unit> units,bool enemyFirst=false){Units=units.ToList();EnemyFirst=enemyFirst;} // 준비 단계에서 만든 상태를 받는다.
+    public bool EnemyFirst; public Combat(IEnumerable<Unit> units,bool enemyFirst=false,int evadeSeed=325){Units=units.ToList();EnemyFirst=enemyFirst;random=new System.Random(evadeSeed);} // 준비 단계에서 만든 상태를 받는다.
     public IEnumerable<Unit> Order() // 한 주기 동안의 행동 순서를 고정한다.
     {
         var teams=Units.OrderBy(u=>u.Enemy?Board.X(u.Cell):-Board.X(u.Cell)).ThenBy(u=>Board.Y(u.Cell)).ToLookup(u=>u.Enemy); // 각 진영의 전방과 행 순서로 정렬한다.

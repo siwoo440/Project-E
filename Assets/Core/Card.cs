@@ -5,13 +5,14 @@ public sealed class Card // 변하지 않는 카드 정의를 보관한다.
     public readonly string Id,Art,Name,English,Rarity,Faction; // 식별자·표시명·등급·진영을 보관한다.
     public readonly int Cost,Attack,Hp; // 전투의 기본 비용과 능력치를 기록한다.
     public readonly string ElementKo,ElementEn,SkillKo,SkillEn; // 한글과 영문의 속성 및 능력 설명을 보관한다.
-    public readonly bool EnrollmentGift; // 새 보유 목록에 한 장씩 추가할 카드를 구별한다.
-    public Card(string id,string art,string name,string english,string rarity,string faction,int cost,int attack,int hp,string elementKo,string elementEn,string skillKo,string skillEn,bool enrollmentGift=false) // 전체 카드 정보를 한 번만 등록한다.
+    public readonly int EnrollmentCopies; // 입학 때 받는 소환수별 보유 장수를 기록한다.
+    public bool EnrollmentGift => EnrollmentCopies>0; // 입학 카드와 상점 전용 등급을 구분한다.
+    public Card(string id,string art,string name,string english,string rarity,string faction,int cost,int attack,int hp,string elementKo,string elementEn,string skillKo,string skillEn,int enrollmentCopies=0) // 전체 카드 정보를 한 번만 등록한다.
     {
         Id=id; Art=art; Name=name; English=english; Rarity=rarity; Faction=faction; // 표시 정보와 데이터 키를 연결한다.
         Cost=cost; Attack=attack; Hp=hp; // 기본 수치를 저장한다.
         ElementKo=elementKo;ElementEn=elementEn;SkillKo=skillKo;SkillEn=skillEn; // 도감과 카드 화면의 설명을 동일하게 유지한다.
-        EnrollmentGift=enrollmentGift; // 기본 덱과 별도 보유 카드의 지급 여부를 기록한다.
+        EnrollmentCopies=enrollmentCopies; // 보유 장수와 실제 편성 장수를 분리한다.
     }
     public static readonly Card[] All=CardCatalog.Create(); // 공개 카드 데이터의 순서를 고정한다.
     static readonly Dictionary<string,Card> byKey=CardCatalog.Index(All); // 입력 데이터를 한 번 검사하고 빠른 조회를 준비한다.

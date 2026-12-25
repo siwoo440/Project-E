@@ -6,7 +6,7 @@ public sealed partial class Unit // 키워드와 발동 기록을 보관한다.
 }
 public sealed partial class Combat // 피해와 사망 후 효과를 순서대로 처리한다.
 {
-    readonly System.Random random=new System.Random(325); public bool Tide; // 회피 난수와 사망 회복을 관리한다.
+    readonly System.Random random; public bool Tide; // 회피 난수와 사망 회복을 관리한다.
     public void Banish() // 전투 종료 시 살아 있는 블레이즈 에이스의 소멸을 처리한다.
     {
         foreach(var ace in Units.Where(u=>u.Card.Art=="EX-06").ToArray()) // 처리할 수 있는 소환수만 순회한다.

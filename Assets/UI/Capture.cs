@@ -81,7 +81,7 @@ public sealed partial class Arena // 실제 게임 창의 프레임 버퍼만 �
         foreach(var card in Card.All)if(profile.Owned(card)==0)profile.Acquire(card); // 미획득 카드도 한 장씩 채워 모든 등급을 검사한다.
         if(key=="DeckFull" || key=="DeckEN") // 도감 전체가 20종을 넘어도 합법적인 덱만 검수한다.
         {
-            profile=Profile.MixedReviewDeck(); // 규정 덱 여덟 종과 신규 소환수 열두 종을 한 장씩 편성한다.
+            profile=Profile.MixedReviewDeck(true); // 화면 검사에 한해 규정 여덟 종과 신규 열두 종을 한 장씩 편성한다.
             foreach(var card in Card.All)if(profile.Owned(card)==0)profile.Acquire(card); // 편성하지 않은 네 종은 도감과 필터 확인용으로만 보유한다.
         }
         Debug.Log("Card screen "+key+" filter "+filter+" query "+query.Length+" en "+prefs.English+" deck "+profile.Deck.Length+" types "+System.Array.FindAll(Card.All,c=>profile.Count(c)>0).Length); // 임시 상태의 합계와 표시 조건을 기록한다.
@@ -156,6 +156,7 @@ public sealed partial class Arena // 실제 게임 창의 프레임 버퍼만 �
                 prefs.English=key=="NewSummonsEN";profile=Profile.MixedReviewDeck();selectedStage=2;screen="Battle"; // 무작위 일반전의 첫 전장을 선택한다.
                 game=Match.Create(profile,selectedStage,false,49); // 같은 시드로 한국어와 영어 화면을 재현한다.
             }
+            if(key=="Balance" || key=="BalanceEN"){prefs.English=key=="BalanceEN";InspectBalance(42);} // 실제 216경기의 검수 결과를 두 언어로 확인한다.
             if(key=="Battle"){Begin();game.Place(2,9);game.Place(2,15);} // 실제 배치 규칙으로 두 기를 놓는다.
             yield return null;yield return null;yield return new WaitForEndOfFrame(); // 글꼴과 사용자 인터페이스가 그려지길 기다린다.
             yield return new WaitForSecondsRealtime(.4f);yield return new WaitForEndOfFrame(); // 그래픽 장치가 초기화될 때까지 기다린다.

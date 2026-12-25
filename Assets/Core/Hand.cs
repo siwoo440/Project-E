@@ -5,12 +5,13 @@ public sealed partial class Hand // 손패와 덱을 같은 규칙으로 순환�
 {
     public readonly List<Card> DrawPile, Held=new List<Card>(), Grave=new List<Card>(); // 덱·손패·묘지를 분리한다.
     readonly System.Random random; // 섞기 순서를 시드로 재현한다.
+    internal readonly int Seed; // 같은 게임의 회피 순서를 경기별로 재현한다.
     public bool Ready {get; private set;} // 첫 교환이 끝난 상태를 기록한다.
     public static List<Card> Starter() => "N-01 EX-01 N-05 N-09 EX-03 N-02 EX-02 R-08 N-01 N-05 N-09 N-02 EX-01 EX-02 EX-03 R-08 N-01 N-05 N-09 N-02".Split(' ').Select(Card.Get).ToList(); // 첫 전투의 순서를 지정한다.
     public Hand(List<Card> deck,int seed,bool shuffle=false) // 첫 손패를 지급한다.
     {
         if(deck.Count!=20) throw new System.ArgumentException("20장 필요"); // 미완성 덱을 거절한다.
-        random=new System.Random(seed); DrawPile=new List<Card>(deck); // 원본 편성을 복제한다.
+        Seed=seed;random=new System.Random(seed); DrawPile=new List<Card>(deck); // 원본 편성을 복제한다.
         if(shuffle) Shuffle(); // 학습 경기 이외에는 섞는다.
         Held.AddRange(DrawPile.GetRange(0,5)); DrawPile.RemoveRange(0,5); // 다섯 장을 손으로 옮긴다.
     }

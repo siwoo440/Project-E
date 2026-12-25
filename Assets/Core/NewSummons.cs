@@ -3,25 +3,28 @@ using System.Linq; // 인접 대상과 생존 아군의 순서를 결정한다.
 
 public sealed partial class Profile // 규정 덱과 입학 시 보유하는 추가 소환수를 나눈다.
 {
-    internal static string[] StartingCollection() => Hand.Starter().Select(c=>c.Id).Concat(Card.All.Where(c=>c.EnrollmentGift).Select(c=>c.Id)).ToArray(); // 기본 덱 20장과 추가 12장의 보유 목록을 만든다.
-    internal static Profile MixedReviewDeck() // 20종을 편성한 검증 전용 프로필을 실제 출전 규칙으로 만든다.
+    static IEnumerable<Card> EnrollmentCards() => Card.All.SelectMany(c=>Enumerable.Repeat(c,c.EnrollmentCopies)); // 등록 장수에 따라 일곱 종을 열두 장으로 펼친다.
+    internal static string[] StartingCollection() => Hand.Starter().Concat(EnrollmentCards()).Select(c=>c.Id).ToArray(); // 규정 20장에 입학 보유 카드만 더한다.
+    internal static Profile MixedReviewDeck(bool allTypes=false) // 시뮬레이션과 화면 경계 검사용 덱을 따로 만든다.
     {
-        var p=new Profile{Unlocked=4}; // 검증할 네 경기를 모두 사용할 수 있게 한다.
-        foreach(var card in Hand.Starter().Distinct()) // 규정 덱의 여덟 종을 한 장씩 남긴다.
+        var p=new Profile{Unlocked=4}; // 검증 전용 프로필로 사용자 저장을 보호한다.
+        foreach(var card in Hand.Starter().Distinct()) // 규정 덱의 여덟 종을 한 장씩 유지한다.
         {
-            while(p.Count(card)>1)if(!p.Change(card,-1))throw new System.InvalidOperationException("기본 카드 수량 오류"); // 기존 덱에서 중복된 열두 장을 뺀다.
+            while(p.Count(card)>1)if(!p.Change(card,-1))throw new System.InvalidOperationException("기본 카드 수량 오류"); // 중복분 열두 장을 편성에서 뺀다.
         }
-        foreach(var card in Card.All.Where(c=>c.EnrollmentGift)) // 입학 선물 열두 장을 더한다.
+        var groups=allTypes?Card.All.Where(c=>c.EnrollmentGift || c.Rarity=="SR"):EnrollmentCards(); // 화면 경계 검수만 상점 전용 카드까지 포함한다.
+        foreach(var card in groups) // 일반 혼합 덱은 실제 지급 카드 열두 장만 사용한다.
         {
-            if(!p.Change(card,1))throw new System.InvalidOperationException("추가 카드 편성 오류 "+card.Id); // 실제 보유 목록에 있는 카드를 사용한다.
+            if(allTypes && p.Owned(card)==0)p.Acquire(card); // 검수 전용 도감의 미보유 카드만 한 장씩 확보한다.
+            if(!p.Change(card,1))throw new System.InvalidOperationException("추가 카드 편성 오류 "+card.Id); // 소유량과 출전 한도를 모두 적용한다.
         }
-        if(!p.ValidDeck || p.Deck.Distinct().Count()!=20)throw new System.InvalidOperationException("검증용 20종 20장 덱 오류"); // 정상 덱만 검증에 투입한다.
-        return p; // 현재 사용자 저장에 접근하지 않는 독립 객체를 반환한다.
+        if(!p.ValidDeck || p.Deck.Distinct().Count()!=(allTypes?20:15))throw new System.InvalidOperationException("검증용 혼합 덱 오류"); // 다른 열두 종류와 입학 열두 장의 검사를 구별한다.
+        return p; // 사용자 저장에 접근하지 않는 독립 객체를 반환한다.
     }
-    internal void CompleteCollection() // 업데이트 이전에 생성한 프로필의 보유 목록을 보강한다.
+    internal void CompleteCollection() // 추가 소환수가 없던 구 버전의 보유 카드만 보강한다.
     {
-        var missing=Card.All.Where(c=>c.EnrollmentGift && Owned(c)==0).Select(c=>c.Id).ToArray(); // 이미 구매하거나 획득한 소환수는 유지한다.
-        if(missing.Length>0)Cards=Cards.Concat(missing).ToArray(); // 부족한 입학 카드를 한 번씩만 지급하고 덱과 재화는 보존한다.
+        if(Card.All.Any(c=>c.EnrollmentGift && Owned(c)>0))return; // 49일차 및 신규 계정의 보유 수량과 보상은 그대로 유지한다.
+        Cards=Cards.Concat(EnrollmentCards().Select(c=>c.Id)).ToArray(); // 기존 덱과 재화, 슬롯을 바꾸지 않고 입학 카드만 지급한다.
     }
 }
 public sealed partial class Unit // 신규 소환수의 배치 효과를 예측과 확정에 똑같이 적용한다.

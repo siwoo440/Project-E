@@ -8,12 +8,12 @@ public struct FirstAction // 상대 선행, 교대, 전투 조기 종료를 포�
     public enum Outcome { Wait,Move,Attack,Defeated,Finished } // 대기와 차례 도달 전 종료를 구분한다.
     public Outcome Result;public int Start,Before,Origin,End,Hit,Damage; // 배치와 실제 행동 사이의 이동을 각각 보관한다.
     public Unit Target; // 복제한 상대를 원래 미리보기의 소환수에 연결한다.
-    public static FirstAction Predict(IList<Unit> view,int selected,bool enemyFirst,bool tide) // 화면에 이미 보이는 배치와 같은 인원으로 계산한다.
+    public static FirstAction Predict(IList<Unit> view,int selected,bool enemyFirst,bool tide,int evadeSeed=325) // 화면에 이미 보이는 배치와 같은 인원으로 계산한다.
     {
         if(selected<0 || selected>=view.Count)throw new System.ArgumentOutOfRangeException(nameof(selected)); // 없는 유닛의 경로를 표시하지 않는다.
         var copies=new Unit[view.Count]; // 원본과 동일한 인덱스로 대상의 정체를 유지한다.
         for(int i=0;i<copies.Length;i++)copies[i]=view[i].Copy(); // 위치와 수치, 능력 사용 여부를 변경 가능한 사본으로 분리한다.
-        var actor=copies[selected];var fight=new Combat(copies,enemyFirst){Tide=tide}; // 실제 선행 진영과 회복 효과를 같은 규칙으로 적용한다.
+        var actor=copies[selected];var fight=new Combat(copies,enemyFirst,evadeSeed){Tide=tide}; // 실제 선행 진영과 회복 효과를 같은 규칙으로 적용한다.
         int cell=actor.Cell;var prediction=new FirstAction{Start=cell,Before=cell,Origin=cell,End=cell,Hit=-1,Result=Outcome.Finished}; // 조기 종료되면 공격이나 이동을 잘못 표시하지 않는다.
         for(int i=0;i<copies.Length && fight.Act();i++) // 첫 행동 주기까지만 보조 전투를 진행한다.
         {

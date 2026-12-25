@@ -22,9 +22,9 @@ public static partial class Check // 열두 소환수의 고유한 적용 범위
         var attacker=new Unit(Card.Get("N-01"),2);var fragile=new Unit(Card.Get("N-05"),3,true){Hp=1}; // 체력을 넘는 치명타를 준비한다.
         Expect(FirstAction.Predict(new[]{attacker,fragile},0,false,false).Damage==1,"남은 체력만큼 피해 예측"); // 사망할 때 초과 피해를 두 번 빼지 않는다.
         var p=new Profile();var added=Card.All.Where(c=>c.EnrollmentGift).ToArray(); // 신규 프로필과 입학 선물을 조회한다.
-        Expect(Card.All.Length==24 && added.Length==12 && Profile.Factions.All(f=>Card.All.Count(c=>c.Faction==f)==6),"진영 균형"); // 네 진영이 여섯 종씩인지 확인한다.
-        Expect(p.Cards.Length==32 && p.ValidDeck && added.All(c=>p.Owned(c)==1 && p.Count(c)==0),"32장 보유와 20장 덱"); // 지급과 편성을 분리한다.
-        Expect(Profile.MixedReviewDeck().Deck.Distinct().Count()==20,"덱 편성 20종"); // 검수와 실제 출전의 한도가 같은지 확인한다.
+        Expect(Card.All.Length==24 && added.Length==7 && Card.All.Count(c=>c.Rarity=="SR")==5 && Profile.Factions.All(f=>Card.All.Count(c=>c.Faction==f)==6),"진영 균형"); // 네 진영이 여섯 종씩인지 확인한다.
+        Expect(p.Cards.Length==32 && p.ValidDeck && added.All(c=>p.Owned(c)==c.EnrollmentCopies && p.Count(c)==0),"32장 보유와 20장 덱"); // 지급과 편성을 분리한다.
+        Expect(Profile.MixedReviewDeck(true).Deck.Distinct().Count()==20 && Profile.MixedReviewDeck().Deck.Distinct().Count()==15,"덱 편성 20종"); // 검수와 실제 출전의 한도가 같은지 확인한다.
         Expect(added.All(c=>Unit.Mirror(c.Art,false)==(c.Art=="N-07" || c.Art=="N-16")),"신규 원화 방향"); // 왼쪽을 보는 두 원화를 아군 쪽에서 반전한다.
         CheckBoon("N-07",0,1,false);CheckBoon("N-14",1,0,false);CheckBoon("N-16",1,1,false); // 각 일반 소환수의 인접 능력을 확인한다.
         CheckBoon("R-04",2,0,false);CheckBoon("SR-01",2,0,true);CheckBoon("SR-13",1,1,true); // 레어와 고등급 소환수의 부여 범위를 대조한다.
@@ -52,7 +52,7 @@ public static partial class Check // 열두 소환수의 고유한 적용 범위
             Expect(p.Cards.Length==32 && p.Gold==300 && p.ValidDeck,"기존 사용자 지급"); // 재화나 덱을 바꾸지 않고 빠진 카드만 준다.
             ShopReceipt receipt;var sr=new ShopOffer(p,ShopGoods.SuperRare); // 신규 등급의 단품 가격과 지급을 확인한다.
             Expect(p.Buy(sr,path,out receipt) && p.Gold==0 && receipt.Cards.Single().Rarity=="SR","슈퍼 레어 300골드"); // 한 장을 더 받을 수 있어야 한다.
-            p=Profile.Load(path);Expect(p.Cards.Length==33 && p.Owned(sr.Single)==2 && p.Gold==0,"추가 구매와 재접속"); // 두 번째 로드에서 입학 지급을 반복하지 않는다.
+            p=Profile.Load(path);Expect(p.Cards.Length==33 && p.Owned(sr.Single)==1 && p.Gold==0,"추가 구매와 재접속"); // 두 번째 로드에서 입학 지급을 반복하지 않는다.
             Expect(new ShopOffer(p,ShopGoods.Pack).Odds=="N 60%   R 25%   SR 12%   SSR 3%","네 등급 팩 가중치"); // 일반 팩의 표기와 등급 구성을 확인한다.
         }
         finally // 사용한 임시 슬롯만 정리한다.
