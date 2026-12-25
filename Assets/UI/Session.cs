@@ -23,7 +23,7 @@ public sealed partial class Arena // 새 게임과 이어하기를 구분한다.
         if(existing && GUI.Button(new Rect(470,400,340,64),"이어하기")) // 마지막으로 저장된 진행을 선택한다.
         {
             try{profile=Profile.Load(SavePath);screen="Deck";} // 초안의 유효성을 다시 확인한다.
-            catch(System.Exception){saveError="저장 파일 확인 필요";} // 손상된 파일을 덮어쓰지 않는다.
+            catch(System.Exception){try{profile=Profile.Load(SavePath+".bak");saveError="백업으로 복구";screen="Deck";}catch(System.Exception){saveError="저장 파일 확인 필요";}} // 손상된 파일을 덮어쓰지 않는다.
         }
         Label(new Rect(240,500,800,60),saveError); return true; // 전투 입력을 차단한다.
     }

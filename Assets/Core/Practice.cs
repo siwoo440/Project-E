@@ -11,7 +11,7 @@ public sealed partial class Match // 첫 세 경기를 연결한다.
     {
         if(stage<1 || stage>Names.Length || stage>p.Unlocked || !p.ValidDeck) throw new System.InvalidOperationException("출전 조건"); // 잠긴 경기를 차단한다.
         var deck=stage==1?Hand.Starter():new System.Collections.Generic.List<Card>(System.Array.ConvertAll(p.Deck,Card.Get)); // 학습 전투는 규정 덱을 유지한다.
-        var m=new Match(new Hand(deck,42,stage>1)){Stage=stage,Training=stage==1,EnemyHp=stage==1?3:stage==2?5:stage==3?6:8}; // 일반전 초기 체력을 적용한다.
+        var m=new Match(new Hand(deck,42,stage>1)){Stage=stage,Training=stage==1,EnemyHp=stage==1?3:stage==2?5:stage==3?6:6}; // 일반전 초기 체력을 적용한다.
         m.Mp+=m.ManaBonus;m.Hand.Start();m.Enemies();return m; // 고정된 덱으로 계산한 효과를 적용한다.
     }
 }

@@ -10,7 +10,7 @@ public sealed partial class Arena // 덱 편성 화면을 제공한다.
         int j=0; // 선택된 카드의 표시 순서를 기억한다.
         foreach(var c in Card.All.Where(c=>profile.Count(c)>0)) // 편성한 종류만 나열한다.
         {
-            if(GUI.Button(new Rect(52,115+54*j++,350,47),c.Name+"  × "+profile.Count(c)+"   −"))profile.Change(c,-1); // 한 장씩 덜어낸다.
+            if(GUI.Button(new Rect(52,109+42*j++,350,38),c.Name+"  × "+profile.Count(c)+"   −"))profile.Change(c,-1); // 한 장씩 덜어낸다.
         }
         Label(new Rect(436,32,126,48),"카드 검색",18); // 검색칸을 안내한다.
         GUI.skin.textField.fontSize=20;query=GUI.TextField(new Rect(567,38,315,38),query,24); // 부분 이름으로 검색한다.
@@ -34,7 +34,7 @@ public sealed partial class Arena // 덱 편성 화면을 제공한다.
         }
         Label(new Rect(680,625,228,58),saveError,16); // 상태를 안내한다.
         GUI.enabled=profile.ValidDeck; // 출전할 수 있는 20장만 허용한다.
-        if(GUI.Button(new Rect(930,625,270,58),"출전")){profile.Save(SavePath);OpenGame();} // 전투로 이동한다.
+        if(GUI.Button(new Rect(930,625,270,58),"출전")){try{profile.Save(SavePath);OpenGame();}catch(System.Exception){saveError="저장 실패";}} // 전투로 이동한다.
         GUI.enabled=true; // 다음 버튼을 활성화한다.
     }
 }
