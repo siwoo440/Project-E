@@ -3,6 +3,7 @@ using System.Linq; // 점유 칸을 확인한다.
 
 public sealed partial class Unit // 전투 중의 상태를 카드 원본과 분리한다.
 {
+    public int PlanId; // 원본과 이동한 미리보기에 같은 배치 번호를 기록한다.
     public Card Card; public int Cell,Hp,Attack,MaxHp,Defense; public bool Enemy; // 위치와 일시적인 수치를 보관한다.
     public Unit(Card card,int cell,bool enemy=false) // 배치할 유닛을 만든다.
     {
@@ -17,6 +18,7 @@ public sealed partial class Unit // 전투 중의 상태를 카드 원본과 분
 }
 public sealed partial class Match // 한 경기 안의 배치 명령을 처리한다.
 {
+    int nextPlanId; // 취소한 카드와 다시 놓은 카드를 구분한다.
     public Hand Hand; public int Turn=1, Mp=5, AllyHp=10, EnemyHp=3; // 첫 턴의 자원을 지정한다.
     public readonly List<Unit> Plans=new List<Unit>(); // 확정 전 배치를 순서대로 보관한다.
     public bool Locked; // 자동 전투 중에는 입력을 막는다.
@@ -28,7 +30,14 @@ public sealed partial class Match // 한 경기 안의 배치 명령을 처리�
         if(!CanPlace(index,cell)) return false; // 비용을 변경하기 전에 검사한다.
         var card=Hand.Held[index]; Mp-=card.Cost; Hand.Held.RemoveAt(index); // 비용과 손패를 차감한다.
         foreach(var earlier in Plans.Where(a=>!a.Enemy).OrderBy(a=>a.Slot)) if(earlier.Slot<=index) index++; // 빠진 카드도 포함한 원래 손패 위치를 구한다.
-        Plans.Add(new Unit(card,cell){Slot=index}); return true; // 취소할 위치를 기억한다.
+        Plans.Add(new Unit(card,cell){Slot=index,PlanId=++nextPlanId}); return true; // 취소할 위치를 기억한다.
+    }
+    public Unit SourceOf(Unit shown) => shown==null || shown.Enemy?null:Plans.Find(u=>!u.Enemy && u.PlanId==shown.PlanId); // 화면에 표시된 아군의 원래 배치 명령을 찾는다.
+    public bool UndoVisible(int cell) // 교란과 밀기 결과가 적용된 화면을 기준으로 취소한다.
+    {
+        if(Locked || !Hand.Ready)return false; // 확정 뒤의 입력을 거부한다.
+        var source=SourceOf(Preview().Find(u=>!u.Enemy && u.Cell==cell)); // 표시된 카드와 연결된 배치만 고른다.
+        return source!=null && Undo(source.Cell); // 원래 칸과 손패 순서로 비용을 한 번 복원한다.
     }
     public bool Undo(int cell) // 선택한 유닛의 배치만 취소한다.
     {

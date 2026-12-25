@@ -137,6 +137,7 @@ public sealed partial class Arena // 실제 게임 창의 프레임 버퍼만 �
                 screen="Battle";profile=new Profile();Begin();game.Place(0,9);game.Place(1,8);game.Place(1,16);game.Place(2,2); // 비용 5를 실제로 사용한다.
                 game.Confirm();while(game.Fight.Act()){}game.Settle(); // 게임 규칙으로 적 체력을 계산한다.
             }
+            if(key=="Disrupt"){selectedStage=2;screen="Battle";Begin();game.Place(0,Board.Cell(3,2));} // 표시된 유닛과 교란 방향을 확인한다.
             if(key=="Battle"){Begin();game.Place(2,9);game.Place(2,15);} // 실제 배치 규칙으로 두 기를 놓는다.
             yield return null;yield return null;yield return new WaitForEndOfFrame(); // 글꼴과 사용자 인터페이스가 그려지길 기다린다.
             yield return new WaitForSecondsRealtime(.4f);yield return new WaitForEndOfFrame(); // 그래픽 장치가 초기화될 때까지 기다린다.

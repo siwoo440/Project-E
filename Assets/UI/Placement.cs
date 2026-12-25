@@ -8,6 +8,15 @@ public sealed partial class Arena // 카드를 선택하고 전장으로 이동�
     {
         drag=-1;cutUntil=0;due=0;picks.Clear();game=Match.Create(profile,selectedStage,!capturing); // 선택한 챕터로 진입한다.
     }
+    void DrawDisplacement(Unit unit) // 실제 취소 대상과 이동 전 위치를 연결한다.
+    {
+        var origin=game.SourceOf(unit);if(origin==null || origin.Cell==unit.Cell)return; // 이동한 아군만 표시한다.
+        var a=Tile(origin.Cell);var b=Tile(unit.Cell); // 두 칸의 중심을 구한다.
+        var v=b.center-a.center;var matrix=GUI.matrix; // 화살표를 돌리기 전 좌표를 보존한다.
+        GUI.matrix=matrix*Matrix4x4.TRS(a.center,Quaternion.Euler(0,0,Mathf.Atan2(v.y,v.x)*Mathf.Rad2Deg),Vector3.one); // 이동 방향대로 화살표를 돌린다.
+        var rect=new Rect(-35,-35,70,70);PushArrow(rect,navy,10);PushArrow(rect,gold,5); // 표시된 유닛을 가리지 않게 출발 칸에 표시한다.
+        GUI.matrix=matrix; // 전장 좌표를 복구한다.
+    }
     partial void Overlay() // 배치 상태를 갱신하고 그린다.
     {
         if(Menu()) return; // 선택 화면에서는 배치를 막는다.
@@ -29,7 +38,9 @@ public sealed partial class Arena // 카드를 선택하고 전장으로 이동�
         }
         Unit ghost=null; // 놓을 칸의 유닛을 임시 생성한다.
         for(int i=0;i<Board.Count;i++) if(Tile(i).Contains(evt.mousePosition) && game.CanPlace(drag,i)) ghost=new Unit(held[drag],i); // 배치 가능한 칸에서만 예측한다.
-        foreach(var u in game.Locked?game.Fight.Units:game.Preview(ghost)) Piece(u); // 실제 또는 가상 배치의 유닛과 수치를 표시한다.
+        var view=game.Locked?game.Fight.Units:game.Preview(ghost); // 이번 프레임의 예상 위치를 한 번 계산한다.
+        if(!game.Locked && drag<0)foreach(var unit in view)DrawDisplacement(unit); // 교란으로 이동한 아군의 출발지를 표시한다.
+        foreach(var u in view) Piece(u); // 실제 또는 가상 배치의 유닛과 수치를 표시한다.
         if(drag>=0 && drag<held.Count && ghost==null)Creature(held[drag],false,new Rect(evt.mousePosition.x-38,evt.mousePosition.y-36,76,72)); // 배치 범위 밖에서도 선택한 대상을 따라 그린다.
         TurnAction(); // 편성 상태와 진행 버튼을 표시한다.
     }

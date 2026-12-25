@@ -38,7 +38,7 @@ public sealed partial class Arena // 교환과 배치 조작을 구분한다.
         {
             if(!Tile(i).Contains(point))continue; // 칸 밖의 입력을 무시한다.
             if(type==EventType.MouseUp && drag>=0){bool placed=game.Place(drag,i);if(placed)page=0;Cue(placed?"02":"04");drag=-1;return true;} // 마우스를 놓은 칸에 배치한다.
-            if(type==EventType.MouseDown && button==0 && drag<0 && game.Undo(i))return true; // 아군을 다시 누르면 취소한다.
+            if(type==EventType.MouseDown && button==0 && drag<0 && game.UndoVisible(i))return true; // 아군을 다시 누르면 취소한다.
         }
         if(type==EventType.MouseUp)drag=-1;return false; // 바깥에 놓은 카드를 되돌린다.
     }
