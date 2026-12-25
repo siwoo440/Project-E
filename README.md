@@ -10,7 +10,7 @@ Windows 데모 0.1.0은 입학 실습 일곱 단계와 일반전 세 곳, 카이
 
 덱 편성에서 20장을 골라 일반전에 출전하고, 경기 보상과 상점으로 컬렉션을 늘려 보세요.
 
-[게임 화면](#게임-화면) · [덱 편성](#덱-편성) · [원화 도감](#소환수-원화-도감과-전장-이미지) · [상점](#골드-상점과-인장-교환) · [전투 예측](#첫-행동-이동-경로와-공격-대상-예고) · [일차별 기록](#일차별-변경-사항) · [실행과 검증](#실행과-검증)
+[게임 화면](#게임-화면) · [덱 편성](#덱-편성) · [등급과 속성](#카드-테두리와-속성-아이콘) · [원화 도감](#소환수-원화-도감과-전장-이미지) · [상점](#골드-상점과-인장-교환) · [전투 예측](#첫-행동-이동-경로와-공격-대상-예고) · [일차별 기록](#일차별-변경-사항) · [실행과 검증](#실행과-검증)
 
 ![배치된 소환수와 손패](Docs/Screenshots/Battle.png)
 
@@ -52,14 +52,6 @@ Esc 또는 상단 일시정지 버튼으로 전투를 멈추고 소리, 언어, 
 
 ![특징 검색](Docs/Screenshots/TraitSearch.png)
 
-### 등급 글자 이미지와 카드 배지
-
-카드 왼쪽 위의 파란 숫자는 소환 비용입니다.
-
-오른쪽 위에서는 은색 N, 파란색 R, 보라색 SR, 금색 SSR로 등급을 확인할 수 있습니다.
-
-덱 필터와 소환수 도감, 상점의 카드 팩 확률에도 같은 글자 이미지를 사용합니다.
-
 ### 소환수 원화 도감과 전장 이미지
 
 **소환수 도감 → 원화 보기**에서 92종의 카드 원화와 전장 모습을 나란히 볼 수 있습니다.
@@ -81,6 +73,40 @@ EX에는 탄야와 웨이브 가디언을 포함한 추가 소환수와 강화�
 ![영문 원화 도감과 편성 전 후보 보기](Docs/Screenshots/GalleryEN.png)
 
 ![전장에 소환한 비네스 드래곤](Docs/Screenshots/Vines.png)
+
+### 카드 테두리와 속성 아이콘
+
+카드의 왼쪽 위 숫자는 소환 비용, 오른쪽 위 글자는 등급, 원화 왼쪽 아래의 보석은 속성입니다.
+
+덱 필터와 도감, 상점의 카드 팩 확률에서도 같은 등급 로고를 사용합니다.
+
+마나가 부족하면 왼쪽 위 비용 표시가 빨간색으로 바뀝니다.
+
+| 등급 또는 분류 | 테두리 | 적용 위치 |
+|:---:|:---:|:---:|
+| <img src="Assets/StreamingAssets/Icon/GradeN.png" height="30" alt="N"> | 은색 금속 | 일반 카드 |
+| <img src="Assets/StreamingAssets/Icon/GradeR.png" height="30" alt="R"> | 파란 사파이어 | 레어 카드 |
+| <img src="Assets/StreamingAssets/Icon/GradeSR.png" height="30" alt="SR"> | 보라색 자수정 | 슈퍼 레어 카드 |
+| <img src="Assets/StreamingAssets/Icon/GradeSSR.png" height="30" alt="SSR"> | 월계 장식과 황금 | 전설 카드 |
+| <img src="Assets/StreamingAssets/Icon/GradeEX.png" height="30" alt="EX"> | 청록색 오팔 | 추가형 원화 도감 |
+
+| 불 | 물 | 풀 | 바람 | 빛 | 어둠 |
+|:---:|:---:|:---:|:---:|:---:|:---:|
+| <img src="Assets/StreamingAssets/Icon/ElementFire.png" height="42" alt="불꽃"> | <img src="Assets/StreamingAssets/Icon/ElementWater.png" height="42" alt="물방울"> | <img src="Assets/StreamingAssets/Icon/ElementGrass.png" height="42" alt="잎사귀"> | <img src="Assets/StreamingAssets/Icon/ElementWind.png" height="42" alt="회오리"> | <img src="Assets/StreamingAssets/Icon/ElementLight.png" height="42" alt="별빛"> | <img src="Assets/StreamingAssets/Icon/ElementDark.png" height="42" alt="초승달"> |
+
+덱 편성 검색창에 **바람**이나 **Wind**를 입력하면 바람 속성을 가진 탄야를 찾을 수 있습니다.
+
+원화 도감에서 EX는 추가 소환수와 합체형을 모은 분류입니다.
+
+예를 들어 탄야는 원화 도감의 EX 탭에서 청록색 테두리로 보이고 덱과 손패에서는 실제 등급인 N의 은색 테두리로 보입니다.
+
+속성이 정해지지 않은 원화에는 보석이 표시되지 않습니다.
+
+![덱 편성에 표시된 네 등급의 테두리와 속성 보석](Docs/Screenshots/DeckPageTwo.png)
+
+![금빛 SSR 테두리와 어둠 속성의 다크니스 제네시스](Docs/Screenshots/GalleryDark.png)
+
+![바람 속성으로 검색한 탄야](Docs/Screenshots/ElementSearch.png)
 
 ## 게임 화면
 
@@ -500,7 +526,8 @@ Esc로 일시정지한 뒤 같은 경기 재시작 또는 로비 복귀를 고�
 | [55일차](https://github.com/siwoo440/Project-E/blob/a90ce4b8f4e0e76da148baa85d22dfd3355118c3/README.md) | 전투 카드 더미와 소환수 특징 시너지 | 더미와 특징 설명 · 덱과 도감 · 실습 · 전투 및 결과 · 상점 · 자동 모의전 |
 | [56일차](https://github.com/siwoo440/Project-E/blob/640dc6dc1b11ac9112e937f242378829690ed9f5/README.md) | 등급 글자 이미지와 카드 배지 | 덱 편성 · 소환수 도감 · 상점 · 전투 |
 | [57일차](https://github.com/siwoo440/Project-E/blob/9707101286326f219190a38aab2059b91c52025a/README.md) | 소환수 원화 도감과 전장 이미지 | 원화 도감 · 소환수 상세 · 덱 편성 · 손패 · 비네스 드래곤 소환 |
-| 58일차 | 성운관 상대 편성과 자동 전투 화면 갱신 | 성운관 모의전 · 자동 전투 |
+| [58일차](https://github.com/siwoo440/Project-E/blob/fcbf4f09a35e9fb9e1574bc0b6cc10abade6c692/README.md) | 성운관 상대 편성과 자동 전투 화면 갱신 | 성운관 모의전 · 자동 전투 |
+| 59일차 | 카드 테두리와 속성 아이콘 | EX 원화 도감 · N/R/SR/SSR 테두리 · 속성 검색 · 손패와 상점 |
 
 ## Windows 데모 0.1.0 검증
 

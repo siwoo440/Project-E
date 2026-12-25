@@ -134,7 +134,19 @@ public sealed partial class Arena // 실제 게임 창의 프레임 버퍼만 �
         }
         if(artKeys.Count!=92 || available!=Card.All.Length || !artKeys.Contains("EX-07"))throw new System.InvalidOperationException("원화 목록 오류"); // 편성 카드와 합체 원화의 등록 여부를 함께 확인한다.
         Debug.Log("Album OK "+artKeys.Count+" pairs "+available+" deck cards"); // 배포본에도 원화 수와 편성 수 검증을 남긴다.
-        foreach(string grade in CardCatalog.Grades)if(ArtTexture("Icon/Grade"+grade)==null)throw new System.InvalidOperationException("등급 이미지 누락 "+grade); // 화면을 찍기 전에 네 종류의 글자 원화를 검사한다.
+        foreach(string category in SummonArt.Groups) // 네 등급과 원화 전용 EX 로고를 각각 확인한다.
+        {
+            if(ArtTexture("Icon/Grade"+category)==null || ArtTexture("Frame/Rim"+category)==null)throw new System.InvalidOperationException("원화 등급 이미지 누락 "+category); // 미리보기와 확대 화면에 쓰는 리소스를 검사한다.
+        }
+        foreach(string grade in CardCatalog.Grades)foreach(string kind in new[]{"Card","Index","Panel"}) // 실제 편성 등급에 필요한 세 가지 형태를 확인한다.
+        {
+            if(ArtTexture("Frame/"+kind+grade)==null)throw new System.InvalidOperationException("카드 프레임 누락 "+kind+grade); // 표시 오류를 촬영 전에 감지한다.
+        }
+        var elements=new System.Collections.Generic.HashSet<string>(); // 그림 후보와 전투 카드의 모든 속성을 확인한다.
+        foreach(var item in SummonArt.All)if(!string.IsNullOrEmpty(item.Element))elements.Add(item.Element); // 미정인 원화는 대상에서 뺀다.
+        foreach(var key in elements)if(ArtTexture("Icon/Element"+key)==null)throw new System.InvalidOperationException("속성 누락 "+key); // 실제 텍스처가 로드되는지 확인한다.
+        if(elements.Count!=6)throw new System.InvalidOperationException("속성 개수 불일치"); // 어둠과 바람을 포함한 여섯 종류가 필요하다.
+        Debug.Log("Card art OK 5 logos 17 frames 6 elements"); // 각 해상도의 실행 기록에 검수 결과를 남긴다.
         Debug.Log("Capture "+SystemInfo.graphicsDeviceName+" "+Screen.width+" x "+Screen.height); // 검수한 장치와 해상도를 기록한다.
         string dir=Path.Combine(Application.dataPath,"..","Captures");Directory.CreateDirectory(dir); // 게임 내부에 별도 캡처 폴더를 만든다.
         foreach(string key in args[index+1].Split(',')) // 변경된 장면만 요청 순서대로 저장한다.
@@ -215,10 +227,10 @@ public sealed partial class Arena // 실제 게임 창의 프레임 버퍼만 �
                 Debug.Log("Piles OK "+key+" draw "+game.Hand.DrawPile.Count+" grave "+game.Hand.Grave.Count+" held "+game.Hand.Held.Count); // 카드 이동 결과를 검수 기록으로 남긴다.
             }
             if(key=="TraitSearch"){screen="Deck";query="지원";if(!Matches(Card.Get("N-01")) || !Matches(Card.Get("R-08")) || Matches(Card.Get("EX-01")))throw new System.Exception("특징 검색 오류");} // 서로 다른 진영의 같은 특징을 찾는다.
-            if(key=="Gallery" || key=="GallerySSR" || key=="GalleryEX" || key=="GalleryEN" || key=="GalleryLast") // 도감의 첫 항목과 주요 등급을 검수한다.
+            if(key=="Gallery" || key=="GallerySSR" || key=="GalleryEX" || key=="GalleryEN" || key=="GalleryLast" || key=="GalleryDark" || key=="GalleryPending") // 도감의 첫 항목과 주요 등급을 검수한다.
             {
                 screen="Collection";prefs.English=key=="GalleryEN"; // 도감에서 실제 원화 패널을 사용한다.
-                SelectArt(key=="GallerySSR"?60:key=="GalleryEX"?86:key=="GalleryLast"?91:key=="GalleryEN"?25:1); // 신규 카드와 강화형 및 미등록 후보를 각각 확인한다.
+                SelectArt(key=="GalleryDark"?78:key=="GalleryPending"?83:key=="GallerySSR"?60:key=="GalleryEX"?86:key=="GalleryLast"?91:key=="GalleryEN"?25:1); // 신규 카드와 강화형 및 미등록 후보를 각각 확인한다.
             }
             if(key=="Vines") // 실제로 소환할 수 있는 교체 원화를 검사한다.
             {
@@ -229,6 +241,12 @@ public sealed partial class Arena // 실제 게임 창의 프레임 버퍼만 �
                     game=Match.Create(profile,selectedStage,false,seed);chosen=game.Hand.Held.IndexOf(dragon); // 실제 덱과 드로우 규칙을 그대로 적용한다.
                 }
                 if(chosen<0 || !game.Place(chosen,9))throw new System.InvalidOperationException("비네스 드래곤 소환 불가"); // 파란 칸에 소환해야 실제 촬영을 진행한다.
+            }
+            if(key=="ElementSearch") // 한글과 영문 속성 검색을 같은 카드로 재현한다.
+            {
+                screen="Deck";query="바람";var tanya=Card.Get("EX-01"); // 바람 속성과 다른 등록 카드를 대조한다.
+                if(!Matches(tanya) || Matches(Card.Get("N-01")))throw new System.InvalidOperationException("속성 한글 검색 오류"); // 불 속성 카드가 나오지 않아야 한다.
+                query="wInD";if(!Matches(tanya))throw new System.InvalidOperationException("속성 영문 검색 오류");query="바람"; // 영문 대소문자를 구분하지 않는다.
             }
             if(key=="Battle"){Begin();game.Place(2,9);game.Place(2,15);} // 실제 배치 규칙으로 두 기를 놓는다.
             yield return null;yield return null;yield return new WaitForEndOfFrame(); // 글꼴과 사용자 인터페이스가 그려지길 기다린다.

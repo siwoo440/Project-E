@@ -20,7 +20,9 @@ public sealed partial class Arena // 카드를 고르기 전에 능력과 배치
             Art("Frame/Panel",new Rect(278,510,767,200)); // 마우스가 손패로 이동하는 즉시 닫히는 상세판이다.
             Art("Units/"+c.Art,new Rect(315,534,127,128),ScaleMode.ScaleToFit); // 대상의 원화를 확인한다.
             Ink(new Rect(316,654,141,33),c.Name,15); // 소환수 이름과 그림을 묶는다.
-            Ink(new Rect(471,527,432,33),TraitName(c.Trait)+"   ·   "+CardInfo.Element(c,english)+"     MP "+c.Cost,17); // 상태 요약과 비용을 배치한다.
+            Ink(new Rect(478,526,151,34),TraitName(c.Trait),17); // 소환수의 특징 이름을 표시한다.
+            ElementIcon(new Rect(653,526,34,34),c.ElementEn); // 전장 위의 아군과 적에 같은 속성 아이콘을 쓴다.
+            Ink(new Rect(733,526,98,34),"MP "+c.Cost,17); // 소환 비용을 별도 열에 놓는다.
             Grade(new Rect(882,529,64,29),c.Rarity); // 전장의 소환수에도 공통 등급을 쓴다.
             Ink(new Rect(452,562,578,30),"ATK "+c.Attack+" → "+unit.Attack+"     HP "+unit.Hp+"/"+unit.MaxHp+(english?"     Range 1    Move 1":"     사거리 1칸    이동 1칸"),17); // 현재 값과 기본 공격력을 비교한다.
             InfoText(new Rect(450,598,581,57),c,16); // 고유 효과를 표시한다.
@@ -31,7 +33,8 @@ public sealed partial class Arena // 카드를 고르기 전에 능력과 배치
         Art("Frame/Lesson",new Rect(x,104,448,392)); // 밝은 바탕 위에 카드 상세를 그린다.
         Label(new Rect(x+62,119,324,50),c.Name,22); // 상단에 긴 이름이 들어갈 여백을 둔다.
         Art("Units/"+c.Art,new Rect(x+29,181,136,103),ScaleMode.ScaleToFit); // 원화의 비율을 보존한다.
-        Ink(new Rect(x+155,175,185,44),TraitName(c.Trait)+"   ·   "+CardInfo.Element(c,en),17); // 손패의 특징과 속성을 확인한다.
+        Ink(new Rect(x+158,175,123,44),TraitName(c.Trait),17); // 특징명은 읽을 수 있는 폭을 확보한다.
+        ElementIcon(new Rect(x+286,179,36,36),c.ElementEn); // 손패 상세에서 속성을 등급과 구분한다.
         Grade(new Rect(x+342,182,65,31),c.Rarity); // 손패 상세에도 등급을 나란히 표시한다.
         int atk=unit?.Attack??c.Attack,hp=unit?.Hp??c.Hp,max=unit?.MaxHp??c.Hp; // 전장 강화와 남은 체력을 읽는다.
         Ink(new Rect(x+160,219,252,34),"MP  "+c.Cost+"     ATK  "+atk+"     HP  "+hp+"/"+max,17); // 실제 능력치와 최대 체력을 표시한다.

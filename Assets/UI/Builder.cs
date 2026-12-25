@@ -36,6 +36,7 @@ public sealed partial class Arena // 덱 편성 화면을 제공한다.
     bool Matches(Card card) // 보유량과 등급을 먼저 확인한 뒤 이름을 비교한다.
     {
         if(profile.Owned(card)==0 || filter!=0 && card.Rarity!=rarity[filter])return false; // 미보유 카드와 다른 등급을 숨긴다.
+        if(card.ElementKo.Contains(query) || card.ElementEn.IndexOf(query,System.StringComparison.OrdinalIgnoreCase)>=0)return true; // 보석으로 표시되는 속성도 한글과 영어로 찾을 수 있다.
         return traitKo[(int)card.Trait].Contains(query) || traitEn[(int)card.Trait].IndexOf(query,System.StringComparison.OrdinalIgnoreCase)>=0 || card.Name.Contains(query) || card.English.IndexOf(query,System.StringComparison.OrdinalIgnoreCase)>=0; // 영문 대소문자를 구분하지 않는다.
     }
     void CardBrowser() // 편성에 사용할 수 있는 소환수를 최대 네 열로 배치한다.
@@ -118,7 +119,7 @@ public sealed partial class Arena // 덱 편성 화면을 제공한다.
         {
             try{profile.Save(SavePath);saveError="저장 완료";}catch(System.Exception){saveError="저장 실패";} // 저장 결과를 표시한다.
         }
-        string guide=prefs.English?"Search by name or trait. Select a trait for details.":"이름과 특징으로 검색할 수 있습니다. 문장을 누르면 효과를 확인합니다."; // 특징 효과를 찾는 방법을 안내한다.
+        string guide=prefs.English?"Search by name, trait or element. Select a trait for details.":"이름·특징·속성으로 검색할 수 있습니다. 특징을 누르면 효과를 확인합니다."; // 특징 효과를 찾는 방법을 안내한다.
         Ink(new Rect(516,570,658,34),saveError==""?guide:saveError,16); // 하단 버튼과 분리한 줄에 상태를 표시한다.
         if(Button(new Rect(727,609,236,58),"로비",19))screen="Lobby"; // 덱 편집 후 로비로 돌아간다.
         GUI.enabled=profile.ValidDeck && draft==null; // 출전할 수 있는 20장만 허용한다.

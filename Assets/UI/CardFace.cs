@@ -21,12 +21,13 @@ public sealed partial class Arena // 같은 수치와 아이콘을 여러 화면
         if(active){r.y-=8;Fill(new Rect(r.x-2,r.y-2,r.width+4,r.height+4),gold);} // 선택한 카드를 들어 올린다.
         var art=new Rect(r.x+4,r.y+5,r.width-8,r.height*.66f); // 카드 상단은 원화 영역으로 쓴다.
         CardIllustration(c,art); // 전투와 편성에서 동일한 삽화와 속성 배경을 표시한다.
-        Art("Frame/Hand",r); // 금테와 하단 능력치 판을 덮는다.
-        if(shortMp)Fill(new Rect(r.x+5,r.y+6,r.width-10,r.height*.60f),new Color(.04f,.06f,.12f,.55f)); // 마나가 부족할 때 그림을 어둡게 한다.
+        Art("Frame/Card"+c.Rarity,r); // 등급의 색상과 세공을 반영한 명판을 씌운다.
+        if(shortMp)Fill(new Rect(r.x+6,r.y+7,r.width-12,r.height*.65f-9),new Color(.04f,.06f,.12f,.55f)); // 마나가 부족해도 테두리와 보석은 어둡게 하지 않는다.
+        ElementIcon(new Rect(r.x+6,r.y+r.height*.65f-29,28,28),c.ElementEn); // 비용과 등급을 가리지 않는 곳에 속성을 배치한다.
         if(shortMp)Fill(new Rect(r.x+2,r.y+5,29,29),new Color(.73f,.035f,.09f));else Art("Control/Tab",new Rect(r.x-2,r.y+5,32,29));Label(new Rect(r.x,r.y+3,25,31),c.Cost.ToString(),17); // 비용을 원화 왼쪽 위에 놓는다.
         CornerGrade(r,c.Rarity,26); // 왼쪽 비용과 구분해 오른쪽에 희귀도를 표시한다.
-        Ink(new Rect(r.x+3,r.yMax-61,r.width-6,31),c.Name,c.Name.Length>7?12:14); // 이름을 공격력 위에 표시한다.
-        Mark(r.x+14,r.yMax-32,"Attack",c.Attack.ToString(),43);Mark(r.xMax-55,r.yMax-32,"Defense",c.Hp.ToString(),43); // 기본 공격력과 체력을 그린다.
+        GridCardName(new Rect(r.x+7,r.y+r.height*.658f,r.width-14,r.height*.145f),c); // 손패와 교환 화면 모두 이름을 수치 위에 정렬한다.
+        Mark(r.x+14,r.yMax-31,"Attack",c.Attack.ToString(),43);Mark(r.xMax-55,r.yMax-31,"Defense",c.Hp.ToString(),43); // 기본 공격력과 체력을 그린다.
     }
     static void Creature(Card card,bool enemy,Rect rect) // 숫자나 손패를 바꾸지 않고 전장 유닛만 반전한다.
     {

@@ -13,11 +13,12 @@ public sealed partial class Arena // 실제 보유량과 편성 가능 장수를
         for(int i=0;i<12 && bookPage*12+i<Card.All.Length;i++) // 잠긴 항목도 표시한다.
         {
             var c=Card.All[bookPage*12+i];int amount=profile.Owned(c);var r=new Rect(67+289*(i%4),130+151*(i/4),279,143); // 네 열 세 행 모두 패널 안의 같은 여백을 유지한다.
-            Art("Frame/Panel",r); // 도감의 공통 카드 배경을 넣는다.
+            Art("Frame/Index"+c.Rarity,r); // 도감의 공통 카드 배경을 넣는다.
             if(amount>0)Art("Units/"+c.Art,new Rect(r.x+15,r.y+9,110,93),ScaleMode.ScaleToFit); // 원화가 카드명이나 금테에 닿지 않도록 여백을 둔다.
             else Ink(new Rect(r.x+8,r.y+6,118,100),"?",56); // 아직 얻지 못한 상대의 모습은 가린다.
             Ink(new Rect(r.x+119,r.y+27,89,32),amount==0?(prefs.English?"Locked":"미획득"):TraitName(c.Trait),15); // 미획득 상태에서 이름과 실제 능력은 숨긴다.
             Grade(new Rect(r.x+207,r.y+27,55,29),c.Rarity); // 잠긴 카드도 등급을 식별하게 한다.
+            if(amount>0)ElementIcon(new Rect(r.x+10,r.y+10,31,31),c.ElementEn); // 미획득 원화를 공개하지 않고 소유한 카드만 속성을 알린다.
             if(amount>0)Ink(new Rect(r.x+123,r.y+58,139,32),"MP "+c.Cost+(prefs.English?"   Owned ":"   보유 ")+amount,15); // 보유 카드만 비용과 수량을 안내한다.
             if(amount==0)continue; // 얻지 못한 카드의 이름과 한도는 공개하지 않는다.
             Ink(new Rect(r.x+16,r.y+101,164,31),c.Name,16); // 길이가 다른 카드명도 테두리 안으로 맞춘다.

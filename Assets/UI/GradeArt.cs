@@ -1,6 +1,11 @@
 using UnityEngine; // 모든 카드 화면에 공통 등급 원화를 표시한다.
 public sealed partial class Arena // 한글과 영어에서 같은 등급 표식을 쓴다.
 {
+    static void ElementIcon(Rect area,string key) // 속성은 게임 내부의 언어 독립 키에 맞는 보석으로 표시한다.
+    {
+        if(string.IsNullOrEmpty(key))return; // 속성이 확정되지 않은 후보는 원화를 그대로 보여 준다.
+        Art("Icon/Element"+key,area,ScaleMode.ScaleToFit); // 언어 전환 중에도 동일한 이미지와 비율을 유지한다.
+    }
     static void Grade(Rect box,string code) // 텍스트 영역 안에 원본 비율 그대로 그린다.
     {
         var texture=ArtTexture("Icon/Grade"+code); // 등급에 맞는 투명 글자 이미지를 한 번만 읽는다.

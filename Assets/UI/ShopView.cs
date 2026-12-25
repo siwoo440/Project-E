@@ -17,8 +17,9 @@ public sealed partial class Arena // 아카데미 상점의 선택과 확인 상
     }
     void ShopCard(Card card,Rect box) // 소환수 한 장의 그림과 보유 현황을 보여 준다.
     {
-        Art("Frame/Panel",box); // 원화 주위에 밝은 금장 테두리를 둔다.
+        Art("Frame/Panel"+card.Rarity,box); // 원화 주위에 밝은 금장 테두리를 둔다.
         Art("Units/"+card.Art,new Rect(box.x+14,box.y+14,box.width-28,box.height-65),ScaleMode.ScaleToFit); // 잘리지 않도록 소환수의 비율을 유지한다.
+        ElementIcon(new Rect(box.x+13,box.y+12,37,37),card.ElementEn); // 상점 미리보기와 구매 결과에서 속성 보석을 함께 표시한다.
         CornerGrade(new Rect(box.x+9,box.y+10,box.width-20,box.height-20),card.Rarity,35); // 단품과 구매 결과 카드에 등급을 표시한다.
         Ink(new Rect(box.x+8,box.yMax-49,box.width-16,37),card.Name,box.width<200?15:19); // 화면 폭에 맞게 이름의 크기를 조정한다.
     }
