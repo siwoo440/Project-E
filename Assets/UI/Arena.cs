@@ -23,6 +23,7 @@ public sealed partial class Arena : MonoBehaviour // 전투 장면의 화면과 
     }
     void OnGUI() // 화면 비율에 맞춰 전장을 그린다.
     {
+        if(Event.current.type==EventType.Repaint) paints++; // 실제 게임 프레임만 기록한다.
         float scale=Mathf.Min(Screen.width/1280f,Screen.height/720f); // 기본 해상도의 비율을 유지한다.
         GUI.matrix=Matrix4x4.TRS(new Vector3((Screen.width-1280*scale)/2,(Screen.height-720*scale)/2,0),Quaternion.identity,new Vector3(scale,scale,1)); // 여백을 균등하게 나눈다.
         if(korean!=null) GUI.skin.font=korean; // 한글 글꼴을 적용한다.

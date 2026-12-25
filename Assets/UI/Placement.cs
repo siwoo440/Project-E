@@ -9,7 +9,8 @@ public sealed partial class Arena // 카드를 선택하고 전장으로 이동�
     }
     partial void Overlay() // 배치 상태를 갱신하고 그린다.
     {
-        if(game==null) Begin(); // 최초에만 상태를 만든다.
+        if(Menu()) return; // 선택 화면에서는 배치를 막는다.
+        if(game==null) Begin(); // 첫 전투를 준비한다.
         var evt=Event.current; var held=game.Hand.Held; // 입력과 현재 손패를 읽는다.
         for(int i=0;i<held.Count;i++) // 손에 든 카드별로 입력을 검사한다.
         {
