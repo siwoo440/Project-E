@@ -14,6 +14,17 @@ public sealed partial class Arena // 카드를 고르기 전에 능력과 배치
         foreach(var u in view)if(Tile(u.Cell).Contains(mouse) || inspectTest<0 && !u.Enemy){unit=u;c=u.Card;id="unit"+u.Cell+c.Art;break;} // 미리보기에서 이동한 위치를 사용한다.
         if(inspectKey!=id){inspectKey=id;inspectAt=Time.unscaledTime;} // 다른 대상에 들어가면 대기 시간을 갱신한다.
         if(c==null || inspectTest==0 && Time.unscaledTime-inspectAt<.23f)return; // 빠르게 지나가는 카드에는 표시하지 않는다.
+        if(unit!=null) // 전장에 있는 소환수는 상대의 체력과 경로를 가리지 않도록 손패 위에 설명한다.
+        {
+            bool english=prefs.English; // 배치 안내에 현재 언어를 적용한다.
+            Art("Frame/Panel",new Rect(288,510,780,200)); // 마우스가 손패로 이동하는 즉시 닫히는 상세판이다.
+            Art("Units/"+c.Art,new Rect(315,534,127,128),ScaleMode.ScaleToFit); // 대상의 원화를 확인한다.
+            Ink(new Rect(316,654,141,33),c.Name,15); // 소환수 이름과 그림을 묶는다.
+            Ink(new Rect(460,527,562,30),c.Faction+"   ·   "+CardInfo.Element(c,english)+"   ·   "+c.Rarity+"     MP "+c.Cost,17); // 서브 정보와 소모량을 안내한다.
+            Ink(new Rect(452,562,578,30),"ATK "+c.Attack+" → "+unit.Attack+"     HP "+unit.Hp+"/"+unit.MaxHp+(english?"     Range 1    Move 1":"     사거리 1칸    이동 1칸"),17); // 현재 값과 기본 공격력을 비교한다.
+            InfoText(new Rect(450,598,581,57),c,16); // 고유 효과를 표시한다.
+            Ink(new Rect(452,655,583,31),unit.Enemy?(english?"Enemy plan":"상대의 예정 배치"):(english?"Click to cancel":"소환수를 클릭하면 배치 취소"),15);return; // 다른 전장 유닛을 가리지 않고 취소 동작을 알려 준다.
+        }
         bool right=inspectTest!=0 || mouse.x<640; // 확인하려는 대상이 패널에 가리지 않도록 한다.
         float x=right?811:21;bool en=prefs.English; // 한글과 영어로 동일한 구도를 사용한다.
         Art("Frame/Lesson",new Rect(x,104,448,392)); // 밝은 바탕 위에 카드 상세를 그린다.

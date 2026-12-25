@@ -99,9 +99,12 @@ public sealed partial class Arena // 덱 편성 화면을 제공한다.
         {
             var faction=Profile.Factions[i];int tier=profile.Tier(faction); // 같은 진영의 카드 장수를 규칙에 따라 센다.
             float x=451+199*i; // 카드 열과 문장의 간격을 맞춘다.
-            Art("Control/ListRow",new Rect(x,489,190,79)); // 밝은 바탕에 진영별 정보 칸을 나눈다.
+            var badge=new Rect(x,489,190,79); // 문장과 효과 텍스트를 같은 버튼으로 쓴다.
+            if(synergyTab==i)Art("Control/Selected",new Rect(x-4,484,198,88)); // 선택한 문장만 강조한다.
+            Art("Control/ListRow",ButtonFace(badge)); // 밝은 바탕에 진영별 정보 칸을 나눈다.
             Art("Faction/"+crests[i],new Rect(x+12,503,45,51),ScaleMode.ScaleToFit); // 진영 고유 색상의 문장을 그린다.
             Ink(new Rect(x+55,495,127,29),faction,16); // 진영 이름을 문장 오른쪽에 표시한다.
+            if(GUI.Button(badge,"",GUIStyle.none)){synergyTab=synergyTab==i?-1:i;Cue("01");} // 같은 진영을 다시 고르면 카드 목록으로 돌아간다.
             Ink(new Rect(x+55,524,127,32),tier==2?"◆ 2장   ◆ 4장":tier==1?"◆ 2장   ◇ 4장":"◇ 2장   ◇ 4장",15); // 효과가 열린 단계의 마름모만 채운다.
         }
     }
@@ -110,12 +113,16 @@ public sealed partial class Arena // 덱 편성 화면을 제공한다.
         Art("Campus",new Rect(0,0,1280,720)); // 덱 편성실의 배경을 그린다.
         Art("Frame/Archive",new Rect(3,0,420,720)); // 고정 폭 장부에 현재 덱을 둔다.
         Art("Frame/Archive",new Rect(415,0,860,720)); // 넓은 패널에 검색과 카드 목록을 둔다.
-        DeckList();DeckSearch();CardBrowser();SynergyRow(); // 같은 프레임에 편성과 진영 효과를 함께 갱신한다.
+        DeckList();DeckSearch(); // 왼쪽 덱 목록과 검색창을 먼저 표시한다.
+        if(query!=lastQuery || filter!=lastFilter)synergyTab=-1; // 검색 조건 변경 시 자동으로 카드로 복귀한다.
+        if(synergyTab>=0)SynergyDetails();else CardBrowser(); // 선택된 진영의 수치 또는 카드 목록을 표시한다.
+        SynergyRow(); // 같은 프레임에 편성과 진영 효과를 함께 갱신한다.
         if(Button(new Rect(466,609,236,58),"초안 저장",19)) // 20장 미만의 덱도 초안으로 저장한다.
         {
             try{profile.Save(SavePath);saveError="저장 완료";}catch(System.Exception){saveError="저장 실패";} // 저장 결과를 표시한다.
         }
-        Ink(new Rect(516,570,658,34),saveError,16); // 하단 버튼과 분리한 줄에 상태를 표시한다.
+        string guide=prefs.English?"Select a crest for synergy details":"진영 문장을 누르면 2장·4장 효과를 확인합니다."; // 진영 효과를 찾는 방법을 안내한다.
+        Ink(new Rect(516,570,658,34),saveError==""?guide:saveError,16); // 하단 버튼과 분리한 줄에 상태를 표시한다.
         if(Button(new Rect(727,609,236,58),"로비",19))screen="Lobby"; // 덱 편집 후 로비로 돌아간다.
         GUI.enabled=profile.ValidDeck && draft==null; // 출전할 수 있는 20장만 허용한다.
         if(Button(new Rect(988,609,236,58),"출전",19)){try{profile.Save(SavePath);OpenGame();}catch(System.Exception){saveError="저장 실패";}} // 덱을 저장한 뒤 전투로 이동한다.

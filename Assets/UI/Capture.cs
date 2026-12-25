@@ -68,7 +68,7 @@ public sealed partial class Arena // 실제 게임 창의 프레임 버퍼만 �
         pauseChoice=PauseChoice.None; // 이전 화면의 경기 중단 요청이 다음 검수에 영향을 주지 않게 한다.
         routeTest=-1; // 이전 경로 검수의 가상 포인터가 남지 않게 한다.
         inspectTest=0; // 카드 안내 검수 상태를 장면마다 비운다.
-        opened=focused=lastCard=null;deckPage=bookPage=listPage=lastFilter=0;lastQuery=""; // 검수 중 다른 카드의 선택과 화면 번호를 초기화한다.
+        synergyTab=-1;opened=focused=lastCard=null;deckPage=bookPage=listPage=lastFilter=0;lastQuery=""; // 검수 중 다른 카드의 선택과 화면 번호를 초기화한다.
         filter=0;query="";saveError="";replace=false;exitPrompt=false; // 검색·등급·확인 창을 초기화한다.
         game=null;page=0;drag=-1;picks.Clear(); // 이전 경기와 교환 선택을 비운다.
         if(key=="ExitPrompt"){screen="Start";exitPrompt=true;return;} // 종료는 실행하지 않고 확인 창만 띄운다.
@@ -149,6 +149,7 @@ public sealed partial class Arena // 실제 게임 창의 프레임 버퍼만 �
             if(key=="StepHint" || key=="AttackHint" || key=="DragHint")PathReview(key); // 이동과 공격, 배치 전 경로를 각각 확인한다.
             if(key=="BookDetail"){screen="Collection";opened=Card.Get("EX-01");} // 도감의 탄야 상세와 합체 설명을 확인한다.
             if(key=="DeckSlot"){screen="Deck";profile.SwitchDeck(1);profile.Change(Card.Get("N-09"),-1);focused=Card.Get("N-09");} // 19장 초안의 추가 버튼과 다른 슬롯을 확인한다.
+            if(key=="Synergy" || key=="SynergyOff" || key=="SynergyEN"){screen="Deck";prefs.English=key=="SynergyEN";synergyTab=key=="SynergyOff"?3:1;} // 활성화된 성운관과 미달인 유산관을 구분한다.
             if(key=="Battle"){Begin();game.Place(2,9);game.Place(2,15);} // 실제 배치 규칙으로 두 기를 놓는다.
             yield return null;yield return null;yield return new WaitForEndOfFrame(); // 글꼴과 사용자 인터페이스가 그려지길 기다린다.
             yield return new WaitForSecondsRealtime(.4f);yield return new WaitForEndOfFrame(); // 그래픽 장치가 초기화될 때까지 기다린다.

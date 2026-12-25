@@ -60,7 +60,7 @@ public sealed partial class Arena // 우선 순위와 교란까지 반영한 첫
         if(attack || moving) // 공격 대상이나 유효한 한 칸 이동을 표시한다.
         {
             int goal=attack?p.Hit:p.End;RouteCorners(goal,hue);RouteArrow(p.Origin,goal,hue); // 판정 시점의 실제 대상 칸까지 연결한다.
-            if(attack)Art("Icon/Attack",new Rect(Tile(goal).x+8,Tile(goal).y+7,24,24),ScaleMode.ScaleToFit); // 색상 외에 검 아이콘으로 공격을 구별한다.
+            if(attack)Art("Icon/Attack",new Rect(Tile(goal).center.x-12,Tile(goal).y+8,24,24),ScaleMode.ScaleToFit); // 색상 외에 검 아이콘으로 공격을 구별한다.
         }
         bool en=prefs.English;float x=mouse.x<640?6:1158; // 카드 상세 패널 반대쪽 관중석 여백에 안내한다.
         var panel=new Rect(x,186,116,166);Fill(panel,gold); // 제한된 공간에서 전장을 가리지 않는 금테를 만든다.
