@@ -88,7 +88,7 @@ public sealed partial class Arena // 실제 게임 창의 프레임 버퍼만 �
     }
     void CaptureScreenState(string key) // 한 장면의 검색 조건과 설정이 다른 촬영에 섞이지 않게 한다.
     {
-        controlsOpen=false;listening=-1;shortcutDown.Clear(); // 조작 검수가 다른 캡처에 영향을 주지 않게 한다.
+        ResetListingOrder();controlsOpen=false;listening=-1;shortcutDown.Clear(); // 조작 검수가 다른 캡처에 영향을 주지 않게 한다.
         reviewFlight=false;ClearFlight(); // 수동으로 맞춘 이동 시점을 다른 검수 장면으로 넘기지 않는다.
         SelectArt(-1); // 직전 검수에서 열린 원화 패널을 정리한다.
         traitProbe=-1;saveSlot=0;slotPicker=false; // 촬영마다 처음 슬롯을 가리키고 선택 패널을 닫는다.
@@ -180,7 +180,7 @@ public sealed partial class Arena // 실제 게임 창의 프레임 버퍼만 �
         foreach(string key in args[index+1].Split(',')) // 변경된 장면만 요청 순서대로 저장한다.
         {
             if(!System.Text.RegularExpressions.Regex.IsMatch(key,"^[A-Za-z0-9_]+$")) continue; // 파일명에 경로 문자를 허용하지 않는다.
-            CaptureScreenState(key); // 각 캡처의 기본값과 검수 전용 화면을 준비한다.
+            if(key.StartsWith("Order",System.StringComparison.Ordinal))CheckOrder(key);else CaptureScreenState(key); // 각 캡처의 기본값과 검수 전용 화면을 준비한다.
             if(key=="Settings" || key=="Speed1" || key=="Speed2")VerifySpeed(key=="Speed1"?0:key=="Speed2"?2:1); // 대표 캡처는 1.5배, 나머지는 배속별 확인용으로 쓴다.
             if(key=="Lesson" || key=="Push")LessonFrame(key=="Push"?5:0); // 기존 입학과 밀기 화면의 경로를 유지한다.
             else if(key.StartsWith("Lesson",System.StringComparison.Ordinal) && int.TryParse(key.Substring(6),out int step) && step>=1 && step<=10)LessonFrame(step); // 열 가지 중간 안내를 파일명으로 지정한다.

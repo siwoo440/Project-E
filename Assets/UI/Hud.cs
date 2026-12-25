@@ -48,7 +48,7 @@ public sealed partial class Arena // 게임 상태별로 안내를 전환한다.
         Mark(172,68,"HP",game.AllyHp+"/10",82);Mark(276,68,"MP",game.Mp+"/"+(game.MaxMp+game.ManaBonus),88);Mark(392,68,"Deck",VisibleDrawCount.ToString()); // 현재 마나와 다음에 뽑을 수량을 확인한다.
         int cost=game.Plans.Where(u=>u.Enemy).Sum(u=>u.Card.Cost); // 상대가 사용한 소환 비용을 계산한다.
         Mark(808,68,"HP",game.EnemyHp.ToString());Mark(896,68,"MP",(game.MaxMp-cost)+"/"+game.MaxMp,87); // 적의 체력과 남은 마나를 표시한다.
-        Ink(new Rect(995,60,110,40),game.Enraged?"각성  ATK +1":"STAGE "+game.Stage,15); // 전열 강화 상태를 표시한다.
+        Ink(new Rect(995,60,110,40),game.Enraged?(prefs.English?"Awake  ATK +1":"각성 공격력 +1"):"STAGE "+game.Stage,15); // 전열 강화 상태를 표시한다.
         Art("HUD/Turn",new Rect(518,2,244,111)); // 가운데 턴 표시판을 배치한다.
         Label(new Rect(538,23,204,48),"TURN "+game.Turn,27); // 장식 아래의 어두운 면 중앙에 현재 턴을 맞춘다.
         string phase=!game.Locked?"배치 단계":!game.Fight.Ended || Returning?"자동 전투":game.Finished?"경기 결과":"턴 결과"; // 종료 단계에서 전투 중 문구를 없앤다.

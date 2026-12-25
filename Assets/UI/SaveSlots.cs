@@ -13,7 +13,7 @@ public sealed partial class Arena // 한 기기에서 세 개의 캠페인을 �
     }
     void PrepareProfile(Profile data) // 이전 캠페인의 임시 입력값과 검색 내용을 초기화한다.
     {
-        profile=data;selectedStage=1;previewStage=0;deckPage=bookPage=listPage=0;filter=0;query=""; // 새 파일에 이전 검색과 경기 잠금을 섞지 않는다.
+        ResetListingOrder();profile=data;selectedStage=1;previewStage=0;deckPage=bookPage=listPage=0;filter=0;query=""; // 새 파일에 이전 검색과 경기 잠금을 섞지 않는다.
         synergyTab=-1;opened=focused=lastCard=null;replace=false;saveError="";game=null;checkDates=0; // 덮어쓰기 경고와 이전 경기 결과를 닫는다.
     }
     void ReadSlots() // 실제 파일과 백업이 있는 칸에만 날짜를 표시한다.

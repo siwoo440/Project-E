@@ -27,7 +27,7 @@ public sealed partial class Arena // 같은 수치와 아이콘을 여러 화면
         if(shortMp)Fill(new Rect(r.x+2,r.y+5,29,29),new Color(.73f,.035f,.09f));else Art("Control/Tab",new Rect(r.x-2,r.y+5,32,29));Label(new Rect(r.x,r.y+3,25,31),c.Cost.ToString(),17); // 비용을 원화 왼쪽 위에 놓는다.
         CornerGrade(r,c.Rarity,26); // 왼쪽 비용과 구분해 오른쪽에 희귀도를 표시한다.
         GridCardName(new Rect(r.x+7,r.y+r.height*.658f,r.width-14,r.height*.145f),c); // 손패와 교환 화면 모두 이름을 수치 위에 정렬한다.
-        Mark(r.x+14,r.yMax-31,"Attack",c.Attack.ToString(),43);Mark(r.xMax-55,r.yMax-31,"Defense",c.Hp.ToString(),43); // 기본 공격력과 체력을 그린다.
+        Mark(r.x+14,r.yMax-31,"Attack",c.Attack.ToString(),43);Mark(r.xMax-55,r.yMax-31,"HP",c.Hp.ToString(),43); // 기본 공격력과 체력을 그린다.
     }
     static void Creature(Card card,bool enemy,Rect rect) // 숫자나 손패를 바꾸지 않고 전장 유닛만 반전한다.
     {

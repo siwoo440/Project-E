@@ -8,8 +8,7 @@ public sealed partial class Arena // 덱 편성 화면을 제공한다.
     GUIStyle searchStyle; // 검색창에 쓸 글꼴과 여백을 유지한다.
     void DeckSearch() // 검색과 등급 조작을 패널 상단에 한 줄로 정리한다.
     {
-        Label(new Rect(488,44,103,54),"카드 검색",18); // 왼쪽 별 장식과 검색창 사이에 제목을 둔다.
-        var field=new Rect(596,47,205,48); // 입력란의 외곽을 머리글 중앙에 맞춘다.
+        var field=new Rect(480,47,200,48); // 등급과 정렬 버튼이 한 줄에 들어가도록 안내를 검색창 안에 넣는다.
         Art("Control/ListRow",field); // 기본 입력칸 뒤에 밝은 테두리 원화를 표시한다.
         if(searchStyle==null) // 검색창을 처음 그릴 때 글꼴과 정렬을 정한다.
         {
@@ -18,21 +17,16 @@ public sealed partial class Arena // 덱 편성 화면을 제공한다.
         }
         var cursor=GUI.skin.settings.cursorColor;GUI.skin.settings.cursorColor=navy; // 밝은 바탕에 맞춰 입력 커서를 짙게 표시한다.
         GUI.SetNextControlName("DeckQuery");  // 검색어 입력은 일시정지 단축키보다 우선한다.
-        query=GUI.TextField(new Rect(field.x+13,field.y+6,144,36),query,24,searchStyle); // 한글과 영문 검색어를 받는다.
+        query=GUI.TextField(new Rect(field.x+13,field.y+6,140,36),query,24,searchStyle); // 한글과 영문 검색어를 받는다.
         GUI.skin.settings.cursorColor=cursor; // 다른 입력칸의 설정을 복구한다.
         if(query.Length>0) // 검색 중에만 지우기 버튼을 제공한다.
         {
             var clear=new Rect(field.xMax-44,field.y+6,36,36);Ink(clear,"×",22); // 검색어 오른쪽에 지우기 기호를 둔다.
             if(GUI.Button(clear,"",GUIStyle.none)){query="";GUI.FocusControl(null);Cue("01");} // 등급을 유지하고 이름 조건만 해제한다.
         }
-        for(int i=0;i<rarity.Length;i++) // 네 가지 등급과 전체 보기를 제공한다.
-        {
-            var slot=new Rect(809+78*i,49,76,44); // 선택 항목의 클릭 범위가 서로 닿지 않도록 한다.
-            string title=i==0?(prefs.English?"All":"전체"):""; // 등급 자체는 두 언어가 같은 이름을 사용한다.
-            bool chosen=filter==i; // 클릭 이전에 표시한 바탕과 표식의 기준점을 맞춘다.
-            if(ChoiceButton(slot,title,chosen,15) && !chosen){filter=i;Cue("01");} // 이미지 안쪽과 바깥쪽 어디서든 등급 필터를 바꾼다.
-            if(i>0)Grade(new Rect(slot.x+(chosen?23:9),ButtonFace(slot).y+8,chosen?44:58,27),rarity[i]); // 선택한 등급에만 금색과 체크를 남긴다.
-        }
+        if(query.Length==0 && GUI.GetNameOfFocusedControl()!="DeckQuery")Ink(field,prefs.English?"Search cards":"카드 검색",16); // 입력하면 검색 안내를 감춘다.
+        GradeFilters(686,ref filter); // 보유 카드의 등급만 좁힌다.
+        OrderButton(new Rect(1050,47,149,48),deckOrder); // 등급 필터와 별도로 정렬 기준을 고른다.
     }
     bool Matches(Card card) // 보유량과 등급을 먼저 확인한 뒤 이름을 비교한다.
     {
@@ -42,7 +36,7 @@ public sealed partial class Arena // 덱 편성 화면을 제공한다.
     }
     void CardBrowser() // 편성에 사용할 수 있는 소환수를 최대 네 열로 배치한다.
     {
-        var cards=Card.All.Where(Matches).ToArray(); // 보유 카드 중 이름과 등급이 일치하는 항목을 고른다.
+        var cards=VisibleDeckCards(); // 보유 카드 중 이름과 등급이 일치하는 항목을 고른다.
         if(cards.Length==0) // 빈 목록에는 조건을 다시 선택하는 방법을 안내한다.
         {
             Art("Icon/Deck",new Rect(813,198,64,64),ScaleMode.ScaleToFit); // 빈 목록의 중앙에 카드 아이콘을 그린다.
@@ -88,7 +82,7 @@ public sealed partial class Arena // 덱 편성 화면을 제공한다.
         }
         Fill(new Rect(43,550,340,2),new Color(.74f,.55f,.27f,.62f)); // 목록과 비용 사이를 구분한다.
         Art("Icon/MP",new Rect(92,563,29,33),ScaleMode.ScaleToFit); // 비용과 동일한 마나 아이콘을 사용한다.
-        Ink(new Rect(123,557,209,44),"평균 비용  "+profile.Average.ToString("0.0"),19); // 현재 카드 구성의 평균 비용을 표시한다.
+        Ink(new Rect(123,557,209,44),(prefs.English?"Average cost  ":"평균 코스트  ")+profile.Average.ToString("0.0"),19); // 현재 카드 구성의 평균 비용을 표시한다.
         if(Button(new Rect(53,610,320,57),"소환수 도감",19))screen="Collection"; // 덱 구성에서 도감으로 바로 이동한다.
     }
     void SynergyRow() // 네 특징이 얻은 효과를 단계별로 나란히 배치한다.
@@ -123,7 +117,7 @@ public sealed partial class Arena // 덱 편성 화면을 제공한다.
         string guide=prefs.English?"Search by name, trait or element. Select a trait for details.":"이름·특징·속성으로 검색할 수 있습니다. 특징을 누르면 효과를 확인합니다."; // 특징 효과를 찾는 방법을 안내한다.
         Ink(new Rect(516,570,658,34),saveError==""?guide:saveError,16); // 하단 버튼과 분리한 줄에 상태를 표시한다.
         if(Button(new Rect(727,609,236,58),"로비",19))screen="Lobby"; // 덱 편집 후 로비로 돌아간다.
-        GUI.enabled=profile.ValidDeck && draft==null; // 출전할 수 있는 20장만 허용한다.
+        GUI.enabled=GUI.enabled && profile.ValidDeck && draft==null; // 출전할 수 있는 20장만 허용한다.
         if(Button(new Rect(988,609,236,58),"출전",19)){try{profile.Save(SavePath);BrowseStages();}catch(System.Exception){saveError="저장 실패";}} // 덱을 저장한 뒤 상세에서 출전할 경기를 확인한다.
         GUI.enabled=draft==null; // 설정이 열려 있으면 다른 입력을 계속 막는다.
     }

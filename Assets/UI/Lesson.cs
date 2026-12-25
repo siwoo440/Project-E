@@ -48,8 +48,8 @@ public sealed partial class Arena // 튜토리얼의 진행과 저장을 관리�
     {
         if(step>0 && step<8) // 전투 실습에서는 실제 판정 결과를 보여 준다.
         {
-            LessonValue(0,"HP","내 HP",duel.AllyHp.ToString()); // 아군 소환사의 남은 체력을 표시한다.
-            LessonValue(1,"HP","상대 HP",duel.EnemyHp.ToString()); // 상대 소환사의 남은 체력을 표시한다.
+            LessonValue(0,"HP",prefs.English?"My HP":"내 체력",duel.AllyHp.ToString()); // 아군 소환사의 남은 체력을 표시한다.
+            LessonValue(1,"HP",prefs.English?"Foe HP":"상대 체력",duel.EnemyHp.ToString()); // 상대 소환사의 남은 체력을 표시한다.
             LessonValue(2,"MP","MP",duel.Mp+" / "+duel.MaxMp); // 현재와 최대 마나를 함께 표시한다.
             return; // 전투와 무관한 진도 안내를 생략한다.
         }

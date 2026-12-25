@@ -71,7 +71,7 @@ public sealed partial class Arena // 우선 순위와 교란까지 반영한 첫
         GUI.contentColor=attack || moving?hue:gold;Label(new Rect(x+3,246,110,28),action,15); // 화살표와 같은 색으로 행동을 안내한다.
         GUI.contentColor=Color.white;string detail=attack?ShortUnit(p.Target):swap?(en?"Swap":"위치 교환"):moving?(en?"One tile":"한 칸 이동"):(en?"No route":"이동 없음"); // 공격은 실제 대상 이름을 함께 표시한다.
         Label(new Rect(x+3,273,110,24),detail,13); // 원래 위치에서 옮겨갈 대상도 구분한다.
-        Label(new Rect(x+2,297,112,25),attack?"HP  -"+p.Damage:swap?"("+Square(p.Origin)+")":"("+Square(p.Start)+")",14); // 초과분을 뺀 피해량이나 행동 시점의 시작 좌표를 표시한다.
+        Label(new Rect(x+2,297,112,25),attack?(prefs.English?"HP  -":"체력  -")+p.Damage:swap?"("+Square(p.Origin)+")":"("+Square(p.Start)+")",14); // 초과분을 뺀 피해량이나 행동 시점의 시작 좌표를 표시한다.
         string dest=attack || moving?(en?"At ":"목표 ")+"("+Square(attack?p.Hit:p.End)+")":""; // 타격과 이동이 실제로 발생하는 칸을 기록한다.
         Label(new Rect(x+3,322,110,23),dest,12);GUI.contentColor=previous; // 이후 다른 창의 글자색을 보존한다.
     }

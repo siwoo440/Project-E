@@ -4,7 +4,7 @@ public sealed partial class Arena // 경기 정산과 이후 이동을 한 패�
     void ShowTurnSummary(Rect next) // 게임이 끝나지 않은 턴에는 소환사의 피해만 알려 준다.
     {
         bool en=prefs.English; // 현재 메뉴에 적용된 언어를 사용한다.
-        string damage=game.Delta==0?(en?"No damage":"체력 변화 없음"):(game.Delta>0?"상대":"아군")+" HP  −"+Mathf.Abs(game.Delta); // 동점인 턴을 아군 피해 0으로 표시하지 않는다.
+        string damage=game.Delta==0?(en?"No damage":"체력 변화 없음"):(game.Delta>0?(en?"Enemy HP":"상대 체력"):(en?"Ally HP":"아군 체력"))+"  −"+Mathf.Abs(game.Delta); // 동점인 턴을 아군 피해 0으로 표시하지 않는다.
         Art("Control/Tab",new Rect(310,459,660,48)); // 전장과 손패 사이의 안내 띠를 유지한다.
         Label(new Rect(320,462,612,40),"턴 결과   ·   "+damage,18); // 최종 정산 전에는 골드 보상을 노출하지 않는다.
         if(Button(next,"다음 턴"))NextWithDraw(); // 턴을 넘긴 뒤 실제로 늘어난 손패만 뒤집어 보여 준다.

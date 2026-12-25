@@ -44,6 +44,6 @@ public sealed partial class Arena // 전투 손패의 원화와 금테를 카드
         CornerGrade(r,card.Rarity,23); // 카드 목록에서 우측 상단에 등급별 글자 이미지를 붙인다.
         GridCardName(new Rect(r.x+7,r.y+97,r.width-14,21),card); // 원화와 수치 사이의 명판을 사용한다.
         Mark(r.x+9,r.y+118,"Attack",card.Attack.ToString(),39); // 검 오른쪽에 기본 공격력을 표시한다.
-        Mark(r.xMax-48,r.y+118,"Defense",card.Hp.ToString(),39); // 방패 오른쪽에 기본 체력을 표시한다.
+        Mark(r.xMax-48,r.y+118,"HP",card.Hp.ToString(),39); // 빨간 하트 오른쪽에 기본 체력을 표시한다.
     }
 }

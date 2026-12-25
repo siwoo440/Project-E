@@ -29,8 +29,8 @@ public sealed partial class Arena // 대상의 위치와 시간은 확정된 전
         if(u.Pierce)MarkStatus(tile,ref count,10,en?"Pierce":"관통"); // 방어력을 무시하는 공격을 표시한다.
         if(u.Regen>0 && count<6)MarkStatus(tile,ref count,7,(en?"Entry regen +":"진입 재생 +")+u.Regen); // 진입 시에만 적용하는 재생 수치를 알린다.
         if(u.Evade && count<6)MarkStatus(tile,ref count,0,en?"Evade 10%":"회피 10%","Effects/Wing"); // 회피율이 부여된 소환수를 표시한다.
-        if(u.Attack>u.Card.Attack && count<6)MarkStatus(tile,ref count,13,(en?"ATK +":"공격 +")+(u.Attack-u.Card.Attack)); // 강화된 공격력의 실제 차이를 표시한다.
-        if(u.MaxHp>u.Card.Hp && count<6)MarkStatus(tile,ref count,0,(en?"Max HP +":"최대 체력 +")+(u.MaxHp-u.Card.Hp),"Icon/Defense"); // 최대 체력 강화는 치유와 구분한다.
+        if(u.Attack>u.Card.Attack && count<6)MarkStatus(tile,ref count,13,(en?"ATK +":"공격력 +")+(u.Attack-u.Card.Attack)); // 강화된 공격력의 실제 차이를 표시한다.
+        if(u.MaxHp>u.Card.Hp && count<6)MarkStatus(tile,ref count,0,(en?"Max HP +":"최대 체력 +")+(u.MaxHp-u.Card.Hp),"Icon/HP"); // 최대 체력 강화는 치유와 구분한다.
     }
     void DrawSkills() // 효과와 최근 전투 기록을 숫자 아래에 그린다.
     {

@@ -38,12 +38,24 @@ public sealed partial class Arena // 현재 편성한 덱과 보유 카드를 �
         Ink(new Rect(1076,189,77,33),TraitName(c.Trait),15); // 특징명과 등급을 한 줄로 정렬한다.
         Grade(new Rect(1155,190,59,29),c.Rarity); // 선택한 소환수의 등급을 표시한다.
         ElementIcon(new Rect(1095,220,28,28),c.ElementEn); // 특징 아래에 소환수의 속성 보석을 표시한다.
-        Ink(new Rect(1132,219,76,30),"MP "+c.Cost,15); // 속성과 소환 마나를 분리한다.
+        Ink(new Rect(1126,219,88,30),(en?"Cost ":"코스트 ")+c.Cost,15); // 속성과 소환 마나를 분리한다.
         Mark(1084,253,"Attack",c.Attack.ToString());Mark(1150,253,"HP",c.Hp.ToString()); // 기본 전투 수치를 나란히 배치한다.
         Fill(new Rect(975,289,243,2),new Color(.74f,.55f,.27f,.62f)); // 고유 효과를 구분한다.
         InfoText(new Rect(970,295,252,69),c,15); // 영문명과 효과가 긴 카드도 읽을 수 있게 한다.
         Ink(new Rect(966,361,260,37),(en?"Owned ":"보유 ")+profile.Owned(c)+(en?"   Deck ":"    편성 ")+profile.Count(c)+"/"+Profile.Limit(c),15); // 보유량과 덱 안의 수량을 함께 안내한다.
         if(Button(new Rect(983,405,225,47),en?"+ Add card":"+ 덱에 추가",17))AddFocused(); // 현재 선택한 카드를 한 장 편성한다.
+    }
+    static void NamedStats(Rect line,Card c,int size) // 상세 카드에서는 아이콘의 뜻을 알 수 있도록 각 수치와 이름을 나란히 표시한다.
+    {
+        bool en=prefs.English;float w=line.width/3; // 세 능력치를 같은 폭으로 정렬한다.
+        for(int i=0;i<3;i++) // 코스트와 공격력, 체력 순서를 모든 창에서 유지한다.
+        {
+            string icon=i==0?"MP":i==1?"Attack":"HP"; // 실제 아이콘 파일을 선택한다.
+            string name=i==0?(en?"Cost":"코스트"):i==1?(en?"Attack":"공격력"):(en?"Health":"체력"); // 언어에 맞춘 전체 이름을 쓴다.
+            int value=i==0?c.Cost:i==1?c.Attack:c.Hp; // 전투 보정 전의 카드값을 표시한다.
+            float x=line.x+w*i;Art("Icon/"+icon,new Rect(x+5,line.center.y-13,26,26),ScaleMode.ScaleToFit); // 각 항목 앞에 해당 아이콘을 둔다.
+            Ink(new Rect(x+31,line.y,w-34,line.height),name+" "+value,size); // 하트와 숫자가 떨어져 보이지 않게 한다.
+        }
     }
     void InspectBook() // 도감에 등록된 카드를 크게 살펴본다.
     {
@@ -54,7 +66,7 @@ public sealed partial class Arena // 현재 편성한 덱과 보유 카드를 �
         Ink(new Rect(432,344,255,44),c.Faction+"   ·   "+TraitName(c.Trait),20); // 소속과 특징은 글자로 표시한다.
         ElementIcon(new Rect(710,346,39,39),c.ElementEn); // 속성을 등급 옆에 같은 크기로 배치한다.
         Grade(new Rect(791,347,77,37),c.Rarity); // 도감 상세 화면에 크게 표시한다.
-        Ink(new Rect(405,394,470,43),"MP  "+c.Cost+"      ATK  "+c.Attack+"      HP  "+c.Hp,20); // 전투 능력치를 읽는다.
+        NamedStats(new Rect(405,394,470,43),c,18); // 상점과 도감에서 같은 체력 아이콘과 이름을 쓴다.
         InfoText(new Rect(404,444,472,80),c,19); // 실제 전투 규칙을 설명한다.
         if(Button(new Rect(474,558,332,64),en?"Back to collection":"도감으로",19))opened=null; // 같은 페이지로 돌아간다.
     }

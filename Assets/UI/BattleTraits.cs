@@ -36,10 +36,20 @@ public sealed partial class Arena // 배치 카드나 생존 수가 바뀌어도
         Pile(false,VisibleDrawCount);Pile(true,VisibleGraveCount); // 출발과 착지에 맞춰 카드 두께와 숫자를 같이 바꾼다.
     }
     bool PointingAtTrait(int i)=>!InFlight && draft==null && drag<0 && !game.Finished && (traitProbe==i || !capturing && TraitBand(i).Contains(Event.current.mousePosition)); // 카드 드래그와 설정에서는 설명을 가린다.
-    void BattleTraits() // 문장, 편성 수량, 특징명과 두 문턱을 나란히 표시한다.
+    static void TraitRequirement(Rect box,int index,int tier,bool compact) // 전투 목록과 상세 설명에서 같은 발동 기준을 배경 없이 그린다.
+    {
+        var previous=GUI.contentColor; // 다른 설명 글자에 강조색이 남지 않도록 원래 색을 보관한다.
+        bool active=tier>index; // 실습의 시너지 비활성 규칙까지 반영한 실제 단계와 비교한다.
+        if(compact)GUI.contentColor=active?gold:new Color(.71f,.76f,.85f); // 어두운 목록에서 충족한 기준은 금색, 미달은 옅은 회색으로 구분한다.
+        else GUI.contentColor=active?new Color(.03f,.32f,.64f):new Color(.35f,.38f,.45f); // 밝은 상세창에서는 파란색과 진한 회색을 사용한다.
+        string suffix=prefs.English?(compact?"+":" cards"):"장"; // 영문 목록에서는 좁은 폭 안에 최소 장수를 표시한다.
+        Label(box,(index==0?"2":"4")+suffix,compact?13:15); // 두 조건은 같은 글자 크기로 각 열의 중앙에 맞춘다.
+        GUI.contentColor=previous; // 다음 문구에는 기존 글자색을 적용한다.
+    }
+    void BattleTraits() // 문장, 편성 수량, 특징명과 두 발동 기준을 나란히 표시한다.
     {
         if(Event.current.type!=EventType.Repaint)return; // 입력 판정과 별도로 실제 화면에만 장식한다.
-        var title=new Rect(13,506,147,24);RoundBand(title,new Color(.04f,.075f,.15f,.84f)); // 특징 영역의 제목을 표시한다.
+        var title=new Rect(TraitBand(0).x,506,TraitBand(0).width,24);RoundBand(title,new Color(.04f,.075f,.15f,.84f)); // 목록의 너비와 가운데에 제목을 맞춘다.
         Label(title,game.Training?(prefs.English?"Synergy off":"실습 · 시너지 미적용"):(prefs.English?"Synergies":"특징 시너지"),13); // 첫 수업에서는 보너스가 꺼진 이유를 알린다.
         for(int i=0;i<traitKo.Length;i++) // 이름과 수치 위치를 고정해 도중에 순서가 뒤집히지 않게 한다.
         {
@@ -48,14 +58,11 @@ public sealed partial class Arena // 배치 카드나 생존 수가 바뀌어도
             RoundBand(new Rect(22,y+1,142,39),over?new Color(.10f,.22f,.43f,.96f):new Color(.022f,.039f,.088f,level==0?.69f:.88f)); // 반투명한 가로 띠에 문장을 겹쳐 놓는다.
             var tint=GUI.color;if(level==0)GUI.color=new Color(.78f,.81f,.9f,.68f); // 미달 항목의 문장을 은은하게 만든다.
             Art(traitArt[i],new Rect(4,y-1,45,44),ScaleMode.ScaleToFit);GUI.color=tint; // 카드 분류와 동일한 문장을 쓴다.
-            var old=GUI.contentColor;GUI.contentColor=level>0?gold:Color.white;Label(new Rect(46,y,34,40),count.ToString(),21); // 실제 편성 장수를 표시한다.
-            GUI.contentColor=old;Label(new Rect(78,y,78,23),TraitName(trait),14); // 소환수 특징의 이름을 표시한다.
-            for(int t=0;t<2;t++) // 두 표식의 색상과 숫자로 활성 상태를 표시한다.
-            {
-                bool on=level>t;var mark=new Rect(84+t*35,y+22,31,15); // 두 단계의 해금 문턱을 같은 높이에 정렬한다.
-                RoundBand(mark,on?gold:new Color(.27f,.31f,.40f,.88f),3); // 2장과 4장 조건을 독립적으로 강조한다.
-                string text=(t==0?"2":"4")+(prefs.English?"":"장");if(on)Ink(mark,text,11);else Label(mark,text,11); // 어두운 글자와 밝은 글자를 배경에 맞춘다.
-            }
+            var old=GUI.contentColor;GUI.contentColor=level>0?gold:Color.white; // 실제 편성 장수도 활성 단계에 따라 강조한다.
+            Label(new Rect(48,y,30,41),count.ToString(),20);GUI.contentColor=old; // 두 자리까지 들어가는 수량 열을 문장 중앙에 맞춘다.
+            var name=new Rect(78,y+1,82,20);Label(name,TraitName(trait),14); // 두 기준의 정중앙 위에 한글과 영어 이름을 표시한다.
+            float column=name.width*.5f; // 두 기준에 같은 너비를 배정한다.
+            for(int t=0;t<2;t++)TraitRequirement(new Rect(name.x+t*column,name.yMax,column,19),t,level,true); // 2장과 4장을 같은 높이의 두 열에 정렬한다.
         }
     }
     void InspectTrait() // 문장에 마우스를 올리면 두 효과를 구체적으로 안내한다.
@@ -69,9 +76,10 @@ public sealed partial class Arena // 배치 카드나 생존 수가 바뀌어도
             Ink(new Rect(36,298,568,40),TraitName(trait)+"     ·     "+condition,18); // 보유 수가 기준을 충족해도 실습이면 비활성으로 안내한다.
             for(int n=0;n<2;n++) // 두 줄로 발동 조건과 효과를 보여 준다.
             {
-                var box=new Rect(46,347+44*n,74,34);Art(tier>n?"Control/Selected":"Control/ListRow",box); // 활성 단계에는 금색 탭을 사용한다.
-                Ink(box,(2+2*n)+(en?" cards":"장"),14); // 이 효과에 필요한 카드 수를 알려 준다.
-                Ink(new Rect(126,343+44*n,470,42),(en?tierEn:tierKo)[2*i+n],15); // 편성실과 같은 설명을 사용한다.
+                var box=new Rect(44,343+44*n,74,42);TraitRequirement(box,n,tier,false); // 상세창에서도 별도 표식 없이 발동 기준을 같은 열에 표시한다.
+                var previous=GUI.contentColor;GUI.contentColor=navy; // 밝은 패널 위에서 효과를 읽기 쉽게 한다.
+                NumberText.Draw(new Rect(126,box.y,470,box.height),(en?tierEn:tierKo)[2*i+n],15,true); // 길이가 다른 두 설명의 왼쪽 끝과 기준별 높이를 맞춘다.
+                GUI.contentColor=previous; // 다음 항목의 색상에 영향을 주지 않는다.
             }
             break; // 포인터 아래의 한 항목만 설명한다.
         }

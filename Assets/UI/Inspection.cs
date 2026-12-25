@@ -22,9 +22,9 @@ public sealed partial class Arena // 카드를 고르기 전에 능력과 배치
             Ink(new Rect(316,654,141,33),c.Name,15); // 소환수 이름과 그림을 묶는다.
             Ink(new Rect(478,526,151,34),TraitName(c.Trait),17); // 소환수의 특징 이름을 표시한다.
             ElementIcon(new Rect(653,526,34,34),c.ElementEn); // 전장 위의 아군과 적에 같은 속성 아이콘을 쓴다.
-            Ink(new Rect(733,526,98,34),"MP "+c.Cost,17); // 소환 비용을 별도 열에 놓는다.
+            Ink(new Rect(733,526,98,34),(english?"Cost ":"코스트 ")+c.Cost,17); // 소환 비용을 별도 열에 놓는다.
             Grade(new Rect(882,529,64,29),c.Rarity); // 전장의 소환수에도 공통 등급을 쓴다.
-            Ink(new Rect(452,562,578,30),"ATK "+c.Attack+" → "+unit.Attack+"     HP "+unit.Hp+"/"+unit.MaxHp+(english?"     Range 1    Move 1":"     사거리 1칸    이동 1칸"),17); // 현재 값과 기본 공격력을 비교한다.
+            Ink(new Rect(452,562,578,30),(english?"Attack ":"공격력 ")+c.Attack+" → "+unit.Attack+(english?"     Health ":"     체력 ")+unit.Hp+"/"+unit.MaxHp+(english?"     Range 1    Move 1":"     사거리 1칸    이동 1칸"),17); // 현재 값과 기본 공격력을 비교한다.
             InfoText(new Rect(450,598,581,57),c,16); // 고유 효과를 표시한다.
             Ink(new Rect(452,655,583,31),unit.Enemy?(english?"Enemy plan":"상대의 예정 배치"):(english?"Click to cancel":"소환수를 클릭하면 배치 취소"),15);return; // 다른 전장 유닛을 가리지 않고 취소 동작을 알려 준다.
         }
@@ -36,9 +36,10 @@ public sealed partial class Arena // 카드를 고르기 전에 능력과 배치
         Ink(new Rect(x+158,175,123,44),TraitName(c.Trait),17); // 특징명은 읽을 수 있는 폭을 확보한다.
         ElementIcon(new Rect(x+286,179,36,36),c.ElementEn); // 손패 상세에서 속성을 등급과 구분한다.
         Grade(new Rect(x+342,182,65,31),c.Rarity); // 손패 상세에도 등급을 나란히 표시한다.
-        int atk=unit?.Attack??c.Attack,hp=unit?.Hp??c.Hp,max=unit?.MaxHp??c.Hp; // 전장 강화와 남은 체력을 읽는다.
-        Ink(new Rect(x+160,219,252,34),"MP  "+c.Cost+"     ATK  "+atk+"     HP  "+hp+"/"+max,17); // 실제 능력치와 최대 체력을 표시한다.
-        Ink(new Rect(x+149,251,274,31),(en?"Base":"기본")+"   ATK "+c.Attack+"     HP "+c.Hp,15); // 강화가 반영되기 전의 수치와 비교한다.
+        Mark(x+176,222,"MP",c.Cost.ToString(),64); // 손패의 소환 코스트를 표시한다.
+        Mark(x+260,222,"Attack",c.Attack.ToString(),64); // 손패의 공격력은 인쇄된 값이다.
+        Mark(x+343,222,"HP",c.Hp.ToString(),64); // 방어력과 구별되도록 빨간 하트를 쓴다.
+        Ink(new Rect(x+151,251,268,31),en?"Cost       Attack       Health":"코스트        공격력        체력",15); // 중복 수치 대신 아이콘의 이름을 알려 준다.
         Fill(new Rect(x+39,292,370,2),new Color(.74f,.55f,.27f,.62f)); // 효과와 능력치를 구분한다.
         Ink(new Rect(x+27,300,394,74),CardInfo.Skill(c,en),16); // 이 카드의 실제 스킬을 표시한다.
         Ink(new Rect(x+30,372,388,37),en?"Range 1    ·    Move 1":"사거리 1칸     ·     이동 거리 1칸",16); // 기본 공격 사거리와 이동 거리를 알린다.
