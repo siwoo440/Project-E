@@ -19,6 +19,7 @@ public sealed partial class Match // 배치 순서에 따라 효과 예측을 �
         foreach(var u in list.ToArray()) // 원래 배치 순서를 유지한다.
         {
             if(!list.Contains(u)) continue; // 먼저 제거된 유닛을 건너뛴다.
+            u.Buff(list); // 임시 복제본에만 강화한다.
             if(u.Card.Art=="EX-01") Push(list,u,2); // 탄야의 밀어내기를 적용한다.
         }
         return list; // 예측 상태를 돌려준다.
