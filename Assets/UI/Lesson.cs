@@ -34,7 +34,7 @@ public sealed partial class Arena // 한 번에 한 가지 실습 동작만 받�
                 var area=new Rect(763+(Board.X(cell)-1)*66,216+(Board.Y(cell)-1)*68,64,66); // 실제 좌표를 유지한다.
                 Fill(area,Board.Home(cell)?new Color(.08f,.29f,.63f):Board.X(cell)==4?Color.gray:new Color(.69f,.16f,.2f)); // 진영별로 칸을 칠한다.
                 var unit=(d.Locked?d.Fight.Units:d.Preview()).Find(u=>u.Cell==cell); // 연습판의 확정 또는 미리보기 결과를 읽는다.
-                if(unit!=null)Label(area,unit.Card.Name,13); // 해당 칸에 놓인 카드를 표시한다.
+                if(unit!=null)Creature(unit.Card,unit.Enemy,area); // 실습에서도 소환수가 상대를 바라보도록 한다.
             }
         }
         if(Button(new Rect(149,467,478,85),actions[i])) // 승인된 동작만 진행한다.

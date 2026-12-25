@@ -27,6 +27,13 @@ public sealed partial class Arena // 같은 수치와 아이콘을 여러 화면
         Ink(new Rect(r.x+3,r.yMax-61,r.width-6,31),c.Name,c.Name.Length>7?12:14); // 이름을 공격력 위에 표시한다.
         Mark(r.x+14,r.yMax-32,"Attack",c.Attack.ToString(),43);Mark(r.xMax-55,r.yMax-32,"Defense",c.Hp.ToString(),43); // 기본 공격력과 체력을 그린다.
     }
+    static void Creature(Card card,bool enemy,Rect rect) // 숫자나 손패를 바꾸지 않고 전장 유닛만 반전한다.
+    {
+        var matrix=GUI.matrix; // 해상도에 맞춘 기존 좌표계를 보존한다.
+        if(Unit.Mirror(card.Art,enemy))GUIUtility.ScaleAroundPivot(new Vector2(-1,1),rect.center); // 유닛 중심에서 가로축만 반전한다.
+        Art("Units/"+card.Art,rect,ScaleMode.ScaleToFit); // 원래 비율과 위치를 유지한다.
+        GUI.matrix=matrix; // 이후 공격력과 체력은 원래 방향으로 그린다.
+    }
     void Piece(Unit u) // 전장에서 유닛의 실제 이동과 타격을 재생한다.
     {
         var fight=game.Fight;var at=Tile(u.Cell); // 유닛의 현재 칸을 읽는다.
@@ -37,7 +44,7 @@ public sealed partial class Arena // 같은 수치와 아이콘을 여러 화면
             if(fight.Victim!=null)at.position+=(Tile(fight.Victim.Cell).position-at.position)*(.16f*Mathf.Sin(phase*Mathf.PI)); // 공격 방향으로 짧게 전진한다.
         }
         var c=GUI.color;if(fight!=null && fight.Victim==u && phase<.45f)GUI.color=new Color(1,.57f,.44f); // 피해 대상을 짧게 강조한다.
-        Art("Units/"+u.Card.Art,new Rect(at.x+21,at.y-8,103,72),ScaleMode.ScaleToFit);GUI.color=c; // 원화 비율을 유지해 칸 중앙에 그린다.
+        Creature(u.Card,u.Enemy,new Rect(at.x+21,at.y-8,103,72));GUI.color=c; // 원화 비율을 유지해 칸 중앙에 그린다.
         Fill(new Rect(at.x+37,at.y+61,71,21),u.Enemy?new Color(.5f,.04f,.07f):navy); // 아군과 적을 표식 색으로 구별한다.
         Art("Icon/Attack",new Rect(at.x+41,at.y+63,16,17));Art("Icon/HP",new Rect(at.x+73,at.y+63,16,17)); // 현재 공격력과 체력을 구별한다.
         Label(new Rect(at.x+55,at.y+60,20,22),u.Attack.ToString(),14);Label(new Rect(at.x+87,at.y+60,20,22),u.Hp.ToString(),14); // 전투 중 변하는 수치를 사용한다.

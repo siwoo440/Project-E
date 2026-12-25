@@ -24,7 +24,7 @@ public sealed partial class Arena // 자동 행동을 시간 순서대로 재생
         var r=new Rect(1086,570,174,75); // 우측 하단을 조작 영역으로 정한다.
         if(!game.Locked) // 배치는 명령을 확정하기 전까지 허용한다.
         {
-            if(EndTurn(r) || (draft==null && Event.current.type==EventType.KeyDown && Event.current.keyCode==KeyCode.Return)){drag=-1;game.Confirm();Cue(game.Fuse?"08":"03");if(game.Fuse)cutUntil=Time.time+2;due=Time.time+.5f;} // 배치를 실행한다.
+            if(EndTurn(r))ConfirmTurn(); // 버튼과 엔터 키에서 같은 처리를 호출한다.
         }
         else if(game.Fight.Ended) // 결과를 정산한다.
         {

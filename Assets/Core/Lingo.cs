@@ -3,6 +3,9 @@ public static class Lingo // 메뉴와 카드명을 표시 언어로 변환한�
     static readonly string[,] words={ // 구문 단위로 한국어와 영어를 대응시킨다.
         {"드래그 배치   ·   우클릭 버리기   ·   Enter 확정","Drag to deploy   ·   Right-click to discard   ·   Enter to end turn"}, // 드래그 배치   ·   우클릭 버리기   ·   Enter 확정 문구를 번역한다.
         {"소환 리그   /   1막","Summon League  /  Act 1"}, // 소환 리그   /   1막 문구를 번역한다.
+        {"다시 뽑을 카드를 고르세요","Select cards to replace"}, // 선택 안내를 번역한다.
+        {"첫 손패 교환","Opening hand"}, // 교환 단계의 명칭을 표시한다.
+        {"선택 교환","Replace"}, // 교환을 실행한다.
         {"일시정지   ·   설정","Paused  ·  Settings"}, // 일시정지   ·   설정 문구를 번역한다.
         {"기존 진행 덮어쓰기 확인","Replace save?"}, // 기존 진행 덮어쓰기 확인 문구를 번역한다.
         {"탄야 (강화형) 소환","Tanya Ascended"}, // 탄야 (강화형) 소환 문구를 번역한다.

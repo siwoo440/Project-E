@@ -46,6 +46,7 @@ public sealed partial class Arena // 전투 시간과 입력을 동시에 정지
         }
         Ink(new Rect(363,473,168,49),"언어",18); // 적용 예정 언어를 표시한다.
         if(Button(new Rect(530,469,348,56),draft.English?"English":"한국어",18))draft.English=!draft.English; // 한국어와 영어를 바꾼다.
+        Ink(new Rect(358,525,560,28),draft.English?"English covers menus and card names. Lessons are in Korean.":"영어는 메뉴와 카드명에 적용되며 실습 대사는 한국어입니다.",14); // 영어 적용 범위를 안내한다.
         if(Button(new Rect(394,557,226,63),"취소"))Settings(false); // 기존 설정을 복구한다.
         if(Button(new Rect(648,557,226,63),"확인"))Settings(false,true); // 새 설정을 확정한다.
     }
