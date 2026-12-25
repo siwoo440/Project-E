@@ -19,7 +19,7 @@ public sealed partial class Arena // 게임 상태별로 안내를 전환한다.
         var portrait=new Rect(-3,-15,160,161); // 이름표 바깥쪽에 아군 초상화를 배치한다.
         Art("Portrait/Lumi",portrait,ScaleMode.ScaleToFit); // 루미의 초상화 비율을 그대로 유지한다.
         portrait.x=1280-portrait.xMax; // 긴 경기명과 겹치지 않도록 반대편에도 같은 여백을 둔다.
-        Art("Portrait/Student",portrait,ScaleMode.ScaleToFit); // 상대 초상을 이름표 오른쪽에 표시한다.
+        RivalFace(game.Stage,new Rect(portrait.x+3,0,122,122)); // 상대의 얼굴이 일시정지 버튼과 전장 첫 행을 가리지 않게 한다.
         Nameplate(allyPanel,false,"루미"); // 왼쪽 이름표 중앙에 주인공 이름을 표시한다.
         Nameplate(enemyPanel,true,Match.Names[game.Stage-1]); // 오른쪽 이름표 중앙에 선택한 경기명을 표시한다.
         Mark(172,68,"HP",game.AllyHp+"/10",82);Mark(276,68,"MP",game.Mp+"/"+(game.MaxMp+game.ManaBonus),88);Mark(392,68,"Deck",game.Hand.DrawPile.Count.ToString()); // 현재 마나와 다음에 뽑을 수량을 확인한다.

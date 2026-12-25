@@ -161,6 +161,7 @@ public sealed partial class Arena // 실제 게임 창의 프레임 버퍼만 �
             if(key=="Balance" || key=="BalanceEN"){prefs.English=key=="BalanceEN";InspectBalance(42);} // 실제 216경기의 검수 결과를 두 언어로 확인한다.
             if(key=="Video" || key=="VideoEN" || key=="VideoDefault" || key=="DisplaySettings")VerifyDisplay(key); // 화면 선택과 취소를 검증한 뒤 임시 선택만 촬영한다.
             if(key=="Saves" || key=="SavesEN"){screen="Start";prefs.English=key=="SavesEN";replace=true;ChooseSlot(1);if(saveSlot!=1 || replace)throw new System.InvalidOperationException("슬롯 전환 오류");slotPicker=true;} // 덮어쓰기 경고가 사라진 두 번째 저장 칸을 확인한다.
+            AcademyCapture(key); // 실습 수료와 중간 승리 기록 및 네 상대의 전투 초상을 점검한다.
             if(key=="Battle"){Begin();game.Place(2,9);game.Place(2,15);} // 실제 배치 규칙으로 두 기를 놓는다.
             yield return null;yield return null;yield return new WaitForEndOfFrame(); // 글꼴과 사용자 인터페이스가 그려지길 기다린다.
             yield return new WaitForSecondsRealtime(.4f);yield return new WaitForEndOfFrame(); // 그래픽 장치가 초기화될 때까지 기다린다.

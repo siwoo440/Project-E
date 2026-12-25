@@ -52,15 +52,13 @@ public sealed partial class Arena // 상세 열람과 실제 경기 입장을 �
         bool locked=stage>profile.Unlocked;bool replay=stage<profile.Unlocked; // 첫 클리어와 이미 지난 경기를 구별한다.
         Art("Frame/Archive",new Rect(604,30,642,660)); // 로비 우측 공간에 금장 정보 패널을 배치한다.
         Label(new Rect(666,61,518,65),"STAGE  "+stage+"     ·     "+Match.Names[stage-1],25); // 실제 경기 이름과 번호를 표시한다.
-        Ink(new Rect(642,147,275,49),en?"Enemy lineup":"상대 편성",21); // 적군 종류를 안내한다.
-        Art("Icon/HP",new Rect(982,157,28,28)); // 전투 HUD와 같은 하트 아이콘으로 상대 소환사 체력을 표시한다.
-        Ink(new Rect(1013,150,171,43),(en?"Enemy HP  ":"상대 체력  ")+info.EnemyHealth,17); // 체력이 적 소환사 기준임을 명시한다.
-        int count=info.Opponents.Length; // 적 종류에 맞추어 패널 가운데로 정렬한다.
+        RivalLine(stage,info.EnemyHealth,replay); // 초상과 인사말 옆에 선택한 상대의 실제 초기 체력을 알린다.
+        int count=info.Opponents.Length;float spacing=Mathf.Min(174f,556f/count); // 적 종류에 맞추어 패널 가운데로 정렬한다.
         for(int j=0;j<count;j++) // 모든 턴에 등장하는 소환수 원화를 보여 준다.
         {
-            var card=info.Opponents[j];float x=925-87*count+174*j; // 소환수 이름을 위한 가로 폭을 확보한다.
-            Creature(card,true,new Rect(x+37,198,100,77)); // 게임처럼 적군은 왼쪽을 바라보게 한다.
-            Ink(new Rect(x+2,275,170,35),card.Name,16); // 영어 설정이면 영문 카드명을 표시한다.
+            var card=info.Opponents[j];float x=925+spacing*(j-(count-1)*.5f); // 소환수 이름을 위한 가로 폭을 확보한다.
+            Creature(card,true,new Rect(x-43,217,86,61)); // 대사와 이름 사이에 소환수 원화의 비율을 유지한다.
+            Ink(new Rect(x-spacing*.5f+2,275,spacing-4,35),en?card.English:card.Name,count>3?15:16); // 영어 설정이면 영문 카드명을 표시한다.
         }
         Fill(new Rect(654,316,542,2),new Color(.74f,.55f,.27f,.62f)); // 적 정보와 공략 안내를 나눈다.
         Ink(new Rect(642,326,566,76),en?tacticsEn[stage-1]:tacticsKo[stage-1],18); // 위험 요소와 공략을 두 줄로 안내한다.
@@ -76,9 +74,9 @@ public sealed partial class Arena // 상세 열람과 실제 경기 입장을 �
     void StageCapture(string key) // 기존 검수 순서에 관계없이 상세 화면을 재현한다.
     {
         previewStage=0; // 이전에 선택한 경기 상태를 지운다.
-        if(key!="StageIntro" && key!="StageLocked" && key!="StageTrial" && key!="StageNebula" && key!="StageBossEN" && key!="StageReplay")return; // 다른 촬영 화면은 초기 상태로 유지한다.
-        screen="Stages";prefs.English=key=="StageBossEN"; // 한국어와 영어 상세 화면을 분리한다.
-        previewStage=key=="StageIntro"?1:key=="StageTrial"?2:key=="StageNebula"?3:4; // 검수할 경기 번호를 선택한다.
+        if(key!="StageIntro" && key!="StageLocked" && key!="StageTrial" && key!="StageNebula" && key!="StageNebulaEN" && key!="StageBossEN" && key!="StageReplay")return; // 다른 촬영 화면은 초기 상태로 유지한다.
+        screen="Stages";prefs.English=key=="StageBossEN" || key=="StageNebulaEN"; // 한국어와 영어 상세 화면을 분리한다.
+        previewStage=key=="StageIntro"?1:key=="StageTrial"?2:(key=="StageNebula" || key=="StageNebulaEN")?3:4; // 검수할 경기 번호를 선택한다.
         profile.Unlocked=key=="StageReplay"?5:key=="StageLocked"?1:previewStage; // 잠금과 최초 및 반복 승리를 구별한다.
         var info=Match.Describe(previewStage); // 임시 프로필로 계산한 정보를 가져온다.
         if(CanEnterStage(previewStage)!=(key!="StageLocked") || profile.Gold!=0 || profile.Seals!=0 || profile.Settled.Length!=0 || info.Opponents.Length==0)throw new System.InvalidOperationException("경기 상세 검증 실패"); // 조회 중 실제 보상 지급이나 잘못된 입장을 막는다.

@@ -6,6 +6,14 @@
 
 Windows 데모 0.1.0은 입학 실습 일곱 단계와 일반전 세 곳, 카이 보스전을 담고 있습니다.
 
+처음에는 15종 32장을 보유합니다.
+
+덱 편성에서 20장을 골라 일반전에 출전하고, 경기 보상과 상점으로 컬렉션을 늘려 보세요.
+
+[게임 화면](#게임-화면) · [덱 편성](#덱-편성) · [상점](#골드-상점과-인장-교환) · [전투 예측](#첫-행동-이동-경로와-공격-대상-예고) · [일차별 기록](#일차별-변경-사항) · [실행과 검증](#실행과-검증)
+
+![배치된 소환수와 손패](Docs/Screenshots/Battle.png)
+
 ## 플레이 방법
 
 손패에서 카드를 파란 칸으로 드래그합니다.
@@ -14,153 +22,9 @@ Windows 데모 0.1.0은 입학 실습 일곱 단계와 일반전 세 곳, 카이
 
 턴 종료 버튼 또는 Enter를 누르면 자동 전투가 진행됩니다.
 
-Esc 또는 상단 일시정지 버튼으로 전투를 멈추고 소리와 언어, 전투 속도를 바꿉니다.
+Esc 또는 상단 일시정지 버튼으로 전투를 멈추고 소리, 언어, 전투 속도와 화면 설정을 바꿉니다.
 
 확인으로 설정을 저장하고 취소하면 이전 값으로 돌아갑니다.
-
-## 추가 조작과 기능
-
-### 교란 후 배치 취소와 방향 표시
-
-교란으로 위치가 바뀐 아군을 클릭하면 배치 비용과 손패가 복구됩니다. 금색 화살표는 원래 자리에서 이동한 방향을 가리킵니다.
-
-![교란된 아군](Docs/Screenshots/Disrupt.png)
-
-### 일반전 첫 손패와 재도전 섞기
-
-소환학 개론의 첫 손패는 고정됩니다. 나머지 경기는 재도전할 때마다 덱을 다시 섞고, 첫 손패에서 원하는 카드를 한 번 교환할 수 있습니다.
-
-### 경기 재시작과 무보상 포기
-
-Esc로 일시정지한 뒤 같은 경기 재시작 또는 로비 복귀를 고릅니다. 두 동작 모두 확인창에서 취소할 수 있으며 중단한 경기는 정산하지 않습니다.
-
-![재시작 확인](Docs/Screenshots/PauseRetry.png)
-
-![경기 포기 확인](Docs/Screenshots/PauseLeave.png)
-
-### 소환수 능력과 손패 상세 보기
-
-배치 단계에서 손패나 전장 유닛에 잠시 마우스를 올리면 효과와 기본·현재 능력치를 비교할 수 있습니다. 마나가 부족한 손패는 그림이 어두워지고 비용이 붉게 바뀝니다.
-
-![손패 상세](Docs/Screenshots/CardTip.png)
-
-![전장 상세](Docs/Screenshots/UnitTip.png)
-
-### 아군과 적군 체력 게이지 및 피해·회복 표시
-
-파란 막대는 아군, 붉은 막대는 적군의 남은 체력입니다. 피격과 회복 수치는 해당 행동에서 실제로 바뀐 체력만 표시합니다.
-
-![피해 표시](Docs/Screenshots/Health.png)
-
-![회복과 반격](Docs/Screenshots/Healing.png)
-
-### 전투 기록과 스킬 상태 아이콘
-
-전장 왼쪽에서 최근 행동 세 건을 확인합니다. 소환수의 상태 아이콘에 마우스를 올리면 도발이나 재생 등 적용된 효과가 표시됩니다.
-
-![스킬과 전투 기록](Docs/Screenshots/Skills.png)
-
-![영어 스킬 기록](Docs/Screenshots/SkillsEN.png)
-
-### 첫 행동 이동 경로와 공격 대상 예고
-
-유닛에 마우스를 올리면 선행 행동까지 반영한 첫 이동은 청록색, 공격은 주황색으로 표시됩니다. 배치 전 카드를 끄는 동안에는 예상 칸만 표시하고 마나는 쓰지 않습니다.
-
-![이동 예상 경로](Docs/Screenshots/StepHint.png)
-
-![공격 대상](Docs/Screenshots/AttackHint.png)
-
-![배치 예상](Docs/Screenshots/DragHint.png)
-
-### 덱 세 칸 저장과 카드 상세 편집
-
-카드를 한 번 누르면 상세 정보를 보고 두 번 누르면 덱에 추가합니다. 덱 1~3은 처음 열 때 현재 편성을 복사합니다. 초안 저장으로 전체 편성을 보관하며 도감에서 보유 카드를 누르면 원화와 효과를 크게 봅니다.
-
-![두 번째 덱 초안](Docs/Screenshots/DeckSlot.png)
-
-![도감 상세](Docs/Screenshots/BookDetail.png)
-
-![영어 덱 편성](Docs/Screenshots/DeckEN.png)
-
-### 진영별 시너지 조건과 활성 효과
-
-편성 화면 하단에서 진영 문장을 누르면 현재 장수와 2장·4장 효과를 함께 봅니다. 두 효과는 누적되며 소환학 개론은 고정 덱으로 진행합니다.
-
-![진영별 효과](Docs/Screenshots/Synergy.png)
-
-![조건 미달](Docs/Screenshots/SynergyOff.png)
-
-### 직접 조작하는 소환 실습
-
-첫 턴에는 플레임폭스와 아쿠아슬라임 두 기를 드래그하고 턴을 종료합니다. 두 번째 턴에는 탄야로 적을 밀어냅니다. 이후 마나 초과와 클릭 취소를 연습하고, 성운관 카드 4장을 편성합니다.
-
-![첫 배치](Docs/Screenshots/Lesson1.png)
-
-![두 번째 소환](Docs/Screenshots/LearnPair.png)
-
-![배치 취소 실습](Docs/Screenshots/LearnRefund.png)
-
-![시너지 실습](Docs/Screenshots/LearnSynergy.png)
-
-### 경기별 상대 편성과 보상 미리보기
-
-경기 목록에서 상대 소환수와 체력, 공략 단서, 첫 승리와 재승 보상을 비교한 뒤 출전합니다. 덱 편성에서 출전을 선택해도 먼저 경기 목록이 열립니다.
-
-![해금 조건](Docs/Screenshots/StageLocked.png)
-
-![고정 덱 안내](Docs/Screenshots/StageIntro.png)
-
-### 승패에 따른 결과와 실제 지급 보상 표시
-
-결과창에서 양쪽 잔여 HP와 획득한 카드·골드·인장, 해금 경기를 확인합니다. 저장에 실패하면 같은 보상을 중복 지급하지 않고 다시 저장할 수 있습니다.
-
-![일반전 패배](Docs/Screenshots/ResultLoss.png)
-
-![카드 첫 보상](Docs/Screenshots/ResultRare.png)
-
-![영문 결과](Docs/Screenshots/ResultEN.png)
-
-### 골드 상점과 인장 교환
-
-로비의 상점에서 단품과 세 장짜리 팩을 구매하거나 인장을 교환합니다. 팩은 현재 뽑을 수 있는 등급별 확률을 보여 주며 단품은 세 경기 정산마다 교체됩니다.
-
-![단품 상점](Docs/Screenshots/Shop.png)
-
-![일반 팩](Docs/Screenshots/Pack.png)
-
-![결제 확인](Docs/Screenshots/ShopConfirm.png)
-
-![영문 상점](Docs/Screenshots/ShopEN.png)
-
-### 카드 데이터와 능력 설명 통합
-
-카드 ID와 등급, 능력치 및 한·영 설명을 카드 목록에서 함께 관리합니다. 목록을 읽을 때 중복 ID와 잘못된 비용·진영을 검사합니다.
-
-### 소환수 12종과 고유 효과 추가
-
-네 진영에 각각 여섯 종씩 총 24종이 등장합니다. 입학 카드로 기본 덱을 바꾸거나 상점에서 SR 카드를 구할 수 있습니다. 광역 공격은 주 대상의 피해를 전투 기록에 남깁니다.
-
-![새 소환수 편성](Docs/Screenshots/NewSummons.png)
-
-![SR 필터](Docs/Screenshots/DeckSR.png)
-
-### 입학 카드와 경기 난이도 조정 및 모의전 비교
-
-처음에는 15종 32장을 소유하며 기본 덱 20장과 별도로 입학 선물 7종 12장을 편성할 수 있습니다. 로비에서 F8을 누르면 두 덱의 자동 경기 216판을 비교합니다. 다음 표본을 눌러 다른 시드에서 같은 조건으로 확인할 수 있습니다.
-
-![전투 검수](Docs/Screenshots/Balance.png)
-
-### 해상도와 화면 모드 설정
-
-화면 설정에서 1280×720, 1600×900, 1920×1080과 창 모드·전체화면, 30·60 FPS, 이미지 필터를 선택합니다. 선택 완료 후 상위 설정에서 확인을 누르면 적용됩니다. 취소하거나 Esc를 누르면 해당 창의 변경을 버립니다.
-
-![화면 설정](Docs/Screenshots/Video.png)
-
-### 캠페인 저장 슬롯 세 칸과 백업 복구
-
-시작 화면 아래에서 저장 슬롯을 선택합니다. 기존 진행은 1번에 유지하고 각 슬롯은 재화, 경기 기록, 덱 세 개와 마지막 저장 시각을 따로 관리합니다. 이어하기는 원본이 없거나 손상된 경우 해당 슬롯의 백업을 불러옵니다.
-
-![저장 슬롯 선택](Docs/Screenshots/Saves.png)
 
 ## 게임 화면
 
@@ -173,6 +37,16 @@ Unity의 Battle 장면에서 게임 상태에 따라 아래 화면으로 전환�
 새 게임을 시작하거나 저장한 진행을 이어갑니다.
 
 ![시작 화면](Docs/Screenshots/Start.png)
+
+### 캠페인 저장 슬롯 세 칸과 백업 복구
+
+시작 화면 아래에서 저장 슬롯을 선택합니다.
+
+기존 진행은 1번에 유지하고 각 슬롯은 재화, 경기 기록, 덱 세 개와 마지막 저장 시각을 따로 관리합니다.
+
+이어하기는 원본이 없거나 손상된 경우 해당 슬롯의 백업을 불러옵니다.
+
+![저장 슬롯 선택](Docs/Screenshots/Saves.png)
 
 ### 입학 실습
 
@@ -214,6 +88,20 @@ Unity의 Battle 장면에서 게임 상태에 따라 아래 화면으로 전환�
 
 ![소환수 도감](Docs/Screenshots/Collection.png)
 
+### 골드 상점과 인장 교환
+
+로비의 상점에서 단품과 세 장짜리 팩을 구매하거나 인장을 교환합니다.
+
+팩은 현재 뽑을 수 있는 등급별 확률을 보여 주며 단품은 세 경기 정산마다 교체됩니다.
+
+![단품 상점](Docs/Screenshots/Shop.png)
+
+![일반 팩](Docs/Screenshots/Pack.png)
+
+![결제 확인](Docs/Screenshots/ShopConfirm.png)
+
+![영문 상점](Docs/Screenshots/ShopEN.png)
+
 ### 경기 선택
 
 소환학 개론에서 시작해 일반전 두 곳과 카이 보스전까지 차례로 해금합니다.
@@ -236,13 +124,11 @@ Unity의 Battle 장면에서 게임 상태에 따라 아래 화면으로 전환�
 
 ### 배치와 자동 전투
 
-여섯 장 중 두 장을 낸 상태입니다.
+첫 화면 예시에서는 손패 여섯 장 중 두 장을 배치했습니다.
 
 상단에서 루미와 상대의 이름표, 현재 턴과 남은 마나를 확인합니다.
 
 소환수 아래에서 검 오른쪽 숫자는 공격력, 하트 오른쪽 숫자는 남은 체력을 뜻합니다.
-
-![배치와 자동 전투](Docs/Screenshots/Battle.png)
 
 ### 자동 전투 진행
 
@@ -306,11 +192,193 @@ Unity의 Battle 장면에서 게임 상태에 따라 아래 화면으로 전환�
 
 ![일시정지와 설정](Docs/Screenshots/Settings.png)
 
+### 해상도와 화면 모드 설정
+
+화면 설정에서 1280×720, 1600×900, 1920×1080과 창 모드·전체화면, 30·60 FPS, 이미지 필터를 선택합니다.
+
+선택 완료 후 상위 설정에서 확인을 누르면 적용됩니다.
+
+취소하거나 Esc를 누르면 해당 창의 변경을 버립니다.
+
+![화면 설정](Docs/Screenshots/Video.png)
+
 ### 영어 전투 화면
 
 1920×1080에서 여섯 장의 이름과 비용, 턴 종료 버튼 및 조작 안내를 확인했습니다.
 
 ![영어 전투 화면](Docs/Screenshots/HandEN.png)
+
+## 추가 조작과 기능
+
+### 직접 조작하는 소환 실습
+
+첫 턴에는 플레임폭스와 아쿠아슬라임 두 기를 드래그하고 턴을 종료합니다.
+
+두 번째 턴에는 탄야로 적을 밀어냅니다.
+
+이후 마나 초과와 클릭 취소를 연습하고, 성운관 카드 4장을 편성합니다.
+
+![첫 배치](Docs/Screenshots/Lesson1.png)
+
+![두 번째 소환](Docs/Screenshots/LearnPair.png)
+
+![배치 취소 실습](Docs/Screenshots/LearnRefund.png)
+
+![시너지 실습](Docs/Screenshots/LearnSynergy.png)
+
+### 로비 업적과 상대별 초상 및 대사
+
+루미 옆에서 실습 업적 두 개와 1막 승리 수, 다음 상대를 확인할 수 있습니다.
+
+유이와 열정관 학생, 성운관 에이스, 카이는 첫 만남과 재대결에서 다른 인사를 건넵니다.
+
+![실습 수료와 진행 상황](Docs/Screenshots/LobbyTrack.png)
+
+![열정관 상대](Docs/Screenshots/StageTrial.png)
+
+![성운관 상대](Docs/Screenshots/StageNebula.png)
+
+![영문 보스 안내](Docs/Screenshots/StageBossEN.png)
+
+### 경기별 상대 편성과 보상 미리보기
+
+경기 목록에서 상대 소환수와 체력, 공략 단서, 첫 승리와 재승 보상을 비교한 뒤 출전합니다.
+
+덱 편성에서 출전을 선택해도 먼저 경기 목록이 열립니다.
+
+![해금 조건](Docs/Screenshots/StageLocked.png)
+
+![고정 덱 안내](Docs/Screenshots/StageIntro.png)
+
+### 덱 세 칸 저장과 카드 상세 편집
+
+카드를 한 번 누르면 상세 정보를 보고 두 번 누르면 덱에 추가합니다.
+
+덱 1~3은 처음 열 때 현재 편성을 복사합니다.
+
+초안 저장으로 전체 편성을 보관하며 도감에서 보유 카드를 누르면 원화와 효과를 크게 봅니다.
+
+![두 번째 덱 초안](Docs/Screenshots/DeckSlot.png)
+
+![도감 상세](Docs/Screenshots/BookDetail.png)
+
+![영어 덱 편성](Docs/Screenshots/DeckEN.png)
+
+### 진영별 시너지 조건과 활성 효과
+
+편성 화면 하단에서 진영 문장을 누르면 현재 장수와 2장·4장 효과를 함께 봅니다.
+
+두 효과는 누적되며 소환학 개론은 고정 덱으로 진행합니다.
+
+![진영별 효과](Docs/Screenshots/Synergy.png)
+
+![조건 미달](Docs/Screenshots/SynergyOff.png)
+
+### 소환수 12종과 고유 효과 추가
+
+네 진영에 각각 여섯 종씩 총 24종이 등장합니다.
+
+입학 카드로 기본 덱을 바꾸거나 상점에서 SR 카드를 구할 수 있습니다.
+
+광역 공격은 주 대상의 피해를 전투 기록에 남깁니다.
+
+![새 소환수 편성](Docs/Screenshots/NewSummons.png)
+
+![SR 필터](Docs/Screenshots/DeckSR.png)
+
+### 일반전 첫 손패와 재도전 섞기
+
+소환학 개론의 첫 손패는 고정됩니다.
+
+나머지 경기는 재도전할 때마다 덱을 다시 섞고, 첫 손패에서 원하는 카드를 한 번 교환할 수 있습니다.
+
+### 소환수 능력과 손패 상세 보기
+
+배치 단계에서 손패나 전장 유닛에 잠시 마우스를 올리면 효과와 기본·현재 능력치를 비교할 수 있습니다.
+
+마나가 부족한 손패는 그림이 어두워지고 비용이 붉게 바뀝니다.
+
+![손패 상세](Docs/Screenshots/CardTip.png)
+
+![전장 상세](Docs/Screenshots/UnitTip.png)
+
+### 교란 후 배치 취소와 방향 표시
+
+교란으로 위치가 바뀐 아군을 클릭하면 배치 비용과 손패가 복구됩니다.
+
+금색 화살표는 원래 자리에서 이동한 방향을 가리킵니다.
+
+![교란된 아군](Docs/Screenshots/Disrupt.png)
+
+### 첫 행동 이동 경로와 공격 대상 예고
+
+유닛에 마우스를 올리면 선행 행동까지 반영한 첫 이동은 청록색, 공격은 주황색으로 표시됩니다.
+
+배치 전 카드를 끄는 동안에는 예상 칸만 표시하고 마나는 쓰지 않습니다.
+
+![이동 예상 경로](Docs/Screenshots/StepHint.png)
+
+![공격 대상](Docs/Screenshots/AttackHint.png)
+
+![배치 예상](Docs/Screenshots/DragHint.png)
+
+### 아군과 적군 체력 게이지 및 피해·회복 표시
+
+파란 막대는 아군, 붉은 막대는 적군의 남은 체력입니다.
+
+피격과 회복 수치는 해당 행동에서 실제로 바뀐 체력만 표시합니다.
+
+![피해 표시](Docs/Screenshots/Health.png)
+
+![회복과 반격](Docs/Screenshots/Healing.png)
+
+### 전투 기록과 스킬 상태 아이콘
+
+전장 왼쪽에서 최근 행동 세 건을 확인합니다.
+
+소환수의 상태 아이콘에 마우스를 올리면 도발이나 재생 등 적용된 효과가 표시됩니다.
+
+![스킬과 전투 기록](Docs/Screenshots/Skills.png)
+
+![영어 스킬 기록](Docs/Screenshots/SkillsEN.png)
+
+### 경기 재시작과 무보상 포기
+
+Esc로 일시정지한 뒤 같은 경기 재시작 또는 로비 복귀를 고릅니다.
+
+두 동작 모두 확인창에서 취소할 수 있으며 중단한 경기는 정산하지 않습니다.
+
+![재시작 확인](Docs/Screenshots/PauseRetry.png)
+
+![경기 포기 확인](Docs/Screenshots/PauseLeave.png)
+
+### 승패에 따른 결과와 실제 지급 보상 표시
+
+결과창에서 양쪽 잔여 HP와 획득한 카드·골드·인장, 해금 경기를 확인합니다.
+
+저장에 실패하면 같은 보상을 중복 지급하지 않고 다시 저장할 수 있습니다.
+
+![일반전 패배](Docs/Screenshots/ResultLoss.png)
+
+![카드 첫 보상](Docs/Screenshots/ResultRare.png)
+
+![영문 결과](Docs/Screenshots/ResultEN.png)
+
+### 입학 카드와 경기 난이도 조정 및 모의전 비교
+
+처음에는 15종 32장을 소유하며 기본 덱 20장과 별도로 입학 선물 7종 12장을 편성할 수 있습니다.
+
+로비에서 F8을 누르면 두 덱의 자동 경기 216판을 비교합니다.
+
+다음 표본을 눌러 다른 시드에서 같은 조건으로 확인할 수 있습니다.
+
+![전투 검수](Docs/Screenshots/Balance.png)
+
+### 카드 데이터와 능력 설명 통합
+
+카드 ID와 등급, 능력치 및 한·영 설명을 카드 목록에서 함께 관리합니다.
+
+목록을 읽을 때 중복 ID와 잘못된 비용·진영을 검사합니다.
 
 ## 일차별 변경 사항
 
@@ -344,7 +412,7 @@ Unity의 Battle 장면에서 게임 상태에 따라 아래 화면으로 전환�
 | [40일차](https://github.com/siwoo440/Project-E/blob/86cf1bd9d39ceab8fbb9b00395020f833b121d35/README.md) | 전투 기록과 스킬 상태 아이콘 | 스킬과 전투 기록 · 영어 스킬 기록 · 피해 표시 · 회복과 반격 · 첫 손패 · 배치 · 자동 전투 · 카이 각성 · 보스 승리 · 경기 결과 · 열정관 실습전 · 탄야 합체 · 교란 예고 · 손패 상세 · 전장 상세 · 영어 전투 |
 | [41일차](https://github.com/siwoo440/Project-E/blob/e73145b40612911c687a041048baf72e6bebf426/README.md) | 첫 행동 이동 경로와 공격 대상 예고 | 이동 예상 경로 · 공격 대상 · 배치 예상 · 스킬과 전투 기록 · 영어 스킬 기록 · 회복과 반격 |
 | [42일차](https://github.com/siwoo440/Project-E/blob/b7547acfe1c5a2fdb990b6d4b12b3fdeffdc7106/README.md) | 덱 세 칸 저장과 카드 상세 편집 | 덱 편성 · 두 번째 덱 초안 · 도감 상세 · 영어 덱 편성 |
-| [43일차](https://github.com/siwoo440/Project-E/blob/9eed661b94275fc06ae47e95af28a25259aaee11/README.md) | 진영별 시너지 조건과 활성 효과 | 진영별 효과 · 조건 미달 · 덱 편성 · undefined · undefined · 이동 예상 경로 · 공격 대상 · 전장 상세 |
+| [43일차](https://github.com/siwoo440/Project-E/blob/9eed661b94275fc06ae47e95af28a25259aaee11/README.md) | 진영별 시너지 조건과 활성 효과 | 진영별 효과 · 조건 미달 · 덱 편성 · 보조 덱 · 영어 덱 편성 · 이동 예상 경로 · 공격 대상 · 전장 상세 |
 | [44일차](https://github.com/siwoo440/Project-E/blob/a3f880a7aeead5bbd71523c428fcc9a9a2bddbbd/README.md) | 직접 조작하는 소환 실습 | 첫 배치 · 두 번째 소환 · 밀어내기 · 배치 취소 실습 · 시너지 실습 |
 | [45일차](https://github.com/siwoo440/Project-E/blob/3f54e38b23334132e5570c073f81b7bb7d5ddb1e/README.md) | 경기별 상대 편성과 보상 미리보기 | 경기 선택 · 해금 조건 · 고정 덱 안내 |
 | [46일차](https://github.com/siwoo440/Project-E/blob/4d79de3a125aaf7b4a1f660972826a180e31a216/README.md) | 승패에 따른 결과와 실제 지급 보상 표시 | 경기 결과 · 보스전 승리 · 일반전 패배 · 카드 첫 보상 · 영문 결과 |
@@ -353,7 +421,8 @@ Unity의 Battle 장면에서 게임 상태에 따라 아래 화면으로 전환�
 | [49일차](https://github.com/siwoo440/Project-E/blob/e852711489c8ced8013f7c9a26ccade591acf28e/README.md) | 소환수 12종과 고유 효과 추가 | 새 소환수 편성 · SR 필터 · 덱 편성 · 보조 덱 · 소환수 도감 · 단품 상점 · 일반 팩 · 결제 확인 · 영어 상점 · 영어 덱 편성 |
 | [50일차](https://github.com/siwoo440/Project-E/blob/ac5df21d4a4f5cc1848d01479b06650820556a9f/README.md) | 입학 카드와 경기 난이도 조정 및 모의전 비교 | 전투 검수 · 덱 편성 · 보조 덱 · 열정관 실습전 · 카이 각성 · 보스 승리 · 교란 예고 · 입학 카드 편성 · 영문 결과 |
 | [51일차](https://github.com/siwoo440/Project-E/blob/5cd7f8e699d5c3e601a85ecd80ec202f881343cc/README.md) | 해상도와 화면 모드 설정 | 일시정지와 설정 · 화면 설정 |
-| 52일차 | 캠페인 저장 슬롯 세 칸과 백업 복구 | 시작 화면 · 저장 슬롯 선택 |
+| [52일차](https://github.com/siwoo440/Project-E/blob/34b4b32f0ccd5e7411ddd18769b2c8e1e2145252/README.md) | 캠페인 저장 슬롯 세 칸과 백업 복구 | 시작 화면 · 저장 슬롯 선택 |
+| 53일차 | 로비 업적과 상대별 초상 및 대사 | 로비와 실습 업적 · 상대별 경기 안내 · 전투와 결과의 초상 · 상점의 재화 아이콘 등 40개 화면 |
 
 ## Windows 데모 0.1.0 검증
 

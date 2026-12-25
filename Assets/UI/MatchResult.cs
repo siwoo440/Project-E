@@ -9,11 +9,11 @@ public sealed partial class Arena // 경기 정산과 이후 이동을 한 패�
         Label(new Rect(320,462,612,40),"턴 결과   ·   "+damage,18); // 최종 정산 전에는 골드 보상을 노출하지 않는다.
         if(Button(next,"다음 턴")){game.Next();page=0;} // 새 배치에서 첫 편성 페이지를 표시한다.
     }
-    static void FinalSide(Rect box,string name,int hp,string art,bool right) // 양쪽 소환사의 초상과 최종 체력을 비교한다.
+    void FinalSide(Rect box,string name,int hp,bool right) // 양쪽 소환사의 초상과 최종 체력을 비교한다.
     {
         Art("Control/ListRow",box); // 체력 표시가 배경에 묻히지 않도록 한다.
         float iconX=right?box.xMax-99:box.x+6,center=right?box.center.x-40:box.center.x+40; // 좌우 대칭으로 얼굴과 정보를 정렬한다.
-        Art("Portrait/"+art,new Rect(iconX,box.y+4,94,94),ScaleMode.ScaleToFit); // 전투 중 사용했던 소환사 초상을 재사용한다.
+        var icon=new Rect(iconX,box.y+4,94,94);if(right)RivalFace(game.Stage,icon);else Art("Portrait/Lumi",icon,ScaleMode.ScaleToFit); // 전투 중 사용했던 소환사 초상을 재사용한다.
         Ink(new Rect(center-99,box.y+11,198,38),name,17); // 긴 상대 이름도 숫자와 분리해 표시한다.
         Art("Icon/HP",new Rect(center-42,box.y+56,29,29)); // 소환사 체력 하트를 그린다.
         Ink(new Rect(center-12,box.y+48,58,44),hp.ToString(),24); // 정산이 끝난 뒤의 남은 체력을 표시한다.
@@ -35,8 +35,8 @@ public sealed partial class Arena // 경기 정산과 이후 이동을 한 패�
         Art("Frame/Archive",new Rect(230,36,820,648)); // 화면 중앙에 전투를 마무리하는 패널을 놓는다.
         string result=game.Result==0?"무승부":game.Result<0?"패배":game.FirstClear?(en?"First victory":"첫 승리"):"승리"; // 첫 승리인 경우만 별도 제목을 붙인다.
         Label(new Rect(334,67,612,60),result+"      ·      TURN "+game.Turn,29); // 승패와 총 진행 턴 수를 확인한다.
-        FinalSide(new Rect(279,162,332,104),"루미",game.AllyHp,"Lumi",false); // 플레이어의 최종 체력을 표시한다.
-        FinalSide(new Rect(669,162,332,104),Match.Names[game.Stage-1],game.EnemyHp,"Student",true); // 현재 경기의 상대 소환사 체력을 표시한다.
+        FinalSide(new Rect(279,162,332,104),"루미",game.AllyHp,false); // 플레이어의 최종 체력을 표시한다.
+        FinalSide(new Rect(669,162,332,104),Match.Names[game.Stage-1],game.EnemyHp,true); // 현재 경기의 상대 소환사 체력을 표시한다.
         Ink(new Rect(611,179,58,69),"VS",18); // 두 진영을 구분한다.
         Ink(new Rect(283,268,714,53),OutcomeHint(),19); // 해금과 패배, 재승 안내를 표시한다.
         Fill(new Rect(287,324,706,2),new Color(.74f,.55f,.27f,.62f)); // 경기 정보와 보상 정보를 분리한다.

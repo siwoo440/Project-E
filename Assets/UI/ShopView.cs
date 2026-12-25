@@ -75,7 +75,7 @@ public sealed partial class Arena // 아카데미 상점의 선택과 확인 상
         if(shopStock==null)OpenShop(); // 직접 화면을 열어도 기본 진열을 준비한다.
         bool en=prefs.English;var selected=shopSelected; // 현재 주문과 설정을 읽는다.
         Art("Campus",new Rect(0,0,1280,720));Art("Frame/Archive",new Rect(17,0,1246,720)); // 덱과 도감에 쓰는 공통 패널로 이어진다.
-        Label(new Rect(154,34,972,71),(en?"Campus Shop":"아카데미 상점")+"       "+profile.Gold+" G       "+(en?"Seals ":"인장 ")+profile.Seals,26); // 잔액을 항상 주문 위에 둔다.
+        CampusWallet(true); // 로비와 같은 골드 및 인장 아이콘으로 주문 전후의 잔액을 표시한다.
         bool browsing=!shopConfirm && shopReceipt==null; // 주문 검토 중에는 상품을 바꾸지 않는다.
         GUI.enabled=browsing && draft==null; // 설정창이나 구매 확인이 열리면 진열대 입력을 막는다.
         for(int i=0;i<shopStock.Length;i++) // 잠금 여부와 상관없이 가격을 공개한다.
