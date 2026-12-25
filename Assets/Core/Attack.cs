@@ -1,0 +1,29 @@
+using System.Collections.Generic; // 행동 주기의 대기열을 사용한다.
+using System.Linq; // 대상과 생존 수를 조회한다.
+public sealed partial class Combat // 행동을 한 번에 하나씩 수행한다.
+{
+    readonly Queue<Unit> actions=new Queue<Unit>(); // 현재 주기에서 남은 유닛을 보관한다.
+    public int Cycles,Idle; bool changed; // 진행한 주기와 무변화 횟수를 저장한다.
+    public bool Ended => Idle>=3 || Cycles>=30 || !Units.Any(u=>u.Enemy) || !Units.Any(u=>!u.Enemy); // 전멸과 교착을 판정한다.
+    public int Score => Units.Any(u=>u.Enemy) && Units.Any(u=>!u.Enemy)?0:Units.Sum(u=>u.Enemy?-1:1); // 아군 승리는 양수로, 적 승리는 음수로 센다.
+    public Unit Target(Unit actor) => Units.Where(u=>actor.Enemy!=u.Enemy && Board.Distance(actor.Cell,u.Cell)==1).OrderByDescending(u=>Board.X(u.Cell)-Board.X(actor.Cell)==(actor.Enemy?-1:1)).ThenBy(u=>Board.Y(u.Cell)).ThenBy(u=>Board.X(u.Cell)).FirstOrDefault(); // 살아 있는 인접 적 중 정면을 우선한다.
+    public bool Act() // 자동 전투를 한 행동 진행한다.
+    {
+        if(Ended) return false; // 종료 판정 뒤의 입력을 차단한다.
+        if(actions.Count==0) foreach(var unit in Order()) actions.Enqueue(unit); // 새 주기의 행동 순서를 고정한다.
+        var actor=actions.Dequeue(); // 다음 순서의 유닛을 꺼낸다.
+        if(Units.Contains(actor)) // 이미 사망한 유닛은 행동하지 않는다.
+        {
+            var target=Target(actor); // 행동 직전 공격 대상을 다시 찾는다.
+            if(target==null) changed|=Step(actor); // 공격할 대상이 없으면 이동한다.
+            else // 공격 대상을 찾았다면 한 번만 타격한다.
+            {
+                int damage=System.Math.Max(0,actor.Attack-target.Defense); // 방어력이 높아도 음수 피해를 주지 않는다.
+                target.Hp-=damage; changed|=damage>0; // 실제로 적용한 피해를 기록한다.
+                if(target.Hp<=0) Units.Remove(target); // 사망한 대상은 다음 탐색에서 제외한다.
+            }
+        }
+        if(actions.Count==0){Cycles++; Idle=changed?0:Idle+1; changed=false;} // 주기 끝에 교착 여부를 갱신한다.
+        return true; // 한 번의 행동을 완료했다.
+    }
+}
