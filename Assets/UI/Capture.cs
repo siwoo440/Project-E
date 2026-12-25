@@ -24,6 +24,43 @@ public sealed partial class Arena // 실제 게임 창의 프레임 버퍼만 �
         SetWindowPos(handle,new System.IntPtr(1),-24000,-24000,0,0,0x51); // 초점을 가져오지 않고 비가시 영역에서 프레임 생성을 요청합니다.
         return false; // 검수 게임에 필요한 단일 표면만 처리합니다.
     }
+    void VerifySpeed(int selected) // 실사용 옵션을 건드리지 않고 실제 배속 입력과 확인 경로를 검사한다.
+    {
+        if(!capturing)throw new System.InvalidOperationException("검수 전용 배속 확인"); // 플레이어 설정의 쓰기 경로와 분리한다.
+        screen="Battle";Begin();Settings(true); // 전투 화면에서 일시정지를 연다.
+        SelectSpeed(1);SelectSpeed(2);draft.Mute=true; // 선택을 바꾼 뒤 취소할 변경을 만든다.
+        if(draft.Speed!=2 || prefs.Speed!=0 || Time.timeScale!=0)throw new System.InvalidOperationException("배속 미리보기 오류"); // 일시정지를 유지하고 원본 설정을 보호한다.
+        Settings(false); // 취소 버튼과 같은 경로로 복귀한다.
+        if(draft!=null || prefs.Mute || prefs.Speed!=0 || Time.timeScale!=1f)throw new System.InvalidOperationException("배속 취소 오류"); // 변경한 두 옵션이 남지 않았는지 확인한다.
+        Settings(true);SelectSpeed((selected+1)%3);SelectSpeed(selected); // 첫 번째 배속도 다른 선택에서 실제로 전환한다.
+        Settings(false,true); // 확인을 실행하고 메모리에 반영한다.
+        float expected=1f+selected*.5f; // 검수 대상의 실제 재생 배율을 계산한다.
+        if(draft!=null || prefs.Speed!=selected || Time.timeScale!=expected)throw new System.InvalidOperationException("배속 확인 오류"); // 확인 후 시간 배율과 선택을 함께 확인한다.
+        string path=Path.Combine(Application.temporaryCachePath,"speed-"+System.Guid.NewGuid().ToString("N")+".json"); // 검수마다 독립된 임시 파일을 사용한다.
+        try // 실제 옵션과 같은 JSON 형식으로 저장하고 새 객체에 복원한다.
+        {
+            File.WriteAllText(path,JsonUtility.ToJson(prefs)); // 개인 설정 대신 검수 파일에만 쓴다.
+            prefs=JsonUtility.FromJson<Options>(File.ReadAllText(path)); // 방금 저장한 데이터로 설정을 복원한다.
+        }
+        finally // 실패하더라도 이번 검수 파일을 남기지 않는다.
+        {
+            File.Delete(path); // 고유한 임시 설정만 지운다.
+        }
+        if(prefs==null || prefs.Rate!=expected || prefs.Speed!=selected || prefs.Mute)throw new System.InvalidOperationException("배속 복원 오류"); // 복원한 선택이 유지되어야 한다.
+        Settings(true); // 복원된 상태를 실제 일시정지 메뉴에 표시한다.
+        if(draft.Speed!=selected || Time.timeScale!=0)throw new System.InvalidOperationException("배속 메뉴 재진입 오류"); // 화면 진입 시 배속이 초기화되지 않도록 검사한다.
+        Debug.Log("Speed OK "+expected.ToString("0.0",System.Globalization.CultureInfo.InvariantCulture)+"x select cancel confirm restore"); // 확인한 배율과 검사 항목을 남긴다.
+    }
+    void LessonFrame(int target) // 세부 단계에 도달하는 실제 연습 동작을 재현한다.
+    {
+        Enroll(); // 실습마다 별도의 연습 경기로 초기화한다.
+        for(int i=0;i<target;i++) // 앞선 안내 순서를 그대로 따른다.
+        {
+            if(!school.Accept(i,profile))throw new System.InvalidOperationException("실습 재현 오류 "+i); // 허용되지 않는 건너뛰기를 실패 처리한다.
+        }
+        if(school.Step!=target || profile.Learned!=(target==10) || profile.TutorialDone)throw new System.InvalidOperationException("실습 기록 오류 "+target); // 학습과 수료가 혼동되지 않도록 확인한다.
+        Debug.Log("Lesson OK step "+school.Step+" unit "+school.Number); // 세부 안내와 일곱 단원의 대응을 남긴다.
+    }
     int paints; // 검수 중 실제 그리기 횟수를 확인한다.
     IEnumerator Start() // 실행 인수에 명시한 경우에만 검수용 화면을 생성한다.
     {
@@ -41,15 +78,9 @@ public sealed partial class Arena // 실제 게임 창의 프레임 버퍼만 �
             if(!System.Text.RegularExpressions.Regex.IsMatch(key,"^[A-Za-z0-9_]+$")) continue; // 파일명에 경로 문자를 허용하지 않는다.
             profile=new Profile{Unlocked=4}; selectedStage=1; // 검수용 프로필은 실제 저장과 분리한다.
             draft=null;prefs=new Options();Time.timeScale=1;screen=key; // 검수하려는 화면을 연다.
-            if(key=="Settings") // 결과와 복원 상태를 비교한다.
-            {
-                screen="Battle";Begin();Settings(true);draft.Mute=true;draft.Speed=2;Settings(false); // 변경 후 취소를 시험한다.
-                if(prefs.Mute || prefs.Speed!=0)throw new System.InvalidOperationException("설정 취소 오류"); // 취소한 설정이 남는지 감시한다.
-                var saved=JsonUtility.FromJson<Options>(JsonUtility.ToJson(new Options{Speed=2,Music=21,English=true})); // 게임 설정과 같은 방식으로 변환한다.
-                if(saved.Speed!=2 || !saved.English || saved.Music!=21)throw new System.InvalidOperationException("설정 복구 오류"); // 저장 전후를 비교한다.
-                Settings(true); // 일시정지와 음량 옵션을 표시한다.
-            } // 설정과 일시정지를 동시에 확인한다.
-            if(key=="Lesson")Enroll(); // 첫 학습 화면을 확인한다.
+            if(key=="Settings" || key=="Speed1" || key=="Speed2")VerifySpeed(key=="Speed1"?0:key=="Speed2"?2:1); // 대표 캡처는 1.5배, 나머지는 배속별 확인용으로 쓴다.
+            if(key=="Lesson" || key=="Push")LessonFrame(key=="Push"?5:0); // 기존 입학과 밀기 화면의 경로를 유지한다.
+            else if(key.StartsWith("Lesson",System.StringComparison.Ordinal) && int.TryParse(key.Substring(6),out int step) && step>=1 && step<=10)LessonFrame(step); // 열 가지 중간 안내를 파일명으로 지정한다.
             if(key=="Boss"){selectedStage=4;screen="Battle";Begin();game.EnemyHp=3;game.Plans.Clear();game.Turn=3;game.Enemies();} // 체력 절반이 된 카이의 전환을 확인한다.
             if(key=="Practice" || key=="Nebula") // 긴 이름을 사용하는 두 일반전의 표시 상태를 따로 확인한다.
             {
@@ -63,7 +94,6 @@ public sealed partial class Arena // 실제 게임 창의 프레임 버퍼만 �
                 hand.DrawPile[other]=hand.Held[0];hand.Held[0]=tanya; // 손패 크기와 총 수량을 보존한다.
                 game.Place(0,16);game.Place(0,15);game.Fuse=true;game.Confirm();cutUntil=Time.time+3; // 배치 비용을 실제 차감하여 합체한다.
             }
-            if(key=="Push"){Enroll();for(int i=0;i<5;i++)school.Accept(i,profile);} // 밀려난 적과 탄야가 서로 바라보는지 확인한다.
             if(key=="Auto"){screen="Battle";Begin();game.Place(2,9);game.Place(2,15);game.Confirm();game.Fight.Act();due=Time.time+1.2f;} // 첫 이동 후 자동 전투의 방향을 확인한다.
             if(key=="Exchange"){selectedStage=2;screen="Battle";game=Match.Create(profile,2,true);picks.Clear();picks.Add(2);} // 첫 일반전의 교환 선택을 나타낸다.
             if(key=="HandEN"){screen="Battle";Begin();VerifyInput();Begin();prefs.English=true;} // 조작 검사 뒤 초기 여섯 장을 영문으로 표시한다.

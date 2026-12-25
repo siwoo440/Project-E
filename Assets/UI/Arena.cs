@@ -19,6 +19,10 @@ public sealed partial class Arena : MonoBehaviour // 전투 장면의 화면과 
         var old=GUI.color; GUI.color=color; // 원래 색을 보관하고 임시 색을 지정한다.
         GUI.DrawTexture(r,Texture2D.whiteTexture); GUI.color=old; // 사각형을 그린 다음 색을 복구한다.
     }
+    static Matrix4x4 Diagonal(Vector2 pivot) // 체크와 화살촉을 그릴 때 두 획의 교점을 기준으로 기울인다.
+    {
+        return GUI.matrix*Matrix4x4.TRS(pivot,Quaternion.Euler(0,0,45),Vector3.one); // 논리 좌표에서 회전과 이동을 적용한 뒤 화면 배율과 여백을 한 번만 반영한다.
+    }
     static void Label(Rect r,string text,int size=20) // 크기를 지정한 중앙 정렬 텍스트를 표시한다.
     {
         text=Lingo.Text(text,prefs.English); // 번역 결과에 따라 폭을 조절한다.
