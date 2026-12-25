@@ -5,6 +5,7 @@ public sealed partial class Arena // 새 게임과 이어하기를 구분한다.
     string screen="Start";bool replace; // 새 저장의 덮어쓰기 확인 상태를 보관한다.
     bool Menu() // 전투 전에 표시할 화면을 선택한다.
     {
+        if(screen=="Deck"){Builder();return true;} // 덱 편성 화면으로 진입한다.
         if(screen=="Battle") return false; // 준비가 되면 전투 화면으로 진입한다.
         Fill(new Rect(0,0,1280,720),new Color(.05f,.10f,.23f)); // 전투 화면을 가린다.
         Label(new Rect(240,150,800,120),"PROJECT E",56); // 제목을 표시한다.
@@ -20,7 +21,7 @@ public sealed partial class Arena // 새 게임과 이어하기를 구분한다.
         }
         if(existing && GUI.Button(new Rect(470,400,340,64),"이어하기")) // 마지막으로 저장된 진행을 선택한다.
         {
-            try{profile=Profile.Load(SavePath);OpenGame();} // 정상 데이터를 확인한 다음 진입한다.
+            try{profile=Profile.Load(SavePath);screen="Deck";} // 초안의 유효성을 다시 확인한다.
             catch(System.Exception){saveError="저장 파일 확인 필요";} // 손상된 파일을 덮어쓰지 않는다.
         }
         Label(new Rect(240,500,800,60),saveError); return true; // 전투 입력을 차단한다.

@@ -1,11 +1,12 @@
 using UnityEngine; // 마우스 입력과 사각형을 사용한다.
+using System.Linq; // 편성 결과를 목록으로 변환한다.
 public sealed partial class Arena // 카드를 선택하고 전장으로 이동한다.
 {
     Match game; int drag=-1; // 현재 경기와 끌고 있는 카드를 기억한다.
     static Rect CardSlot(int index,int count) => new Rect(676-count*65+index*130,509,124,178); // 손패가 중앙에 놓이도록 계산한다.
     void Begin() // 첫 전투의 손패를 연다.
     {
-        game=new Match(new Hand(Hand.Starter(),42)); game.Hand.Start(); game.Enemies(); // 초기 편성과 적을 배치한다.
+        game=new Match(new Hand(System.Array.ConvertAll(profile.Deck,Card.Get).ToList(),42)); game.Hand.Start(); game.Enemies(); // 현재 덱으로 생성한다.
     }
     partial void Overlay() // 배치 상태를 갱신하고 그린다.
     {
