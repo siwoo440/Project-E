@@ -19,6 +19,7 @@ public static class WindowsBuild // 에디터와 명령줄에서 동일한 빌�
             EditorSceneManager.SaveScene(scene, scenePath); // 배포할 장면을 저장한다.
         }
         EditorBuildSettings.scenes = new[] { new EditorBuildSettingsScene(scenePath, true) }; // 첫 장면을 등록한다.
+        PlayerSettings.bundleVersion = "0.1.0"; // 타이틀 화면과 동일한 버전으로 배포한다.
         PlayerSettings.productName = "Project E"; // 실행 프로그램의 이름을 지정한다.
         PlayerSettings.companyName = "Project E"; // 저장 파일의 기준 경로를 고정한다.
         PlayerSettings.fullScreenMode = FullScreenMode.Windowed; // 창 모드에서 실행한다.

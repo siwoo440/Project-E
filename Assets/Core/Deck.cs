@@ -9,7 +9,7 @@ public sealed partial class Profile // 보유량과 덱에 넣은 수량을 분�
     {
         var list=Deck.ToList(); // 변경 전 저장값을 보존한다.
         if(delta>0 && list.Count<20 && Count(c)<Limit(c) && Count(c)<Owned(c))list.Add(c.Id); // 보유량 이내로 추가한다.
-        else if(delta<0 && list.Contains(c.Id))list.Remove(c.Id); // 선택한 카드를 한 장 뺀다.
+        else if(delta<0 && list.Contains(c.Id))list.RemoveAt(list.LastIndexOf(c.Id)); // 선택한 카드를 한 장 뺀다.
         else return false; // 허용되지 않은 명령을 거부한다.
         Deck=list.ToArray();return true; // 편집 결과를 적용한다.
     }

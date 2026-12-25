@@ -25,6 +25,11 @@ public sealed partial class Arena // 타이틀과 아카데미 로비를 연결�
         Fill(new Rect(48,44,535,632),new Color(.035f,.08f,.22f,.89f)); // 메뉴 글자를 읽을 수 있도록 명도를 낮춘다.
         Art("Title",new Rect(140,66,350,117)); // 게임 로고를 표시한다.
         Label(new Rect(62,191,503,59),screen=="Lobby"?"아크라이트   ·   "+profile.Gold+" G     인장 "+profile.Seals:"소환 리그   /   1막",25); // 현재 상태를 표시한다.
+        if(profile.Unlocked>Match.Names.Length && screen=="Lobby") // 전 경기를 마친 저장에서만 완료 안내를 표시한다.
+        {
+            Art("Control/Tab",new Rect(706,495,481,94)); // 로비 오른쪽에 수료 배너를 그린다.
+            Label(new Rect(724,496,421,93),prefs.English?"Act 1 cleared   ·   4 / 4":"1막 경기 완료   ·   4 / 4",25); // 해금된 모든 경기의 승리를 알린다.
+        }
         if(screen=="Stages") // 스테이지 선택 목록이다.
         {
             for(int i=0;i<Match.Names.Length;i++) // 기획서 순서대로 나열한다.

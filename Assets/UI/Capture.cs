@@ -64,6 +64,7 @@ public sealed partial class Arena // 실제 게임 창의 프레임 버퍼만 �
             if(key=="Exchange"){selectedStage=2;screen="Battle";game=Match.Create(profile,2,true);picks.Clear();picks.Add(2);} // 첫 일반전의 교환 선택을 나타낸다.
             if(key=="HandEN"){screen="Battle";Begin();VerifyInput();Begin();prefs.English=true;} // 조작 검사 뒤 초기 여섯 장을 영문으로 표시한다.
             if(key=="Hand"){screen="Battle";Begin();} // 첫 턴 손패 여섯 장을 확인한다.
+            if(key=="Complete"){profile=Walkthrough.Check(message=>Debug.Log(message));screen="Lobby";} // 새 저장으로 네 경기를 통과하고 재접속한 결과를 캡처한다.
             if(key=="BossWin") // 새 프로필로 보상까지 이어지는 경로를 검수한다.
             {
                 screen="Battle";selectedStage=4;profile=new Profile(); // 새 캠페인의 초기값을 쓴다.
