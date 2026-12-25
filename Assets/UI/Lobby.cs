@@ -41,13 +41,13 @@ public sealed partial class Arena // 타이틀과 아카데미 로비를 연결�
         MenuPanel(new Rect(46,30,539,660)); // 좌측 메뉴 뒤의 실내 배경만 가린다.
         var status=new Rect(90,212,451,51); // 로고 아래에 상태를 한 줄로 정리한다.
         Art("Control/ListRow",status); // 메뉴 버튼과 구분된 얇은 테두리의 상태판을 둔다.
-        if(screen=="Lobby"){CampusWallet(false);CampusPanel();} // 루미의 실습 기록과 재화는 로비에서만 표시한다.
-        else Ink(status,"소환 리그   /   1막",22); // 경기 선택에서는 상세 패널과 리그 표지만 유지한다.
-        if(profile.Unlocked>Match.Names.Length && screen=="Lobby") // 전 경기를 마친 저장에서만 완료 안내를 표시한다.
+        if(screen=="Lobby") // 로비에서만 오른쪽의 재화와 업적 영역을 그린다.
         {
-            Art("Control/Tab",new Rect(706,495,481,94)); // 로비 오른쪽에 수료 배너를 그린다.
-            Label(new Rect(724,496,421,93),prefs.English?"Act 1 cleared   ·   4 / 4":"1막 경기 완료   ·   4 / 4",25); // 해금된 모든 경기의 승리를 알린다.
+            Ink(status,prefs.English?"Arclight":"아크라이트",22); // 왼쪽 메뉴에는 아카데미 이름만 가운데 정렬한다.
+            CampusWallet(false); // 재화 두 종류를 업적 영역 위로 분리한다.
+            CampusPanel(); // 루미와 진행도에 맞는 안내를 함께 그린다.
         }
+        else Ink(status,"소환 리그   /   1막",22); // 경기 선택 화면은 기존 리그 제목을 유지한다.
         if(screen=="Stages") // 스테이지 선택 목록이다.
         {
             StageList(); // 경기별 상세 정보를 확인한 뒤 출전할 수 있게 한다.
