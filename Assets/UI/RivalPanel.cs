@@ -35,7 +35,7 @@ public sealed partial class Arena // 상대에 맞는 스탠딩 상단과 대사
                 var record=new AcademyRecord(profile); // 수료와 경기 승리가 모두 반영됐는지 검사한다.
                 if(!record.Advice || !record.Welcome || record.Wins!=2 || profile.Gold!=150 || profile.Seals!=1)throw new System.InvalidOperationException("로비 재화와 수료 상태 불일치"); // 촬영용으로 임의의 숫자를 넣지 않는다.
             }
-            Debug.Log("Campus "+key+" "+profile.Gold+" G, seals "+profile.Seals);return; // 검수한 잔액과 장면을 남긴다.
+            Debug.Log("Campus "+key+" "+profile.Gold +", seals "+profile.Seals);return; // 검수한 잔액과 장면을 남긴다.
         }
         if(key!="Rival1" && key!="Rival2" && key!="Rival3" && key!="Rival4")return; // 다른 검수 화면의 입력을 유지한다.
         selectedStage=key[key.Length-1]-'0';OpenGame(); // 첫 턴의 실제 경기 상대와 소환수 배치를 불러온다.

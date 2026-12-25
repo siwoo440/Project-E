@@ -31,7 +31,7 @@ public sealed partial class Arena // 배치 카드나 생존 수가 바뀌어도
         if(Event.current.type!=EventType.Repaint)return; // 프레임을 그릴 때만 텍스처를 가져온다.
         Pile(false,game.Hand.DrawPile.Count);Pile(true,game.Hand.Grave.Count); // 턴 전환과 무덤 재순환을 즉시 반영한다.
     }
-    bool PointingAtTrait(int i)=>draft==null && drag<0 && !game.Finished && !(game.Locked && game.Fuse && Time.time<cutUntil) && (traitProbe==i || !capturing && TraitBand(i).Contains(Event.current.mousePosition)); // 카드 드래그와 설정에서는 설명을 가린다.
+    bool PointingAtTrait(int i)=>draft==null && drag<0 && !game.Finished && (traitProbe==i || !capturing && TraitBand(i).Contains(Event.current.mousePosition)); // 카드 드래그와 설정에서는 설명을 가린다.
     void BattleTraits() // 문장, 편성 수량, 특징명과 두 문턱을 나란히 표시한다.
     {
         if(Event.current.type!=EventType.Repaint)return; // 입력 판정과 별도로 실제 화면에만 장식한다.

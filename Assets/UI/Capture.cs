@@ -179,7 +179,19 @@ public sealed partial class Arena // 실제 게임 창의 프레임 버퍼만 �
                 hand.DrawPile[other]=hand.Held[0];hand.Held[0]=tanya; // 손패 크기와 총 수량을 보존한다.
                 game.Place(0,16);game.Place(0,15);game.Fuse=true; // 합체 신청과 조작 안내를 한 화면에서 확인한다.
                 if(!game.CanFuse)throw new System.InvalidOperationException("인접 탄야 합체 조건 불일치"); // 검수용 카드가 정상적으로 배치돼야 한다.
-                if(key=="Fusion"){game.Confirm();cutUntil=Time.time+3;} // 확정 전과 후를 분리한다.
+                if(key=="Fusion") // 실제 턴 확정 입력으로 합체 직후의 전장을 확인한다.
+                {
+                    if(!Handle(EventType.KeyDown,Vector2.zero,0,KeyCode.Return) || !game.Locked)throw new System.InvalidOperationException("합체 확정 실패"); // 엔터 키 처리와 같은 경로를 실행한다.
+                    int allies=0; // 합체 재료가 전장에 남지 않는지 확인한다.
+                    foreach(var unit in game.Fight.Units) // 배치 결과를 전투 데이터와 대조한다.
+                    {
+                        if(unit.Enemy)continue; // 상대 편성은 검증 대상에서 제외한다.
+                        allies++; // 남아 있는 아군 수를 센다.
+                        if(unit.Card.Art!="EX-07" || unit.Cell!=16 || unit.Attack!=3 || unit.Hp!=2)throw new System.InvalidOperationException("강화형 위치 또는 능력치 오류"); // 첫 재료 칸과 강화 능력치를 비교한다.
+                    }
+                    if(allies!=1 || journal.Fight!=game.Fight || Mathf.Abs(due-Time.time-.5f)>.001f)throw new System.InvalidOperationException("합체 중복 또는 추가 지연"); // 일반 턴과 동일한 대기 시간을 검증한다.
+                    Debug.Log("Fusion OK 1 EX-07 cell 16 ATK 3 HP 2 normal delay"); // 검증한 결과만 실행 기록에 남긴다.
+                }
             }
             if(key=="Auto"){screen="Battle";Begin();game.Place(2,9);game.Place(2,15);game.Confirm();game.Fight.Act();due=Time.time+1.2f;} // 첫 이동 후 자동 전투의 방향을 확인한다.
             if(key=="Exchange"){selectedStage=2;screen="Battle";game=Match.Create(profile,2,true,3636);picks.Clear();picks.Add(2);} // 첫 일반전의 교환 선택을 나타낸다.
@@ -265,11 +277,18 @@ public sealed partial class Arena // 실제 게임 창의 프레임 버퍼만 �
             }
             if(key=="Battle"){Begin();game.Place(2,9);game.Place(2,15);} // 실제 배치 규칙으로 두 기를 놓는다.
             yield return null;yield return null;yield return new WaitForEndOfFrame(); // 글꼴과 사용자 인터페이스가 그려지길 기다린다.
-            yield return new WaitForSecondsRealtime(.4f);yield return new WaitForEndOfFrame(); // 그래픽 장치가 초기화될 때까지 기다린다.
+            if(key!="Fusion")yield return new WaitForSecondsRealtime(.4f); // 합체는 첫 자동 행동 전의 전장 모습을 바로 촬영한다.
+            yield return new WaitForEndOfFrame(); // 화면에 그려진 실제 프레임을 저장한다.
             Debug.Log("Capturing "+key+" repaints "+paints); // 그리기 횟수와 화면을 기록한다.
             var frame=new Texture2D(Screen.width,Screen.height,TextureFormat.RGB24,false); // 실제 출력 크기와 맞춘다.
             frame.ReadPixels(new Rect(0,0,Screen.width,Screen.height),0,0);frame.Apply(); // 게임 카메라의 화면만 받는다.
             File.WriteAllBytes(Path.Combine(dir,key+".png"),frame.EncodeToPNG());Destroy(frame); // PNG로 보관한 뒤 버퍼를 해제한다.
+            if(key=="Fusion") // 촬영 이후 같은 전투가 정상 재생되는지 검사한다.
+            {
+                yield return new WaitForSecondsRealtime(.72f); // 첫 자동 행동을 기다리는 동안 조작을 추가하지 않는다.
+                if(journal.Recent.Count==0)throw new System.InvalidOperationException("합체 후 자동 행동이 진행되지 않음"); // 합체 전용 대기나 진행 중단을 감지한다.
+                Debug.Log("Fusion auto action OK"); // 실제 행동 기록이 생긴 경우에만 성공을 남긴다.
+            }
         }
         Application.Quit(); // 검수가 끝나면 배치 실행을 종료한다.
     }

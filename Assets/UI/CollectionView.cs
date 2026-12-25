@@ -8,7 +8,7 @@ public sealed partial class Arena // 실제 보유량과 편성 가능 장수를
         if(artIndex>=0){ArtAlbum();return;} // 원화 목록은 소유한 카드와 별도로 열람한다.
         Label(new Rect(289,37,303,68),prefs.English?"Collection":"소환수 도감",28); // 제목과 보유 골드를 구분한다.
         Art("Icon/Gold",new Rect(631,49,43,43),ScaleMode.ScaleToFit); // 상점과 같은 금화를 표시한다.
-        Label(new Rect(681,37,192,68),profile.Gold+" G",25); // 수량이 길어도 원화 보기 버튼과 겹치지 않는다.
+        Label(new Rect(675,37,140,68),profile.Gold.ToString(),25); // 수량이 길어도 원화 보기 버튼과 겹치지 않는다.
         if(opened!=null){InspectBook();return;} //  닫기 전에는 목록에 입력이 전달되지 않는다.
         if(Button(new Rect(930,45,215,51),prefs.English?"Gallery":"원화 보기",18)){SelectArt(0);return;} // 도감에서 미채택 후보와 합체 원화를 포함한 전체 목록을 연다.
         Browse(ref bookPage,(Card.All.Length+11)/12,574,613,228); // 도감에 등록된 카드 전체를 열두 장씩 본다.

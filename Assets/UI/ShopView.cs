@@ -8,7 +8,6 @@ public sealed partial class Arena // 아카데미 상점의 선택과 확인 상
     static readonly string[] shopKo={"일반 카드","레어 카드","일반 팩","진영 팩","진영 교환","슈퍼 레어 카드","전설 교환"}; // 상품별 한국어 명칭을 정한다.
     static readonly string[] shopEn={"Normal","Rare","Standard pack","Faction pack","Faction trade","Super Rare","Legendary trade"}; // 짧은 영문 명칭을 함께 둔다.
     static string ShopTitle(ShopOffer item) => (prefs.English?shopEn:shopKo)[(int)item.Goods]; // 설정의 표시 언어를 즉시 따른다.
-    static string ShopPrice(ShopOffer item) => item.Gold>0?item.Gold+" G":prefs.English?item.Seals+(item.Seals==1?" seal":" seals"):"인장 "+item.Seals+"개"; // 지불할 통화를 구별한다.
     static void ShopCost(float x,float y,ShopOffer offer,bool light) // 진영 상품도 실제 결제 수단에 따라 금화와 인장을 구분한다.
     {
         bool coin=offer.Gold>0; // 가격은 상품 데이터에서 읽는다.
@@ -105,7 +104,13 @@ public sealed partial class Arena // 아카데미 상점의 선택과 확인 상
         }
         if(shopConfirm) // 다른 위치의 확인 버튼을 눌러야 결제가 이뤄진다.
         {
-            Ink(new Rect(489,543,722,44),shopFailed?(en?"Save failed. No charge.":"저장 실패 · 결제 금액은 차감되지 않았습니다."):(en?"Pay ":"결제 금액  ")+ShopPrice(selected)+(en?"?":"   ·   주문을 확정할까요?"),18); // 비용을 다시 표시한다.
+            if(shopFailed)Ink(new Rect(489,543,722,44),en?"Save failed. No charge.":"저장 실패 · 결제 금액은 차감되지 않았습니다.",18); // 결제 실패 시 금액을 차감하지 않는다.
+            else // 확인 단계에서도 선택한 상품의 실제 재화를 표시한다.
+            {
+                Ink(new Rect(640,543,117,44),en?"Total":"결제 금액",18); // 결제 금액 안내를 가격 왼쪽에 놓는다.
+                ShopCost(767,565,selected,false); // 골드 단위 문자 자리에 금화 또는 인장과 수량을 표시한다.
+                Ink(new Rect(871,543,220,44),en?"Confirm order?":"주문을 확정할까요?",18); // 가격과 확인 문구가 겹치지 않도록 분리한다.
+            }
             if(Button(new Rect(97,601,330,62),en?"Cancel":"취소")){shopConfirm=false;shopFailed=false;} // 취소는 결제와 저장을 수행하지 않는다.
             if(Button(new Rect(552,601,292,62),en?"Confirm order":"구매 확정"))shopFailed=capturing || !profile.Buy(selected,SavePath,out shopReceipt); // 실제 플레이의 확인 동작에서만 결제한다.
             return; // 일반 구매 버튼과 중복 클릭되지 않게 한다.

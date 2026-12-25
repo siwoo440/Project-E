@@ -35,7 +35,7 @@ public sealed partial class Arena // 대상의 위치와 시간은 확정된 전
     void DrawSkills() // 효과와 최근 전투 기록을 숫자 아래에 그린다.
     {
         if(Event.current.type!=EventType.Repaint)return; // 화면 갱신 이외에는 시트와 글자를 계산하지 않는다.
-        if(game.Locked && journal.Fight==game.Fight && Time.time>=cutUntil) // 현재 턴의 판정만 사용하며 합체 연출이 끝나기를 기다린다.
+        if(game.Locked && journal.Fight==game.Fight) // 확정 직후부터 현재 턴의 효과를 표시한다.
         {
             foreach(var fx in journal.Effects) // 공격과 회복이 동시에 발생할 수 있다.
             {

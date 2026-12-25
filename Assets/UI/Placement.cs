@@ -6,7 +6,7 @@ public sealed partial class Arena // 카드를 선택하고 전장으로 이동�
     static Rect CardSlot(int index,int count) => new Rect(664-count*65+index*130,518,124,182); // 손패가 중앙에 놓이도록 계산한다.
     void Begin() // 첫 전투의 손패를 연다.
     {
-        drag=-1;cutUntil=0;due=0;picks.Clear();game=capturing?Match.Create(profile,selectedStage):Match.NewGame(profile,selectedStage); // 선택한 챕터로 진입한다.
+        drag=-1;due=0;picks.Clear();game=capturing?Match.Create(profile,selectedStage):Match.NewGame(profile,selectedStage); // 선택한 챕터로 진입한다.
     }
     void DrawDisplacement(Unit unit) // 실제 취소 대상과 이동 전 위치를 연결한다.
     {

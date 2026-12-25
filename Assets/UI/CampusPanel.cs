@@ -9,7 +9,7 @@ public sealed partial class Arena // 현재 프로필의 재화와 실제 수료
         Label(title,shop?(en?"Campus Shop":"아카데미 상점"):(en?"Arclight":"아크라이트"),shop?26:19); // 기존 메뉴의 표시명을 유지한다.
         string seals=en?profile.Seals+(profile.Seals==1?" seal":" seals"):"인장 "+profile.Seals; // 실제 주문에 쓰는 인장 수량을 표시한다.
         Art("Icon/Gold",shop?new Rect(583,47,44,44):new Rect(247,219,36,36),ScaleMode.ScaleToFit); // 골드에는 별 무늬 금화를 사용한다.
-        Label(shop?new Rect(626,34,132,71):new Rect(282,214,92,47),profile.Gold+" G",shop?25:19); // 숫자가 길면 기존 숫자 글꼴에서 폭을 줄인다.
+        Label(shop?new Rect(626,34,132,71):new Rect(282,214,92,47),profile.Gold.ToString(),shop?25:19); // 숫자가 길면 기존 숫자 글꼴에서 폭을 줄인다.
         Art("Icon/Seal",shop?new Rect(781,47,44,44):new Rect(384,220,34,34),ScaleMode.ScaleToFit); // 인장에는 붉은 봉인 문양을 쓴다.
         Label(shop?new Rect(827,34,152,71):new Rect(419,214,105,47),seals,shop?24:18); // 구매 후 바뀐 잔액을 다시 읽는다.
         GUI.contentColor=tint; // 나머지 메뉴에는 기존 글자색을 사용한다.

@@ -21,8 +21,8 @@ public sealed partial class Arena // 교환과 배치 조작을 구분한다.
     }
     void ConfirmTurn() // 모든 입력을 한 번만 확정한다.
     {
-        drag=-1;game.Confirm();Cue(game.Fuse?"08":"03");if(game.Fuse)cutUntil=Time.time+2;due=Time.time+.5f; // 확정 후 첫 행동의 재생 시각을 정한다.
-        journal.Open(game.Fight,Mathf.Max(Time.time,cutUntil)); // 합체 연출 후 배치 효과를 한 번 보여 준다.
+        drag=-1;game.Confirm();Cue("03");due=Time.time+.5f; // 합체 여부와 관계없이 일반 턴 확정과 같은 시점에 행동한다.
+        journal.Open(game.Fight,Time.time); // 전장에서 배치 효과를 한 번만 재생한다.
     }
     bool Handle(EventType type,Vector2 point,int button,KeyCode key) // 기준 해상도 좌표와 키 입력을 처리한다.
     {
