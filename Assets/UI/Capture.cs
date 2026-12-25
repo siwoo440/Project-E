@@ -29,7 +29,7 @@ public sealed partial class Arena // 실제 게임 창의 프레임 버퍼만 �
     {
         var args=System.Environment.GetCommandLineArgs(); int index=System.Array.IndexOf(args,"-projectEScreens"); // 캡처 대상을 찾는다.
         if(index<0 || index+1>=args.Length) yield break; // 일반 실행에는 영향을 주지 않는다.
-        Application.runInBackground=true; // 창이 활성화되지 않아도 프레임을 그린다.
+        capturing=true;Application.runInBackground=true; // 창이 활성화되지 않아도 프레임을 그린다.
         yield return null; // 현재 플레이어 창의 초기화를 기다린다.
         if(Application.platform==RuntimePlatform.WindowsPlayer) EnumThreadWindows(GetCurrentThreadId(),PrepareSurface,System.IntPtr.Zero); // 본인 게임 창만 백그라운드로 유지한다.
         while(paints<5 && Time.realtimeSinceStartup<9f) yield return null; // 실제 출력 완료를 확인한다.
@@ -44,7 +44,19 @@ public sealed partial class Arena // 실제 게임 창의 프레임 버퍼만 �
             if(key=="Lesson")Enroll(); // 첫 학습 화면을 확인한다.
             if(key=="Boss"){selectedStage=4;screen="Battle";Begin();game.EnemyHp=3;game.Plans.Clear();game.Turn=3;game.Enemies();} // 체력 절반이 된 카이의 전환을 확인한다.
             if(key=="Practice"){selectedStage=2;screen="Battle";Begin();} // 열정관의 공개 편성을 검수한다.
-            if(key=="Fusion"){screen="Battle";Begin();game.Plans.Add(new Unit(Card.Get("EX-01"),16));game.Plans.Add(new Unit(Card.Get("EX-01"),15));game.Fuse=true;game.Confirm();cutUntil=Time.time+2;} // 같은 두 재료를 합체시켜 연출을 검사한다.
+            if(key=="Fusion") // 정상 20장 덱의 순서만 바꾸어 합체 상황을 준비한다.
+            {
+                screen="Battle";Begin();var hand=game.Hand; // 초반 고정 손패를 받는다.
+                var tanya=Card.Get("EX-01");int other=hand.DrawPile.IndexOf(tanya); // 나머지 탄야를 찾는다.
+                hand.DrawPile[other]=hand.Held[0];hand.Held[0]=tanya; // 손패 크기와 총 수량을 보존한다.
+                game.Place(0,16);game.Place(0,15);game.Fuse=true;game.Confirm();cutUntil=Time.time+3; // 배치 비용을 실제 차감하여 합체한다.
+            }
+            if(key=="Hand"){screen="Battle";Begin();} // 첫 턴 손패 여섯 장을 확인한다.
+            if(key=="Result") // 첫 경기 성공 후 화면을 별도로 남긴다.
+            {
+                screen="Battle";Begin();game.Place(0,9);game.Place(1,8);game.Place(1,16);game.Place(2,2); // 비용 5를 실제로 사용한다.
+                game.Confirm();while(game.Fight.Act()){}game.Settle(); // 게임 규칙으로 적 체력을 계산한다.
+            }
             if(key=="Battle"){Begin();game.Place(2,9);game.Place(2,15);} // 실제 배치 규칙으로 두 기를 놓는다.
             yield return null;yield return null;yield return new WaitForEndOfFrame(); // 글꼴과 사용자 인터페이스가 그려지길 기다린다.
             yield return new WaitForSecondsRealtime(.4f);yield return new WaitForEndOfFrame(); // 그래픽 장치가 초기화될 때까지 기다린다.

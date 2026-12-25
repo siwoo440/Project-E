@@ -10,7 +10,7 @@ public sealed partial class Arena : MonoBehaviour // 전투 장면의 화면과 
         korean=Font.CreateDynamicFontFromOSFont(new[]{"Malgun Gothic","Arial"},26); // 운영체제의 한글 글꼴을 사용한다.
         Application.targetFrameRate=60; // 기본 프레임 속도를 설정한다.
     }
-    static Rect Tile(int i) => new Rect(160+(Board.X(i)-1)*138,126+(Board.Y(i)-1)*88,135,85); // 전장의 칸을 논리 화면 좌표에 대응시킨다.
+    static Rect Tile(int i) => new Rect(132+(Board.X(i)-1)*145,127+(Board.Y(i)-1)*85,145,85); // 전장의 칸을 논리 화면 좌표에 대응시킨다.
     static void Fill(Rect r,Color color) // 지정한 영역에 단색 배경을 표시한다.
     {
         var old=GUI.color; GUI.color=color; // 원래 색을 보관하고 임시 색을 지정한다.
@@ -28,9 +28,11 @@ public sealed partial class Arena : MonoBehaviour // 전투 장면의 화면과 
         GUI.matrix=Matrix4x4.TRS(new Vector3((Screen.width-1280*scale)/2,(Screen.height-720*scale)/2,0),Quaternion.identity,new Vector3(scale,scale,1)); // 여백을 균등하게 나눈다.
         if(korean!=null) GUI.skin.font=korean; // 한글 글꼴을 적용한다.
         GUI.skin.button.fontSize=18; // 버튼의 기본 글자 크기를 정한다.
-        for(int i=0;i<Board.Count;i++) // 전장의 28칸을 표시한다.
+        if(screen=="Battle") // 메뉴에서는 전장 렌더링을 생략한다.
         {
-            Fill(Tile(i),Board.Home(i)?new Color(.14f,.39f,.78f):Board.X(i)==4?Color.gray:new Color(.76f,.22f,.28f)); // 각 진영을 색으로 구별한다.
+            Art("Duel",new Rect(0,0,1280,720)); // 응원석과 학원 운동장을 그린다.
+            Fill(new Rect(127,122,1025,350),new Color(.92f,.68f,.31f)); // 전장 외곽의 황금 테두리를 두른다.
+            for(int i=0;i<Board.Count;i++)Art(Board.Home(i)?"Tile/Ally":Board.X(i)==4?"Tile/Neutral":"Tile/Enemy",Tile(i)); // 3열씩 양 진영과 중립 열을 구분한다.
         }
         Overlay(); // 전투 정보를 전장 위에 표시한다.
     }
