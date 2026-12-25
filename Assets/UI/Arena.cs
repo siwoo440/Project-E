@@ -8,7 +8,9 @@ public sealed partial class Arena : MonoBehaviour // 전투 장면의 화면과 
     void Awake() // 게임을 처음 열 때 렌더링을 설정한다.
     {
         korean=Font.CreateDynamicFontFromOSFont(new[]{"Malgun Gothic","Arial"},26); // 운영체제의 한글 글꼴을 사용한다.
-        capturing=System.Array.IndexOf(System.Environment.GetCommandLineArgs(),"-projectEScreens")>=0;AudioSetup(); // 촬영 음소거를 첫 프레임부터 유지한다.
+        capturing=System.Array.IndexOf(System.Environment.GetCommandLineArgs(),"-projectEScreens")>=0; // 촬영 모드를 미리 판별한다.
+        NumberText.Load(korean,capturing); // 번들에 포함된 숫자 글꼴과 대체 글꼴을 등록한다.
+        AudioSetup(); // 촬영 음소거를 첫 프레임부터 유지한다.
         Application.targetFrameRate=60; // 기본 프레임 속도를 설정한다.
     }
     static Rect Tile(int i) => new Rect(132+(Board.X(i)-1)*145,127+(Board.Y(i)-1)*85,145,85); // 전장의 칸을 논리 화면 좌표에 대응시킨다.
@@ -19,8 +21,9 @@ public sealed partial class Arena : MonoBehaviour // 전투 장면의 화면과 
     }
     static void Label(Rect r,string text,int size=20) // 크기를 지정한 중앙 정렬 텍스트를 표시한다.
     {
-        var style=new GUIStyle(GUI.skin.label){alignment=TextAnchor.MiddleCenter,fontSize=size,fontStyle=FontStyle.Bold,wordWrap=true}; // 글자 크기와 정렬을 지정한다.
         text=Lingo.Text(text,prefs.English); // 번역 결과에 따라 폭을 조절한다.
+        if(NumberText.Draw(r,text,size))return; // 번역된 문구에서 숫자 부분에만 전용 글꼴을 사용한다.
+        var style=new GUIStyle(GUI.skin.label){alignment=TextAnchor.MiddleCenter,fontSize=size,fontStyle=FontStyle.Bold,wordWrap=true}; // 일반 문구의 크기와 정렬을 지정한다.
         if(prefs.English && !text.Contains("\n"))while(style.fontSize>11 && style.CalcSize(new GUIContent(text)).x>r.width)style.fontSize--; // 긴 영문 카드명을 한 줄에 맞춘다.
         GUI.Label(r,text,style); // 문자열을 출력한다.
     }

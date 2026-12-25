@@ -35,15 +35,10 @@ public sealed partial class Arena // 같은 수치와 아이콘을 여러 화면
         GUI.matrix=matrix; // 이후 공격력과 체력은 원래 방향으로 그린다.
     }
     const float statSpacing=64f; // 720p에서 검과 하트의 중심 간격을 기존 32픽셀의 두 배로 둔다.
-    static GUIStyle statDigits; // 전장 숫자의 글꼴과 왼쪽 정렬 설정을 공유한다.
     static void UnitStat(float x,float y,string icon,int value) // 아이콘과 현재 능력치를 한 쌍으로 그린다.
     {
         Art(icon,new Rect(x,y+2,16,17),ScaleMode.ScaleToFit); // 배경 띠 없이 원본 아이콘의 투명도를 유지한다.
-        if(statDigits==null) // 전장 숫자 전용 스타일을 한 번만 만든다.
-        {
-            statDigits=new GUIStyle{font=GUI.skin.font,fontSize=15,fontStyle=FontStyle.Bold,alignment=TextAnchor.MiddleLeft}; // 한 자리와 두 자리 수의 왼쪽 기준선을 고정한다.
-            statDigits.normal.textColor=Color.white; // 모든 타일에서 숫자 안쪽을 흰색으로 유지한다.
-        }
+        var statDigits=NumberText.Digits(15); // 공격력과 체력의 본문 및 윤곽선에 같은 숫자 글꼴을 사용한다.
         var digits=new Rect(x+19,y,28,21); // 아이콘 오른쪽에서 3픽셀을 띄우고 두 자리까지 표시한다.
         string text=value.ToString(); // 같은 값을 외곽선과 본문에 사용한다.
         var previous=GUI.contentColor; // 다른 UI에 적용된 글자색을 기억한다.
