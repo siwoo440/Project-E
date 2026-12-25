@@ -1,0 +1,34 @@
+using System.Collections.Generic; // 전투 배치 순서를 유지한다.
+using System.Linq; // 점유 칸을 확인한다.
+
+public sealed partial class Unit // 전투 중의 상태를 카드 원본과 분리한다.
+{
+    public Card Card; public int Cell,Hp,Attack,MaxHp,Defense; public bool Enemy; // 위치와 일시적인 수치를 보관한다.
+    public Unit(Card card,int cell,bool enemy=false) // 배치할 유닛을 만든다.
+    {
+        Card=card; Cell=cell; Enemy=enemy; Hp=MaxHp=card.Hp; Attack=card.Attack; // 원래 수치를 복사한다.
+    }
+    public Unit Copy() => (Unit)MemberwiseClone(); // 예측 계산용 사본을 만든다.
+}
+public sealed partial class Match // 한 경기 안의 배치 명령을 처리한다.
+{
+    public Hand Hand; public int Turn=1, Mp=5, AllyHp=10, EnemyHp=3; // 첫 턴의 자원을 지정한다.
+    public readonly List<Unit> Plans=new List<Unit>(); // 확정 전 배치를 순서대로 보관한다.
+    public bool Locked; // 자동 전투 중에는 입력을 막는다.
+    public int MaxMp => System.Math.Min(10,Turn+4); // 기본 최대 마나를 계산한다.
+    public Match(Hand hand){Hand=hand;} // 준비된 덱을 사용한다.
+    public bool CanPlace(int index,int cell) => Hand.Ready && !Locked && Board.Home(cell) && index>=0 && index<Hand.Held.Count && Hand.Held[index].Cost<=Mp && !Plans.Any(u=>u.Cell==cell); // 자원과 빈칸 여부를 검사한다.
+    public bool Place(int index,int cell) // 합법적인 배치만 예약한다.
+    {
+        if(!CanPlace(index,cell)) return false; // 비용을 변경하기 전에 검사한다.
+        var card=Hand.Held[index]; Mp-=card.Cost; Hand.Held.RemoveAt(index); // 비용과 손패를 차감한다.
+        Plans.Add(new Unit(card,cell){Slot=index}); return true; // 취소할 위치를 기억한다.
+    }
+    public bool Undo(int cell) // 선택한 유닛의 배치만 취소한다.
+    {
+        var u=Plans.Find(a=>a.Cell==cell && !a.Enemy); // 아군의 명령을 찾는다.
+        if(Locked || u==null || Hand.Held.Count>=6) return false; // 손패 공간이 있어야 취소한다.
+        Plans.Remove(u); Mp+=u.Card.Cost; Hand.Held.Insert(System.Math.Min(u.Slot,Hand.Held.Count),u.Card); return true; // 소모한 자원을 복구한다.
+    }
+}
+public sealed partial class Unit { public int Slot; } // 최초 손패의 인덱스를 저장한다.
