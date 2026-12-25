@@ -9,7 +9,7 @@ public sealed partial class Match // 첫 스테이지의 턴을 관리한다.
     }
     public void Next() // 확정한 한 턴을 정리한다.
     {
-        if(!Locked || !Fight.Ended) return; // 자동 전투 중인 상태에서는 넘어가지 않는다.
+        Settle(); if(!Scored || Finished) return; Scored=false; // 중간 턴만 다음 준비 단계로 전환한다.
         Hand.Grave.AddRange(Plans.Where(u=>!u.Enemy).Select(u=>u.Card)); // 사용한 아군 카드를 묘지로 돌린다.
         Plans.Clear(); Fight=null;Locked=false; Turn++; Mp=MaxMp; Hand.NewTurn();Enemies(); // 임시 수치와 전장을 초기화한다.
     }

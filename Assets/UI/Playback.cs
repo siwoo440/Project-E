@@ -14,6 +14,12 @@ public sealed partial class Arena // 자동 행동을 시간 순서대로 재생
         {
             if(GUI.Button(r,"턴 종료  ↵") || (Event.current.type==EventType.KeyDown && Event.current.keyCode==KeyCode.Return)){drag=-1;game.Confirm();due=Time.time+.5f;} // 배치를 실행한다.
         }
-        else if(game.Fight.Ended && GUI.Button(r,"다음 턴")) game.Next(); // 결과를 확인하고 다음 턴으로 넘어간다.
+        else if(game.Fight.Ended) // 결과를 정산한다.
+        {
+            game.Settle(); // 같은 결과를 여러 번 그려도 중복 적용하지 않는다.
+            string msg=game.Finished?(game.Result>0?"승리":game.Result<0?"패배":"무승부"):"턴 결과  "+(game.Delta>0?"상대":"아군")+" HP -"+Mathf.Abs(game.Delta); // 중간 턴과 최종 결과를 구분한다.
+            Label(new Rect(360,469,560,42),msg); // 결과를 표시한다.
+            if(GUI.Button(r,game.Finished?"재도전":"다음 턴")){if(game.Finished) Begin(); else game.Next();} // 결과에 맞게 진행한다.
+        }
     }
 }
