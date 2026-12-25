@@ -33,6 +33,7 @@ public sealed partial class Arena // 전투 시간과 입력을 동시에 정지
     void Settings(bool open,bool save=false) // 설정 진입과 이탈을 한곳에서 처리한다.
     {
         drag=-1; // 설정을 열 때 들고 있는 카드를 내려놓는다.
+        pauseChoice=PauseChoice.None; // 새 메뉴를 열거나 닫을 때 이전의 확인 상태를 버린다.
         if(open){draft=prefs.Copy();Time.timeScale=0;return;} // 전투 행동과 컷인 시간을 정지한다.
         if(save && draft!=null) // 확인한 경우에만 적용한다.
         {
@@ -50,7 +51,7 @@ public sealed partial class Arena // 전투 시간과 입력을 동시에 정지
     void OptionsMenu() // 설정창 외의 입력을 막는다.
     {
         var e=Event.current; // 단축키를 메뉴와 전투가 함께 사용한다.
-        if(e.type==EventType.KeyDown && e.keyCode==KeyCode.Escape){Settings(draft==null);e.Use();} // 취소가 기본 동작이다.
+        if(e.type==EventType.KeyDown && e.keyCode==KeyCode.Escape){PauseEscape();e.Use();} // 취소가 기본 동작이다.
         if(draft==null) // 평상시에는 하나의 버튼만 보인다.
         {
             if(screen=="Battle") // 현재 턴을 유지하고 일시정지한다.
@@ -61,6 +62,7 @@ public sealed partial class Arena // 전투 시간과 입력을 동시에 정지
             return; // 설정창을 숨긴다.
         }
         Fill(new Rect(0,0,1280,720),new Color(.01f,.04f,.12f,.64f)); // 배경과 메뉴를 구분한다.
+        if(CanInterrupt && pauseChoice!=PauseChoice.None){PauseConfirm();return;} // 확인창 아래의 설정을 조작할 수 없게 한다.
         Art("Frame/Panel",new Rect(313,51,654,618)); // 설정판을 배치한다.
         Art("Control/Tab",new Rect(399,86,479,64));Label(new Rect(401,86,452,64),screen=="Battle"?"일시정지   ·   설정":"설정",25); // 현재 정지 상태를 명시한다.
         draft.Master=Volume(172,"전체 음량",draft.Master);draft.Music=Volume(227,"배경 음악",draft.Music);draft.Sfx=Volume(282,"효과음",draft.Sfx); // 세 채널의 음량을 선택한다.
@@ -75,6 +77,8 @@ public sealed partial class Arena // 전투 시간과 입력을 동시에 정지
         Ink(new Rect(363,473,168,49),"언어",18); // 적용 예정 언어를 표시한다.
         if(Button(new Rect(530,469,348,56),draft.English?"English":"한국어",18))draft.English=!draft.English; // 한국어와 영어를 바꾼다.
         Ink(new Rect(358,525,560,28),draft.English?"English covers menus and card names. Lessons are in Korean.":"영어는 메뉴와 카드명에 적용되며 실습 대사는 한국어입니다.",14); // 영어 적용 범위를 안내한다.
+        PauseActions(); // 경기 도중에만 재시작과 포기 메뉴를 제공한다.
+        if(draft==null)return; // 계속하기로 정지 상태를 풀었다면 추가 입력을 무시한다.
         if(Button(new Rect(394,557,226,63),"취소"))Settings(false); // 기존 설정을 복구한다.
         if(Button(new Rect(648,557,226,63),"확인"))Settings(false,true); // 새 설정을 확정한다.
     }

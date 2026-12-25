@@ -30,6 +30,14 @@ Esc 또는 상단 일시정지 버튼으로 전투를 멈추고 소리와 언어
 
 소환학 개론의 첫 손패는 고정됩니다. 나머지 경기는 재도전할 때마다 덱을 다시 섞고, 첫 손패에서 원하는 카드를 한 번 교환할 수 있습니다.
 
+### 경기 재시작과 무보상 포기
+
+Esc로 일시정지한 뒤 같은 경기 재시작 또는 로비 복귀를 고릅니다. 두 동작 모두 확인창에서 취소할 수 있으며 중단한 경기는 정산하지 않습니다.
+
+![재시작 확인](Docs/Screenshots/PauseRetry.png)
+
+![경기 포기 확인](Docs/Screenshots/PauseLeave.png)
+
 ## 게임 화면
 
 Unity의 Battle 장면에서 게임 상태에 따라 아래 화면으로 전환합니다.
@@ -205,7 +213,8 @@ Unity의 Battle 장면에서 게임 상태에 따라 아래 화면으로 전환�
 | [33일차](https://github.com/siwoo440/Project-E/blob/2b1c24bf39594b25f7cfa2f38ac98c39d84fabc8/README.md) | 학습 안내와 실습 전장 개선, 배속 선택 강조와 720p·1080p의 체크 표시 및 화살표 위치 수정 | 입학 실습 · 탄야의 밀어내기 실습 · 일시정지와 설정 |
 | [34일차](https://github.com/siwoo440/Project-E/blob/f87261a81250efcb93e3d6df1d1c5cbde0623de0/README.md) | 시작 화면과 로비·경기 선택 패널 개선, 덱 검색과 등급 필터 정리, 검색 조건 초기화 추가, 도감 카드명과 수량 정렬 | 시작 화면 · 아카데미 로비 · 덱 편성 · 소환수 도감 · 경기 선택 · 1막 완료와 이어하기 |
 | [35일차](https://github.com/siwoo440/Project-E/blob/2247fd595a98898931f06393cc5bb2a676630566/README.md) | 교란 후 배치 취소와 방향 표시 | 교란된 아군 |
-| 36일차 | 일반전 첫 손패와 재도전 섞기 | 첫 손패 교환 |
+| [36일차](https://github.com/siwoo440/Project-E/blob/d6ee16eb5dc29ed31fef4e3e1841056c7b4aaf0f/README.md) | 일반전 첫 손패와 재도전 섞기 | 첫 손패 교환 |
+| 37일차 | 경기 재시작과 무보상 포기 | 일시정지와 설정 · 재시작 확인 · 경기 포기 확인 |
 
 ## Windows 데모 0.1.0 검증
 
