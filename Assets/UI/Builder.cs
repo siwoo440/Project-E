@@ -125,7 +125,7 @@ public sealed partial class Arena // 덱 편성 화면을 제공한다.
         Ink(new Rect(516,570,658,34),saveError==""?guide:saveError,16); // 하단 버튼과 분리한 줄에 상태를 표시한다.
         if(Button(new Rect(727,609,236,58),"로비",19))screen="Lobby"; // 덱 편집 후 로비로 돌아간다.
         GUI.enabled=profile.ValidDeck && draft==null; // 출전할 수 있는 20장만 허용한다.
-        if(Button(new Rect(988,609,236,58),"출전",19)){try{profile.Save(SavePath);OpenGame();}catch(System.Exception){saveError="저장 실패";}} // 덱을 저장한 뒤 전투로 이동한다.
+        if(Button(new Rect(988,609,236,58),"출전",19)){try{profile.Save(SavePath);BrowseStages();}catch(System.Exception){saveError="저장 실패";}} // 덱을 저장한 뒤 상세에서 출전할 경기를 확인한다.
         GUI.enabled=draft==null; // 설정이 열려 있으면 다른 입력을 계속 막는다.
     }
 }

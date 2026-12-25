@@ -102,6 +102,14 @@ Esc로 일시정지한 뒤 같은 경기 재시작 또는 로비 복귀를 고�
 
 ![시너지 실습](Docs/Screenshots/LearnSynergy.png)
 
+### 경기별 상대 편성과 보상 미리보기
+
+경기 목록에서 상대 소환수와 체력, 공략 단서, 첫 승리와 재승 보상을 비교한 뒤 출전합니다. 덱 편성에서 출전을 선택해도 먼저 경기 목록이 열립니다.
+
+![해금 조건](Docs/Screenshots/StageLocked.png)
+
+![고정 덱 안내](Docs/Screenshots/StageIntro.png)
+
 ## 게임 화면
 
 Unity의 Battle 장면에서 게임 상태에 따라 아래 화면으로 전환합니다.
@@ -285,7 +293,8 @@ Unity의 Battle 장면에서 게임 상태에 따라 아래 화면으로 전환�
 | [41일차](https://github.com/siwoo440/Project-E/blob/e73145b40612911c687a041048baf72e6bebf426/README.md) | 첫 행동 이동 경로와 공격 대상 예고 | 이동 예상 경로 · 공격 대상 · 배치 예상 · 스킬과 전투 기록 · 영어 스킬 기록 · 회복과 반격 |
 | [42일차](https://github.com/siwoo440/Project-E/blob/b7547acfe1c5a2fdb990b6d4b12b3fdeffdc7106/README.md) | 덱 세 칸 저장과 카드 상세 편집 | 덱 편성 · 두 번째 덱 초안 · 도감 상세 · 영어 덱 편성 |
 | [43일차](https://github.com/siwoo440/Project-E/blob/9eed661b94275fc06ae47e95af28a25259aaee11/README.md) | 진영별 시너지 조건과 활성 효과 | 진영별 효과 · 조건 미달 · 덱 편성 · undefined · undefined · 이동 예상 경로 · 공격 대상 · 전장 상세 |
-| 44일차 | 직접 조작하는 소환 실습 | 첫 배치 · 두 번째 소환 · 밀어내기 · 배치 취소 실습 · 시너지 실습 |
+| [44일차](https://github.com/siwoo440/Project-E/blob/a3f880a7aeead5bbd71523c428fcc9a9a2bddbbd/README.md) | 직접 조작하는 소환 실습 | 첫 배치 · 두 번째 소환 · 밀어내기 · 배치 취소 실습 · 시너지 실습 |
+| 45일차 | 경기별 상대 편성과 보상 미리보기 | 경기 선택 · 해금 조건 · 고정 덱 안내 |
 
 ## Windows 데모 0.1.0 검증
 

@@ -49,12 +49,7 @@ public sealed partial class Arena // 타이틀과 아카데미 로비를 연결�
         }
         if(screen=="Stages") // 스테이지 선택 목록이다.
         {
-            for(int i=0;i<Match.Names.Length;i++) // 기획서 순서대로 나열한다.
-            {
-                bool open=profile.Unlocked>i;GUI.enabled=open && draft==null; // 이전 경기를 클리어해야 해금한다.
-                if(Button(new Rect(102,272+i*72,428,65),(i+1)+"   "+Match.Names[i]+(open?"":"    · 잠김"))){selectedStage=i+1;OpenGame();} // 고른 경기를 시작한다.
-            }
-            GUI.enabled=draft==null;if(Button(new Rect(166,573,300,62),"로비로"))screen="Lobby"; // 로비로 돌아간다.
+            StageList(); // 경기별 상세 정보를 확인한 뒤 출전할 수 있게 한다.
         }
         else // 아카데미의 기능을 고른다.
         {
