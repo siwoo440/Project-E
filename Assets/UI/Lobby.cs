@@ -39,7 +39,8 @@ public sealed partial class Arena // 타이틀과 아카데미 로비를 연결�
             if(Button(new Rect(105,276,420,80),profile.ValidDeck?"경기 선택":"미완성 덱 편집"))screen=profile.ValidDeck?"Stages":"Deck"; // 덱 조건을 먼저 확인한다.
             if(Button(new Rect(105,366,420,80),"덱 편성"))screen="Deck"; // 덱 편집을 연다.
             if(Button(new Rect(105,456,420,80),"소환수 도감"))screen="Collection"; // 도감으로 이동한다.
-            if(Button(new Rect(105,546,420,80),"시작 화면"))screen="Start"; // 타이틀로 돌아간다.
+            if(Button(new Rect(105,546,205,80),profile.TutorialDone?"실습 복습":"실습 안내",18))Enroll(); // 학습 상태에 따라 다시 볼 수 있다.
+            if(Button(new Rect(320,546,205,80),"시작 화면",18))screen="Start"; // 타이틀로 돌아간다.
         }
     }
 }

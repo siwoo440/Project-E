@@ -5,6 +5,7 @@ public sealed partial class Arena // 새 게임과 이어하기를 구분한다.
     string screen="Start";bool replace; // 새 저장의 덮어쓰기 확인 상태를 보관한다.
     bool Menu() // 전투 전에 표시할 화면을 선택한다.
     {
+        if(screen=="Lesson"){Lesson();return true;} // 실습 중에는 다른 입력을 막는다.
         if(screen=="Collection"){Collection();return true;} // 도감을 연다.
         if(screen=="Deck"){Builder();return true;} // 덱 편성 화면으로 진입한다.
         if(screen=="Battle") return false; // 준비가 되면 전투 화면으로 진입한다.
@@ -18,7 +19,7 @@ public sealed partial class Arena // 새 게임과 이어하기를 구분한다.
             if(existing && !replace) replace=true; // 기존 진행이 있으면 명시적 확인을 받는다.
             else // 확인된 경우에만 새 프로필을 사용한다.
             {
-                try{profile=new Profile();profile.Save(SavePath);replace=false;selectedStage=1;screen="Lobby";} // 처음 상태를 저장한 다음 전투한다.
+                try{profile=new Profile();profile.Save(SavePath);replace=false;selectedStage=1;Enroll();} // 처음 상태를 저장한 다음 전투한다.
                 catch(System.Exception){saveError="새 게임 저장 실패";} // 저장 실패를 표시한다.
             }
         }
