@@ -16,9 +16,11 @@ public sealed partial class Match // 배치 순서에 따라 효과 예측을 �
     {
         var list=Plans.Select(u=>u.Copy()).ToList(); // 원래 명령을 변형하지 않는다.
         if(ghost!=null) list.Add(ghost.Copy()); // 끌고 있는 한 장까지 예측한다.
+        ApplyFusion(list); // 재료 대신 결과 카드의 효과만 발동한다.
         foreach(var u in list.ToArray()) // 원래 배치 순서를 유지한다.
         {
             if(!list.Contains(u)) continue; // 먼저 제거된 유닛을 건너뛴다.
+            if(u.Card.Art=="EX-07") Push(list,u,3); // 강화 탄야의 사거리 세 칸을 적용한다.
             u.Buff(list); // 임시 복제본에만 강화한다.
             if(u.Card.Art=="EX-01") Push(list,u,2); // 탄야의 밀어내기를 적용한다.
         }

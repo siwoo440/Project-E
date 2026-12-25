@@ -29,7 +29,7 @@ public sealed partial class Match // 한 경기 안의 배치 명령을 처리�
     {
         var u=Plans.Find(a=>a.Cell==cell && !a.Enemy); // 아군의 명령을 찾는다.
         if(Locked || u==null || Hand.Held.Count>=6) return false; // 손패 공간이 있어야 취소한다.
-        Plans.Remove(u); Mp+=u.Card.Cost; Hand.Held.Insert(System.Math.Min(u.Slot-Plans.Count(p=>!p.Enemy && p.Slot<u.Slot),Hand.Held.Count),u.Card); return true; // 소모한 자원을 복구한다.
+        Fuse=false;Plans.Remove(u); Mp+=u.Card.Cost; Hand.Held.Insert(System.Math.Min(u.Slot-Plans.Count(p=>!p.Enemy && p.Slot<u.Slot),Hand.Held.Count),u.Card); return true; // 소모한 자원을 복구한다.
     }
 }
 public sealed partial class Unit { public int Slot; } // 최초 손패의 인덱스를 저장한다.
