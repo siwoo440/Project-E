@@ -67,10 +67,11 @@ public sealed partial class Arena // 기존 설정 초안에 키 배정 편집�
     }
     void OnApplicationFocus(bool focused) // 창을 벗어날 때 키 해제 신호를 놓쳐도 잠기지 않게 한다.
     {
-        if(!focused){shortcutDown.Clear();listening=-1;} // 복귀할 때 새 입력부터 받는다.
+        if(!focused){shortcutDown.Clear();listening=-1;rivalPressed=Rect.zero;} // 복귀할 때 새 입력부터 받는다.
     }
     void RouteControls(Event e) // 설정창을 먼저 처리해 키 변경이 게임 동작으로 전달되지 않게 한다.
     {
+        if(HandleRivalPointer(e.type,e.mousePosition,e.button)){e.Use();return;} // 그리기 전에 상대 덱의 클릭을 한 번만 전달한다.
         if(e.type==EventType.KeyUp){shortcutDown.Remove(e.keyCode);return;} // 다음 물리 입력을 받을 준비를 한다.
         string id=InputKey(e.type,e.button,e.keyCode);if(id==null)return; // 포인터 이동과 왼쪽 클릭에는 관여하지 않는다.
         bool escape=id=="Escape"; // 설정 안에서 취소는 항상 Esc로 할 수 있다.
@@ -82,6 +83,7 @@ public sealed partial class Arena // 기존 설정 초안에 키 배정 편집�
             else if(listening>=0)ReceiveBinding(id); // 선택 중인 기능이 있을 때만 배정한다.
             e.Use();return; // 중복 키도 아래 화면으로 전달하지 않는다.
         }
+        if(draft==null && screen=="RivalDeck" && escape){CloseRivalDeck();e.Use();return;} // 상대 덱에서 이스케이프를 누르면 경기 선택으로 돌아간다.
         if(prefs.Keys.Matches(ControlAction.Pause,id) || escape && (draft!=null || screen=="Start")) // 설정 내부의 안전한 뒤로 가기 동작을 유지한다.
         {
             if(videoOpen)CloseDisplay(false);else PauseEscape(); // 확인하지 않은 설정은 취소한다.

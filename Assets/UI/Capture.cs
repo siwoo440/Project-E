@@ -51,6 +51,10 @@ public sealed partial class Arena // 실제 게임 창의 프레임 버퍼만 �
         if(draft.Speed!=selected || Time.timeScale!=0)throw new System.InvalidOperationException("배속 메뉴 재진입 오류"); // 화면 진입 시 배속이 초기화되지 않도록 검사한다.
         Debug.Log("Speed OK "+expected.ToString("0.0",System.Globalization.CultureInfo.InvariantCulture)+"x select cancel confirm restore"); // 확인한 배율과 검사 항목을 남긴다.
     }
+    static void StopFailedCapture(string message,string trace,LogType type) // 검수 전용 실행에서만 처리되지 않은 예외를 종료 코드로 알린다.
+    {
+        if(type==LogType.Exception)Application.Quit(2); // 오류가 난 촬영을 성공으로 기록하지 않는다.
+    }
     void LessonFrame(int target) // 세부 단계에 도달하는 실제 연습 동작을 재현한다.
     {
         Enroll(false); // 전체 단계를 자동 재현할 때도 실습과 같은 판정을 사용한다.
@@ -118,6 +122,7 @@ public sealed partial class Arena // 실제 게임 창의 프레임 버퍼만 �
         var args=System.Environment.GetCommandLineArgs(); int index=System.Array.IndexOf(args,"-projectEScreens"); // 캡처 대상을 찾는다.
         if(index<0 || index+1>=args.Length) yield break; // 일반 실행에는 영향을 주지 않는다.
         capturing=true;Application.runInBackground=true; // 창이 활성화되지 않아도 프레임을 그린다.
+        Application.logMessageReceived+=StopFailedCapture; // 자동 검사에 실패하면 대기 중인 검수 창만 닫는다.
         yield return null; // 현재 플레이어 창의 초기화를 기다린다.
         if(Application.platform==RuntimePlatform.WindowsPlayer) EnumThreadWindows(GetCurrentThreadId(),PrepareSurface,System.IntPtr.Zero); // 본인 게임 창만 백그라운드로 유지한다.
         float paintDeadline=Time.realtimeSinceStartup+25f; // 최초 리소스 로딩 시간을 제외하고 실제 렌더링을 기다린다.
@@ -233,6 +238,8 @@ public sealed partial class Arena // 실제 게임 창의 프레임 버퍼만 �
             if(key=="Synergy" || key=="SynergyOff" || key=="SynergyEN"){screen="Deck";prefs.English=key=="SynergyEN";synergyTab=key=="SynergyOff"?3:1;} // 두 단계가 활성화된 지원과 한 단계만 활성화된 강습을 구분한다.
             if(key=="LearnPair" || key=="LearnUndo" || key=="LearnRefund" || key=="LearnSynergy" || key=="LearnEnd")CheckLessonCase(key); // 직접 조작이 필요한 세부 단계를 검증한다.
             StageCapture(key); // 경기별 적 구성과 최초·재승·잠김 안내를 검수한다.
+            if(key.StartsWith("Opponent",System.StringComparison.Ordinal))RivalDeckFrame(key); // 네 경기에서 등장하는 상대 카드의 열람 화면을 재현한다.
+            if(key=="DeckInspect" || key=="DeckInspectEN")InspectRivalInput(key=="DeckInspectEN"); // 양 해상도에서 읽기 전용 카드 버튼을 직접 눌러 본다.
             ResultCapture(key); // 경기별 승리·재승·패배·동점과 보상 중복 여부를 검증한다.
             if(key=="Shop" || key=="ShopEN" || key=="Pack" || key=="TeamPack" || key=="SealShop" || key=="ShopConfirm") // 검수용 캠페인의 경기 보상으로 상품을 확인한다.
             {

@@ -3,13 +3,13 @@ public sealed partial class Arena // 상세 열람과 실제 경기 입장을 �
 {
     int previewStage; // 잠긴 경기의 정보를 보더라도 실제 출전 대상을 바꾸지 않는다.
     static readonly string[] tacticsKo={ // 처음 도전할 때 준비해야 할 행동을 알려 준다.
-        "고정 손패로 배치와 밀기를 연습하세요.\n손패 교환과 진영 효과는 적용되지 않습니다.", // 소환학 개론의 예외 규칙이다.
+        "고정 손패로 배치와 밀기를 연습하세요.\n손패 교환과 특징 시너지는 적용되지 않습니다.", // 소환학 개론의 예외 규칙이다.
         "페인트폭스는 가까운 아군을 교란합니다.\n배치를 확정하기 전 위치를 확인하세요.", // 교란 뒤에 달라지는 위치를 안내한다.
         "탄야를 정면에 두면 아군이 밀려납니다.\n뒤에 빈칸이 있어야 충돌 피해를 피합니다.", // 밀기와 막힌 칸의 위험을 알린다.
         "카이의 체력이 3 이하가 되면 다음 턴에 각성해요.\n전열에 나오는 적의 공격력이 1 오릅니다." // 각성 조건과 위험한 열을 표시한다.
     };
     static readonly string[] tacticsEn={ // 영문 메뉴에도 입장 전에 알아야 할 규칙을 표시한다.
-        "Use the fixed opening hand to practise deployment.\nNo redraw or faction bonuses.", // 첫 경기의 고정 손패를 설명한다.
+        "Practise with a fixed hand.\nNo redraws or synergy bonuses.", // 첫 경기의 고정 손패를 설명한다.
         "Feint Fox can displace nearby allies.\nCheck the preview before committing.", // 무작위 이동을 예고한다.
         "Tanya pushes units back.\nLeave room behind yours to avoid impact damage.", // 밀기 충돌을 피하는 방법을 설명한다.
         "At 3 HP or less, Kai awakens next turn.\nFrontline enemies gain 1 ATK." // 카이의 각성을 미리 알린다.
@@ -52,9 +52,10 @@ public sealed partial class Arena // 상세 열람과 실제 경기 입장을 �
         if(current)Art("Control/Selected",tag); // 다음 승리에서 실제로 받을 보상만 금색으로 표시한다.
         Ink(tag,label,17);RewardLine(new Rect(808,y,377,52),gold,seals,card,18); // 긴 보상명과 수량을 구분한다.
     }
+    int ShownStage=>previewStage>0?previewStage:Mathf.Min(profile.Unlocked,Match.Names.Length); // 상세 화면과 상대 덱이 같은 경기 번호를 읽는다.
     void StageList() // 경기 버튼은 상세 정보를 고르는 데만 사용한다.
     {
-        int stage=previewStage>0?previewStage:Mathf.Min(profile.Unlocked,Match.Names.Length); // 처음 들어오면 아직 이기지 않은 경기를 선택한다.
+        int stage=ShownStage; // 처음 들어오면 아직 이기지 않은 경기를 선택한다.
         for(int i=1;i<=Match.Names.Length;i++) // 모든 경기의 목표와 보상을 미리 열람할 수 있다.
         {
             string suffix=i>profile.Unlocked?"    · 잠김":i<profile.Unlocked?(prefs.English?"    · Cleared":"    · 완료"):""; // 완료 및 잠금 상태를 구분한다.
@@ -69,23 +70,16 @@ public sealed partial class Arena // 상세 열람과 실제 경기 입장을 �
         bool locked=stage>profile.Unlocked;bool replay=stage<profile.Unlocked; // 첫 클리어와 이미 지난 경기를 구별한다.
         Art("Frame/Archive",new Rect(604,30,642,660)); // 로비 우측 공간에 금장 정보 패널을 배치한다.
         Label(new Rect(666,61,518,65),"STAGE  "+stage+"     ·     "+Match.Names[stage-1],25); // 실제 경기 이름과 번호를 표시한다.
-        RivalLine(stage,info.EnemyHealth,replay); // 초상과 인사말 옆에 선택한 상대의 실제 초기 체력을 알린다.
-        int count=info.Opponents.Length;float spacing=Mathf.Min(174f,556f/count); // 적 종류에 맞추어 패널 가운데로 정렬한다.
-        for(int j=0;j<count;j++) // 모든 턴에 등장하는 소환수 원화를 보여 준다.
-        {
-            var card=info.Opponents[j];float x=925+spacing*(j-(count-1)*.5f); // 소환수 이름을 위한 가로 폭을 확보한다.
-            Creature(card,true,new Rect(x-43,217,86,61)); // 대사와 이름 사이에 소환수 원화의 비율을 유지한다.
-            Ink(new Rect(x-spacing*.5f+2,275,spacing-4,35),en?card.English:card.Name,count>3?15:16); // 영어 설정이면 영문 카드명을 표시한다.
-        }
-        Fill(new Rect(654,316,542,2),new Color(.74f,.55f,.27f,.62f)); // 적 정보와 공략 안내를 나눈다.
-        Ink(new Rect(642,326,566,76),en?tacticsEn[stage-1]:tacticsKo[stage-1],18); // 위험 요소와 공략을 두 줄로 안내한다.
+        RivalSummary(stage,info,replay); // 1막 소환수 목록 자리까지 상대의 초상과 상태 및 인사말을 넓혀 표시한다.
+        Fill(new Rect(648,392,554,2),new Color(.74f,.55f,.27f,.62f)); // 상대 정보와 첫 승리 및 재승 보상을 구분한다.
         StageReward(415,en?"First win":"첫 승리",info.FirstGold,info.FirstSeals,info.FirstCard,!replay); // 첫 승리로 지급할 자산을 표시한다.
         StageReward(472,en?"Repeat win":"재승",info.ReplayGold,info.ReplaySeals,null,replay); // 반복 승리의 보상을 구분한다.
         string note=locked?(en?"Clear stage "+(stage-1)+" to unlock.":Match.Names[stage-2]+" 승리 후 해금"):!profile.ValidDeck?(en?"Build a valid 20-card deck.":"덱을 20장으로 완성하세요."):stage==1?(en?"Practice deck  ·  20 cards":"실습용 고정 덱   ·   20장"):(en?"Current deck  ·  20 cards":"현재 덱   ·   20장"); // 해금 조건과 사용할 덱을 표시한다.
         Ink(new Rect(659,527,532,41),note,17); // 잠긴 이유를 출전 버튼 가까이에 표시한다.
-        if(Button(new Rect(674,578,239,66),"덱 편성",19)){if(!locked)selectedStage=stage;screen="Deck";return;} // 잠긴 경기의 번호를 출전용으로 저장하지 않는다.
+        RivalDeckButton(rivalOpen); // 카드 뒷면으로 출전 전 상대 덱을 확인한다.
+        if(Button(new Rect(849,574,174,71),en?"My deck":"내 덱 편성",18)){if(!locked)selectedStage=stage;screen="Deck";return;} // 내 덱과 읽기 전용 상대 덱을 구분한다.
         GUI.enabled=draft==null && CanEnterStage(stage); // 설정 중이거나 입장할 수 없으면 출전만 차단한다.
-        if(Button(new Rect(938,578,239,66),locked?"잠김":"출전",20) && CanEnterStage(stage)){selectedStage=stage;previewStage=0;OpenGame();} // 확인한 경기의 1턴에 입장한다.
+        if(Button(new Rect(1028,574,178,71),locked?"잠김":"출전",20) && CanEnterStage(stage)){selectedStage=stage;previewStage=0;OpenGame();} // 확인한 경기의 1턴에 입장한다.
         GUI.enabled=draft==null; // 설정 화면이 열려 있다면 바탕 입력은 계속 막는다.
     }
     void StageCapture(string key) // 기존 검수 순서에 관계없이 상세 화면을 재현한다.
