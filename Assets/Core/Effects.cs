@@ -24,11 +24,8 @@ public sealed partial class Combat // 피해와 사망 후 효과를 순서대�
 }
 public sealed partial class Match // 배치 효과와 전투 시작 효과를 구분한다.
 {
-    void Keywords(List<Unit> list) // 확정과 미리보기에서 동일한 난수를 사용한다.
+    void OnPlace(List<Unit> list,Unit u,System.Random random) // 교란과 밀기를 한 배치씩 처리한다.
     {
-        var random=new System.Random(Turn+32*Stage); // 미리보기를 다시 열어도 결과가 바뀌지 않는다.
-        foreach(var u in list) // 배치 순서에 맞춰 대상을 판정한다.
-        {
             if(u.Card.Art=="EX-03"){u.Taunt=true; u.Regen++;} // 웨이브 가디언의 상태를 부여한다.
             if(u.Card.Art=="EX-02") Disrupt(list,list.Where(e=>e.Enemy!=u.Enemy && Board.Y(e.Cell)==Board.Y(u.Cell)).OrderBy(e=>Board.Distance(e.Cell,u.Cell)).FirstOrDefault(),random); // 페인트폭스로 같은 행을 교란한다.
             if(!u.Enemy && Tier("성운관")>0) // 성운관 배치 효과를 처리한다.
@@ -36,8 +33,10 @@ public sealed partial class Match // 배치 효과와 전투 시작 효과를 �
                 var e=list.FirstOrDefault(a=>a.Enemy && Board.Distance(a.Cell,u.Cell)==1); // 인접 적 한 기를 찾는다.
                 if(e!=null && Board.X(e.Cell)<7 && !list.Any(a=>a.Cell==e.Cell+1)) e.Cell++; // 막힌 칸에서는 밀지 않는다.
             }
-            if(!u.Enemy && Tier("유산관")==2) u.Evade=true; // 유산관 회피를 적용한다.
-        }
+        if(!u.Enemy && Tier("유산관")==2) u.Evade=true; // 유산관 회피를 적용한다.
+    }
+    void Keywords(List<Unit> list,System.Random random) // 전투 시작 효과는 배치가 끝나면 한 번 처리한다.
+    {
         var enemies=list.Where(e=>e.Enemy).ToArray(); // 전투 시작 시점의 생존 적을 모은다.
         if(Tier("열정관")>0 && enemies.Length>0)Disrupt(list,enemies[random.Next(enemies.Length)],random); // 열정관의 무작위 교란을 발동한다.
     }

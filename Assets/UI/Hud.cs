@@ -6,7 +6,7 @@ public sealed partial class Arena // 전투 상단과 하단 정보를 모은다
     {
         Label(new Rect(20,24,465,52),"루미   HP "+game.AllyHp+"   MP "+game.Mp+"/"+game.MaxMp+"   덱 "+game.Hand.DrawPile.Count); // 아군 정보를 그린다.
         Label(new Rect(490,16,300,82),"TURN "+game.Turn+(game.Locked?"\n자동 전투":"\n배치 단계"),24); // 턴과 단계를 안내한다.
-        Label(new Rect(800,24,456,52),"학생 소환사   HP "+game.EnemyHp); // 상대 정보를 그린다.
+        Label(new Rect(800,24,456,52),Match.Names[game.Stage-1]+"   HP "+game.EnemyHp); // 상대 정보를 그린다.
         var cards=game.Slots(page); // 현재 페이지의 카드를 찾는다.
         for(int i=0;i<cards.Length;i++) // 네 칸을 가로로 나열한다.
         {

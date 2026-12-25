@@ -4,6 +4,7 @@ using System.Xml.Serialization; // 외부 패키지 없이 저장 형식을 정�
 
 public sealed partial class Profile // 한 계정의 진행과 지급 이력을 보관한다.
 {
+    public int Seals; // 첫 승리에 받은 분파 인장을 보관한다.
     public int Version=1,Gold,Unlocked=1,FirstCards; // 호환성 정보와 초기 재화를 지정한다.
     public string Id=Guid.NewGuid().ToString("N"),Last=""; // 계정과 마지막 정산을 식별한다.
     static readonly XmlSerializer codec=new XmlSerializer(typeof(Profile)); // 동일 저장 구조를 불러오기에 사용한다.
@@ -26,8 +27,9 @@ public sealed partial class Profile // 한 계정의 진행과 지급 이력을 
     public int Award(string key,int result,int stage) // 도전당 한 번만 재화를 지급한다.
     {
         if(key==Last || result==0) return 0; // 중복 및 무승부에는 지급하지 않는다.
-        Last=key; int gain=result>0?50:10; Gold+=gain; // 첫 스테이지 보상 기준을 적용한다.
-        if(result>0 && stage==Unlocked){if(stage==1)Acquire(Card.Get("N-03"));FirstCards++;Unlocked++;} // 첫 N 카드를 지급한다.
+        Last=key;bool first=result>0 && stage==Unlocked; // 최초 승리 여부를 고정한다.
+        int gain=result<0?10:stage==2?(first?100:60):stage==3?(first?0:80):50;Gold+=gain; // 스테이지별 보상을 더한다.
+        if(first){if(stage==2)Seals++;else{Acquire(Card.Get(stage==1?"N-03":"R-01"));FirstCards++;}Unlocked++;} // 첫 승리 보상과 순차 해금을 기록한다.
         return gain; // 실제 지급액을 전달한다.
     }
 }
