@@ -5,7 +5,7 @@ public sealed partial class Arena // 카드를 선택하고 전장으로 이동�
     static Rect CardSlot(int index,int count) => new Rect(676-count*65+index*130,509,124,178); // 손패가 중앙에 놓이도록 계산한다.
     void Begin() // 첫 전투의 손패를 연다.
     {
-        game=new Match(new Hand(Hand.Starter(),42)); game.Hand.Start(); // 시험 덱을 준비한다.
+        game=new Match(new Hand(Hand.Starter(),42)); game.Hand.Start(); game.Enemies(); // 초기 편성과 적을 배치한다.
     }
     partial void Overlay() // 배치 상태를 갱신하고 그린다.
     {
@@ -29,6 +29,6 @@ public sealed partial class Arena // 카드를 선택하고 전장으로 이동�
         Unit ghost=null; // 놓을 칸의 유닛을 임시 생성한다.
         for(int i=0;i<Board.Count;i++) if(Tile(i).Contains(evt.mousePosition) && game.CanPlace(drag,i)) ghost=new Unit(held[drag],i); // 배치 가능한 칸에서만 예측한다.
         foreach(var u in game.Locked?game.Fight.Units:game.Preview(ghost)) Label(Tile(u.Cell),u.Card.Name+"\n"+u.Attack+" / "+u.Hp,16); // 확정 전에는 예측 위치를 보여 준다.
-        Hud(); // 손패와 편성 상태를 그린다.
+        Hud(); TurnAction(); // 편성 상태와 진행 버튼을 표시한다.
     }
 }
