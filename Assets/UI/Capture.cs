@@ -143,6 +143,7 @@ public sealed partial class Arena // 실제 게임 창의 프레임 버퍼만 �
             if(key=="Pause" || key=="PauseRetry" || key=="PauseLeave")CheckPause(key); // 경기 중단 메뉴의 세 상태를 검증한다.
             if(key=="CardTip" || key=="UnitTip"){screen="Battle";Begin();game.Place(0,9);game.Place(1,8);inspectTest=key=="CardTip"?1:-1;} // 배치 전후의 마나와 강화된 수치를 비교한다.
             if(key=="Health" || key=="Healing")HealthFrame(key=="Healing"); // 실제 피격과 자가 회복 직후의 두 상태를 확인한다.
+            if(key=="Skills" || key=="SkillsEN")SkillFrame(key=="SkillsEN"); // 상태 표식과 최근 세 행동을 한국어와 영어로 확인한다.
             if(key=="Battle"){Begin();game.Place(2,9);game.Place(2,15);} // 실제 배치 규칙으로 두 기를 놓는다.
             yield return null;yield return null;yield return new WaitForEndOfFrame(); // 글꼴과 사용자 인터페이스가 그려지길 기다린다.
             yield return new WaitForSecondsRealtime(.4f);yield return new WaitForEndOfFrame(); // 그래픽 장치가 초기화될 때까지 기다린다.

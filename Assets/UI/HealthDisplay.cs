@@ -6,9 +6,11 @@ public sealed partial class Arena // 체력 표시는 실제 판정과 같은 �
     float BattleClock=>capturing && reviewFight!=null && reviewFight==game.Fight?reviewTime:Time.time; // 일반 플레이에서는 일시정지와 배속에 맞춰 진행한다.
     void ResolveBeat(bool settle=false) // 행동과 경기 후 추가 피해를 같은 방법으로 관찰한다.
     {
+        journal.Before(game.Fight); // 첫 스킬과 전투 종료 시 소멸의 조건을 기록한다.
         trace.Before(game.Fight); // 전장에서 제거될 수 있는 대상의 이전 값을 기억한다.
         if(settle)game.Settle();else game.Fight.Act(); // 기존 전투 계산을 한 번만 호출한다.
         trace.After(Time.time); // 실제로 차감하거나 회복한 수치를 구한다.
+        journal.After(trace,settle,Time.time); // 같은 행동의 체력 비교 결과로만 로그와 시각 효과를 만든다.
     }
     void HealthBar(Unit u,Rect at) // 이동하거나 공격할 때에도 원화 아래의 동일한 자리를 따른다.
     {
@@ -60,7 +62,7 @@ public sealed partial class Arena // 체력 표시는 실제 판정과 같은 �
         game.Confirm(); // 원래 규칙대로 자동 전투에 진입한다.
         for(int i=0;i<12 && !game.Fight.Ended;i++) // 행동 전후의 실제 체력 변화를 검사한다.
         {
-            ResolveBeat(); // 게임에서 사용하는 동작을 그대로 실행한다.
+            journal.Effects.Clear();ResolveBeat(); // 검수에서만 건너뛴 이전 이펙트를 제외하고 해당 행동을 실행한다.
             if(!trace.Latest.Exists(c=>c.Target.Card.Art=="N-09" && c.Delta==(healing?1:-2)))continue; // 원하는 피격 또는 회복 장면을 찾는다.
             reviewFight=game.Fight;reviewTime=Time.time+.16f;due=Time.time+30; // 하나의 검수용 정지 화면에서만 그 장면을 유지한다.
             Debug.Log("Health "+(healing?"+1":"-2")+" cells "+trace.Latest.Count);return; // 실제 변경 대상 수와 기대값을 남긴다.

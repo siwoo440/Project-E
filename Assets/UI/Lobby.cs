@@ -4,15 +4,20 @@ using System.Collections.Generic; // 그림을 중복해서 읽지 않는다.
 public sealed partial class Arena // 타이틀과 아카데미 로비를 연결한다.
 {
     static readonly Dictionary<string,Texture2D> cache=new Dictionary<string,Texture2D>(); // 자주 사용하는 UI 텍스처를 보관한다.
-    static void Art(string name,Rect rect,ScaleMode mode=ScaleMode.StretchToFill) // 배경과 투명 레이어를 그린다.
+    static Texture2D ArtTexture(string name) // 화면 전체와 시트 일부를 그릴 때 같은 원본 캐시를 사용한다.
     {
         if(!cache.TryGetValue(name,out var image)) // 첫 요청일 때만 PNG를 로드한다.
         {
             var file=Path.Combine(Application.streamingAssetsPath,name+".png"); // 게임 폴더의 이미지를 선택한다.
-            if(!File.Exists(file))return; // 누락된 리소스로 진행을 중단하지 않는다.
+            if(!File.Exists(file))return null; // 누락된 리소스로 진행을 중단하지 않는다.
             image=new Texture2D(2,2);image.LoadImage(File.ReadAllBytes(file),true);cache.Add(name,image); // 실제 크기로 로드하고 CPU 복제본을 해제한다.
         }
-        GUI.DrawTexture(rect,image,mode,true); // 투명한 부분은 배경을 유지한다.
+        return image; // 그림 전체와 개별 애니메이션 프레임이 같은 데이터를 읽는다.
+    }
+    static void Art(string name,Rect rect,ScaleMode mode=ScaleMode.StretchToFill) // 배경과 투명 레이어를 그린다.
+    {
+        var image=ArtTexture(name); // 이전 요청에서 보관한 원화를 찾는다.
+        if(image!=null)GUI.DrawTexture(rect,image,mode,true); // 투명한 부분은 배경을 유지한다.
     }
     static Rect ButtonFace(Rect area) // 버튼 외곽에 네모난 배경을 남기지 않고 입력 상태를 표시한다.
     {

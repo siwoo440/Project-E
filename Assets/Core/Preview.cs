@@ -8,8 +8,10 @@ public sealed partial class Match // 배치 순서에 따라 효과 예측을 �
         int dir=actor.Enemy?-1:1; // 상대 진영의 방향을 구한다.
         var target=units.Where(u=>u.Enemy!=actor.Enemy && Board.Y(actor.Cell)==Board.Y(u.Cell) && (u.Cell-actor.Cell)*dir>0 && Board.Distance(actor.Cell,u.Cell)<=range).OrderBy(u=>Board.Distance(actor.Cell,u.Cell)).FirstOrDefault(); // 사거리 안의 정면 적을 고른다.
         if(target==null) return; // 대상이 없으면 아무것도 바꾸지 않는다.
+        int origin=target.Cell; // 충돌로 제자리에 남는지 확인할 기준 칸이다.
         int next=Board.Cell(Board.X(target.Cell)+dir,Board.Y(target.Cell)); // 한 칸 뒤의 좌표를 구한다.
         if(next<0 || units.Any(u=>u.Cell==next)) target.Hp-=2; else target.Cell=next; // 막히면 피해를 준다.
+        target.ShoveMark=target.Cell==origin?1:0; // 실제 결과에 맞춰 충돌 행이나 밀기 행을 선택한다.
         if(target.Hp<=0) units.Remove(target); // 전투 전에 쓰러진 적을 제거한다.
     }
     public List<Unit> Preview(Unit ghost=null) // 확정 전 배치 결과를 새 사본으로 계산한다.
@@ -18,6 +20,7 @@ public sealed partial class Match // 배치 순서에 따라 효과 예측을 �
         if(ghost!=null) list.Add(ghost.Copy()); // 끌고 있는 한 장까지 예측한다.
         var random=new System.Random(Turn+32*Stage); // 취소 후에도 같은 난수 흐름으로 계산한다.
         ApplyFusion(list); // 재료 대신 결과 카드의 효과만 발동한다.
+        foreach(var unit in list)unit.DeployedAt=unit.Cell; // 전투 시작 효과 전 원래 위치를 기록해 이동 원인을 구별한다.
         foreach(var u in list.ToArray()) // 원래 배치 순서를 유지한다.
         {
             if(!list.Contains(u)) continue; // 먼저 제거된 유닛을 건너뛴다.
