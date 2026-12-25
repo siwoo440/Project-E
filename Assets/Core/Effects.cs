@@ -1,0 +1,50 @@
+using System.Collections.Generic; // 배치 목록을 순회한다.
+using System.Linq; // 인접한 유효 대상을 찾는다.
+public sealed partial class Unit // 키워드와 발동 기록을 보관한다.
+{
+    public bool Taunt,Hidden,Pierce,Revive,DeathBuff,Used,Evade; // 개별 효과를 독립 판정한다.
+}
+public sealed partial class Combat // 피해와 사망 후 효과를 순서대로 처리한다.
+{
+    readonly System.Random random=new System.Random(325); public bool Tide; // 회피 난수와 사망 회복을 관리한다.
+    public void FinishHit() // 전투 종료 보너스를 적용한다.
+    {
+        var e=Units.Where(u=>u.Enemy).OrderByDescending(u=>u.Attack).FirstOrDefault(); // 가장 강한 적을 찾는다.
+        if(e!=null) Hit(e,1); // 대상이 있을 때만 추가 피해를 준다.
+    }
+    public void Hit(Unit target,int value) // 피해 처리 중에는 전멸을 판정하지 않는다.
+    {
+        target.Hp-=value; changed|=value>0; // 현재 체력에 피해를 적용한다.
+        if(target.Hp>0) return; // 생존 시 추가 처리가 필요 없다.
+        if(target.Revive){target.Revive=false; target.Hp=1;return;} // 부활을 임종보다 먼저 확인한다.
+        if(target.DeathBuff)foreach(var a in Units.Where(a=>a.Enemy==target.Enemy && Board.Distance(a.Cell,target.Cell)==1))a.Attack+=2; // 임종 시 인접 아군을 강화한다.
+        Units.Remove(target); // 처리한 대상을 전장에서 제거한다.
+        if(Tide && !target.Enemy) Order().FirstOrDefault(a=>!a.Enemy)?.Heal(2); // 전방의 아군을 회복한다.
+    }
+}
+public sealed partial class Match // 배치 효과와 전투 시작 효과를 구분한다.
+{
+    void Keywords(List<Unit> list) // 확정과 미리보기에서 동일한 난수를 사용한다.
+    {
+        var random=new System.Random(Turn+32*Stage); // 미리보기를 다시 열어도 결과가 바뀌지 않는다.
+        foreach(var u in list) // 배치 순서에 맞춰 대상을 판정한다.
+        {
+            if(u.Card.Art=="EX-03"){u.Taunt=true; u.Regen++;} // 웨이브 가디언의 상태를 부여한다.
+            if(u.Card.Art=="EX-02") Disrupt(list,list.Where(e=>e.Enemy!=u.Enemy && Board.Y(e.Cell)==Board.Y(u.Cell)).OrderBy(e=>Board.Distance(e.Cell,u.Cell)).FirstOrDefault(),random); // 페인트폭스로 같은 행을 교란한다.
+            if(!u.Enemy && Tier("성운관")>0) // 성운관 배치 효과를 처리한다.
+            {
+                var e=list.FirstOrDefault(a=>a.Enemy && Board.Distance(a.Cell,u.Cell)==1); // 인접 적 한 기를 찾는다.
+                if(e!=null && Board.X(e.Cell)<7 && !list.Any(a=>a.Cell==e.Cell+1)) e.Cell++; // 막힌 칸에서는 밀지 않는다.
+            }
+            if(!u.Enemy && Tier("유산관")==2) u.Evade=true; // 유산관 회피를 적용한다.
+        }
+        var enemies=list.Where(e=>e.Enemy).ToArray(); // 전투 시작 시점의 생존 적을 모은다.
+        if(Tier("열정관")>0 && enemies.Length>0)Disrupt(list,enemies[random.Next(enemies.Length)],random); // 열정관의 무작위 교란을 발동한다.
+    }
+    public static void Disrupt(List<Unit> list,Unit target,System.Random rng) // 인접한 빈칸을 고른다.
+    {
+        if(target==null) return; // 대상이 없으면 생략한다.
+        var options=Combat.Neighbors(target.Cell,target.Enemy).Where(p=>!list.Any(a=>a.Cell==p)).ToArray(); // 점유 칸을 제외한다.
+        if(options.Length>0) target.Cell=options[rng.Next(options.Length)]; // 빈칸이 없으면 제자리를 지킨다.
+    }
+}

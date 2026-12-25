@@ -6,7 +6,7 @@ public sealed partial class Combat // 행동을 한 번에 하나씩 수행한�
     public int Cycles,Idle; bool changed; // 진행한 주기와 무변화 횟수를 저장한다.
     public bool Ended => Idle>=3 || Cycles>=30 || !Units.Any(u=>u.Enemy) || !Units.Any(u=>!u.Enemy); // 전멸과 교착을 판정한다.
     public int Score => Units.Any(u=>u.Enemy) && Units.Any(u=>!u.Enemy)?0:Units.Sum(u=>u.Enemy?-1:1); // 아군 승리는 양수로, 적 승리는 음수로 센다.
-    public Unit Target(Unit actor) => Units.Where(u=>actor.Enemy!=u.Enemy && Board.Distance(actor.Cell,u.Cell)==1).OrderByDescending(u=>Board.X(u.Cell)-Board.X(actor.Cell)==(actor.Enemy?-1:1)).ThenBy(u=>Board.Y(u.Cell)).ThenBy(u=>Board.X(u.Cell)).FirstOrDefault(); // 살아 있는 인접 적 중 정면을 우선한다.
+    public Unit Target(Unit actor) => Units.Where(u=>!u.Hidden && actor.Enemy!=u.Enemy && Board.Distance(actor.Cell,u.Cell)==1).OrderByDescending(u=>u.Taunt).ThenByDescending(u=>Board.X(u.Cell)-Board.X(actor.Cell)==(actor.Enemy?-1:1)).ThenBy(u=>Board.Y(u.Cell)).ThenBy(u=>Board.X(u.Cell)).FirstOrDefault(); // 살아 있는 인접 적 중 정면을 우선한다.
     public bool Act() // 자동 전투를 한 행동 진행한다.
     {
         if(Ended) return false; // 종료 판정 뒤의 입력을 차단한다.
@@ -14,13 +14,13 @@ public sealed partial class Combat // 행동을 한 번에 하나씩 수행한�
         var actor=actions.Dequeue(); // 다음 순서의 유닛을 꺼낸다.
         if(Units.Contains(actor)) // 이미 사망한 유닛은 행동하지 않는다.
         {
+            if(actor.Card.Art=="N-09") actor.Heal(1); // 그로우래빗의 회복을 적용한다.
             var target=Target(actor); // 행동 직전 공격 대상을 다시 찾는다.
             if(target==null) changed|=Step(actor); // 공격할 대상이 없으면 이동한다.
             else // 공격 대상을 찾았다면 한 번만 타격한다.
             {
-                int damage=System.Math.Max(0,actor.Attack-target.Defense); // 방어력이 높아도 음수 피해를 주지 않는다.
-                target.Hp-=damage; changed|=damage>0; // 실제로 적용한 피해를 기록한다.
-                if(target.Hp<=0) Units.Remove(target); // 사망한 대상은 다음 탐색에서 제외한다.
+                int extra=actor.Card.Art=="N-02" && !actor.Used?1:0; actor.Used=true; // 불꽃 장난은 한 턴에 한 번만 사용한다.
+                if(!target.Evade || random.Next(10)!=0) Hit(target,System.Math.Max(0,actor.Attack-(actor.Pierce?0:target.Defense))+extra); // 방어 관통과 회피를 적용한다.
             }
         }
         if(actions.Count==0){Cycles++; Idle=changed?0:Idle+1; changed=false;} // 주기 끝에 교착 여부를 갱신한다.

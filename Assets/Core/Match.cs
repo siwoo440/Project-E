@@ -22,13 +22,14 @@ public sealed partial class Match // 한 경기 안의 배치 명령을 처리�
     {
         if(!CanPlace(index,cell)) return false; // 비용을 변경하기 전에 검사한다.
         var card=Hand.Held[index]; Mp-=card.Cost; Hand.Held.RemoveAt(index); // 비용과 손패를 차감한다.
+        foreach(var earlier in Plans.Where(a=>!a.Enemy).OrderBy(a=>a.Slot)) if(earlier.Slot<=index) index++; // 빠진 카드도 포함한 원래 손패 위치를 구한다.
         Plans.Add(new Unit(card,cell){Slot=index}); return true; // 취소할 위치를 기억한다.
     }
     public bool Undo(int cell) // 선택한 유닛의 배치만 취소한다.
     {
         var u=Plans.Find(a=>a.Cell==cell && !a.Enemy); // 아군의 명령을 찾는다.
         if(Locked || u==null || Hand.Held.Count>=6) return false; // 손패 공간이 있어야 취소한다.
-        Plans.Remove(u); Mp+=u.Card.Cost; Hand.Held.Insert(System.Math.Min(u.Slot,Hand.Held.Count),u.Card); return true; // 소모한 자원을 복구한다.
+        Plans.Remove(u); Mp+=u.Card.Cost; Hand.Held.Insert(System.Math.Min(u.Slot-Plans.Count(p=>!p.Enemy && p.Slot<u.Slot),Hand.Held.Count),u.Card); return true; // 소모한 자원을 복구한다.
     }
 }
 public sealed partial class Unit { public int Slot; } // 최초 손패의 인덱스를 저장한다.

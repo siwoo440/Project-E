@@ -11,6 +11,6 @@ public sealed partial class Match // 첫 스테이지의 턴을 관리한다.
     {
         Settle(); if(!Scored || Finished) return; Scored=false; // 중간 턴만 다음 준비 단계로 전환한다.
         Hand.Grave.AddRange(Plans.Where(u=>!u.Enemy).Select(u=>u.Card)); // 사용한 아군 카드를 묘지로 돌린다.
-        Plans.Clear(); Fight=null;Locked=false; Turn++; Mp=MaxMp; Hand.NewTurn();Enemies(); // 임시 수치와 전장을 초기화한다.
+        Plans.Clear(); Fight=null;Locked=false; Turn++; Mp=MaxMp+ManaBonus; Hand.NewTurn();Enemies(); // 임시 수치와 전장을 초기화한다.
     }
 }
