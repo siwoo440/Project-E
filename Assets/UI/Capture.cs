@@ -151,6 +151,9 @@ public sealed partial class Arena // 실제 게임 창의 프레임 버퍼만 �
         foreach(var key in elements)if(ArtTexture("Icon/Element"+key)==null)throw new System.InvalidOperationException("속성 누락 "+key); // 실제 텍스처가 로드되는지 확인한다.
         if(elements.Count!=7)throw new System.InvalidOperationException("속성 개수 불일치"); // 번개 정령을 포함한 일곱 가지를 확인한다.
         Debug.Log("Card art OK 5 logos 17 frames 7 elements"); // 각 해상도의 실행 기록에 검수 결과를 남긴다.
+        foreach(string item in new[]{"Gold","GoldBag","Seal","Achievement","RewardCard","PackStandard","PackPassion","PackNebula","PackTide","PackLegacy"}) // 모든 보상과 상품을 실행 환경에서 읽는다.
+            if(ArtTexture("Icon/"+item)==null)throw new System.InvalidOperationException("보상 이미지 누락 "+item); // 잘못된 리소스 경로는 검수에서 바로 보고한다.
+        Debug.Log("Rewards OK 10 icons"); // 개별 게임 창의 검수 로그를 확인한다.
         Debug.Log("Capture "+SystemInfo.graphicsDeviceName+" "+Screen.width+" x "+Screen.height); // 검수한 장치와 해상도를 기록한다.
         string dir=Path.Combine(Application.dataPath,"..","Captures");Directory.CreateDirectory(dir); // 게임 내부에 별도 캡처 폴더를 만든다.
         foreach(string key in args[index+1].Split(',')) // 변경된 장면만 요청 순서대로 저장한다.
@@ -201,10 +204,10 @@ public sealed partial class Arena // 실제 게임 창의 프레임 버퍼만 �
             if(key=="LearnPair" || key=="LearnRefund" || key=="LearnSynergy" || key=="LearnEnd")CheckLessonCase(key); // 직접 조작이 필요한 세부 단계를 검증한다.
             StageCapture(key); // 경기별 적 구성과 최초·재승·잠김 안내를 검수한다.
             ResultCapture(key); // 경기별 승리·재승·패배·동점과 보상 중복 여부를 검증한다.
-            if(key=="Shop" || key=="ShopEN" || key=="Pack" || key=="ShopConfirm") // 검수용 캠페인의 경기 보상으로 상품을 확인한다.
+            if(key=="Shop" || key=="ShopEN" || key=="Pack" || key=="TeamPack" || key=="SealShop" || key=="ShopConfirm") // 검수용 캠페인의 경기 보상으로 상품을 확인한다.
             {
                 profile=Walkthrough.Check(message=>Debug.Log(message));prefs.English=key=="ShopEN"; // 사용자 계정에 접근하지 않고 실제 획득 골드를 재현한다.
-                OpenShop(key=="Pack" || key=="ShopEN"?ShopGoods.Pack:ShopGoods.Rare);shopConfirm=key=="ShopConfirm"; // 결제 전에 재화와 내용을 확인하는 화면까지 촬영한다.
+                OpenShop(key=="TeamPack"?ShopGoods.TeamPack:key=="SealShop"?ShopGoods.Seal:key=="Pack" || key=="ShopEN"?ShopGoods.Pack:ShopGoods.Rare,key=="TeamPack"?2:0);shopConfirm=key=="ShopConfirm"; // 결제 전에 재화와 내용을 확인하는 화면까지 촬영한다.
             }
             if(key=="NewSummons" || key=="NewSummonsEN") // 새로 지급된 카드를 포함하는 실제 손패를 검수한다.
             {

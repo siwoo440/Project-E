@@ -118,6 +118,18 @@ EX에는 탄야와 웨이브 가디언을 포함한 추가 소환수와 강화�
 
 ![스파크 위스프의 번개 속성](Docs/Screenshots/GalleryLightning.png)
 
+### 재화와 보상 아이콘 및 카드 팩 5종 추가
+
+금화와 인장 옆의 숫자로 상점 가격과 전투 보상을 확인합니다.
+
+100골드 이상을 받으면 금화 주머니가 표시됩니다.
+
+진영 팩을 고르면 선택한 진영의 문장이 새겨진 포장이 나타납니다.
+
+![해류관 전용 카드 팩](Docs/Screenshots/TeamPack.png)
+
+![인장으로 교환하는 진영 상품](Docs/Screenshots/SealShop.png)
+
 ## 게임 화면
 
 Unity의 Battle 장면에서 게임 상태에 따라 아래 화면으로 전환합니다.
@@ -183,6 +195,14 @@ Unity의 Battle 장면에서 게임 상태에 따라 아래 화면으로 전환�
 ### 골드 상점과 인장 교환
 
 로비의 상점에서 단품과 세 장짜리 팩을 구매하거나 인장을 교환합니다.
+
+| 골드 | 100골드 이상 보상 | 인장 | 카드 보상 | 실습 업적 |
+|:---:|:---:|:---:|:---:|:---:|
+| <img src="Assets/StreamingAssets/Icon/Gold.png" height="42" alt="골드"> | <img src="Assets/StreamingAssets/Icon/GoldBag.png" height="42" alt="100골드 이상 보상"> | <img src="Assets/StreamingAssets/Icon/Seal.png" height="42" alt="인장"> | <img src="Assets/StreamingAssets/Icon/RewardCard.png" height="42" alt="카드 보상"> | <img src="Assets/StreamingAssets/Icon/Achievement.png" height="42" alt="실습 업적"> |
+
+| 일반 팩 | 열정관 | 성운관 | 해류관 | 유산관 |
+|:---:|:---:|:---:|:---:|:---:|
+| <img src="Assets/StreamingAssets/Icon/PackStandard.png" height="66" alt="일반 팩"> | <img src="Assets/StreamingAssets/Icon/PackPassion.png" height="66" alt="열정관"> | <img src="Assets/StreamingAssets/Icon/PackNebula.png" height="66" alt="성운관"> | <img src="Assets/StreamingAssets/Icon/PackTide.png" height="66" alt="해류관"> | <img src="Assets/StreamingAssets/Icon/PackLegacy.png" height="66" alt="유산관"> |
 
 팩은 현재 뽑을 수 있는 등급별 확률을 보여 주며 단품은 세 경기 정산마다 교체됩니다.
 
@@ -538,7 +558,8 @@ Esc로 일시정지한 뒤 같은 경기 재시작 또는 로비 복귀를 고�
 | [57일차](https://github.com/siwoo440/Project-E/blob/9707101286326f219190a38aab2059b91c52025a/README.md) | 소환수 원화 도감과 전장 이미지 | 원화 도감 · 소환수 상세 · 덱 편성 · 손패 · 비네스 드래곤 소환 |
 | [58일차](https://github.com/siwoo440/Project-E/blob/fcbf4f09a35e9fb9e1574bc0b6cc10abade6c692/README.md) | 성운관 상대 편성과 자동 전투 화면 갱신 | 성운관 모의전 · 자동 전투 |
 | [59일차](https://github.com/siwoo440/Project-E/blob/8a30401e8b8fdcaa4e0b5cd13d41c0f7c3f93eb3/README.md) | 카드 테두리와 속성 아이콘 | EX 원화 도감 · N/R/SR/SSR 테두리 · 속성 검색 · 손패와 상점 |
-| 60일차 | EX 소환수 5종 속성 확정과 번개 보석 추가 | 원화 도감 · 스파크 위스프 |
+| [60일차](https://github.com/siwoo440/Project-E/blob/d52a465b258105c61a111628180e150544c905ec/README.md) | EX 소환수 5종 속성 확정과 번개 보석 추가 | 원화 도감 · 스파크 위스프 |
+| 61일차 | 재화와 보상 아이콘 및 카드 팩 5종 추가 | 로비 · 상점 · 도감 · 경기 상세와 정산 |
 
 ## Windows 데모 0.1.0 검증
 

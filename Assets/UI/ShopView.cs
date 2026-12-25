@@ -9,6 +9,14 @@ public sealed partial class Arena // 아카데미 상점의 선택과 확인 상
     static readonly string[] shopEn={"Normal","Rare","Standard pack","Faction pack","Faction trade","Super Rare","Legendary trade"}; // 짧은 영문 명칭을 함께 둔다.
     static string ShopTitle(ShopOffer item) => (prefs.English?shopEn:shopKo)[(int)item.Goods]; // 설정의 표시 언어를 즉시 따른다.
     static string ShopPrice(ShopOffer item) => item.Gold>0?item.Gold+" G":prefs.English?item.Seals+(item.Seals==1?" seal":" seals"):"인장 "+item.Seals+"개"; // 지불할 통화를 구별한다.
+    static void ShopCost(float x,float y,ShopOffer offer,bool light) // 진영 상품도 실제 결제 수단에 따라 금화와 인장을 구분한다.
+    {
+        bool coin=offer.Gold>0; // 가격은 상품 데이터에서 읽는다.
+        Art(coin?"Icon/Gold":"Icon/Seal",new Rect(x,y-16,32,32),ScaleMode.ScaleToFit); // 목록과 구매 버튼에서 같은 아이콘을 사용한다.
+        var amount=new Rect(x+32,y-20,57,40); // 수량이 아이콘을 덮지 않게 한다.
+        string text=(coin?offer.Gold:offer.Seals).ToString(); // 금액을 다시 계산하지 않는다.
+        if(light)Label(amount,text,18);else Ink(amount,text,18); // 선택 색상에 맞춰 명도를 바꾼다.
+    }
     void OpenShop(ShopGoods item=ShopGoods.Rare,int faction=0) // 로비 진입과 구매 후 상품 갱신에 같은 경로를 사용한다.
     {
         shopTeam=faction;screen="Shop";shopConfirm=shopFailed=false;shopReceipt=null; // 이전 주문 화면의 입력 상태를 초기화한다.
@@ -49,12 +57,8 @@ public sealed partial class Arena // 아카데미 상점의 선택과 확인 상
         }
         else // 팩 개봉 전에는 특정 카드 지급을 약속하지 않는다.
         {
-            string[] examples=selected.Team?new[]{crests[shopTeam],crests[shopTeam],crests[shopTeam]}:new[]{crests[0],crests[1],crests[2]}; // 선택한 진영의 문장을 팩 표지에 넣는다.
-            for(int i=0;i<3;i++) // 세 장의 개별 추첨을 상징하는 표지를 나열한다.
-            {
-                var cover=new Rect(654+i*145,211,128,150);Art("Tile/Ally",cover); // 푸른 바탕을 깐다.
-                Art("Faction/"+examples[i],new Rect(cover.x+19,cover.y+17,90,113),ScaleMode.ScaleToFit); // 문장 원화의 가로세로 비율을 유지한다.
-            }
+            string pack=selected.Team?crests[shopTeam]:"Standard"; // 선택한 진영의 문장과 포장을 연결한다.
+            Art("Icon/Pack"+pack,new Rect(764,193,188,184),ScaleMode.ScaleToFit); // 일반 팩과 진영 팩의 미개봉 이미지를 표시한다.
             Ink(new Rect(503,376,701,41),en?"3 random cards   ·   Repeats possible":"무작위 카드 3장   ·   같은 카드가 나올 수 있습니다",19); // 중복 가능성을 안내한다.
             GradeOdds(selected); // 실제 편성된 등급 확률을 두 자리까지 표시한다.
         }
@@ -69,7 +73,7 @@ public sealed partial class Arena // 아카데미 상점의 선택과 확인 상
             float x=858-cards.Length*114+i*228; // 단품과 세 장 팩을 가운데 정렬한다.
             ShopCard(cards[i],new Rect(x+8,221,212,224)); // 실물 지급과 환산 대상을 함께 보여 준다.
             int refund=shopReceipt.Refund[i]; // 해당 카드의 처리 결과만 불러온다.
-            Ink(new Rect(x+4,450,220,64),refund>0?(en?"Converted  +":"환산  +")+refund+" G":(en?"Added  ×1":"보유  +1"),18); // 환산 골드와 보유량 증가를 구분한다.
+            RewardEntry(x+29,new Rect(0,450,0,64),174,refund>0?"Gold":"RewardCard",refund>0?(en?"Converted +":"환산 +")+refund:(en?"Added ×1":"보유 +1"),17); // 중복 환산과 카드 획득을 각각 다른 아이콘으로 표시한다.
         }
     }
     void Shop() // 상품 탐색과 결제 재확인을 순서대로 처리한다.
@@ -82,8 +86,12 @@ public sealed partial class Arena // 아카데미 상점의 선택과 확인 상
         GUI.enabled=browsing && draft==null; // 설정창이나 구매 확인이 열리면 진열대 입력을 막는다.
         for(int i=0;i<shopStock.Length;i++) // 잠금 여부와 상관없이 가격을 공개한다.
         {
-            var offer=shopStock[i];string title=ShopTitle(offer)+"    ·    "+ShopPrice(offer); // 각 상품의 종류와 비용을 함께 표시한다.
-            if(ChoiceButton(new Rect(76,133+59*i,385,54),title,selected==offer,17)){shopSelected=offer;shopFailed=false;Cue("01");} // 구매 없이 설명만 바꾼다.
+            var offer=shopStock[i];float y=133+59*i;bool active=selected==offer; // 각 줄의 상품과 선택 상태를 가져온다.
+            bool clicked=ChoiceButton(new Rect(76,y,385,54),"",active,17); // 선택 표시와 기존 클릭 영역을 유지한다.
+            var title=new Rect(145,y,174,54); // 체크 표시와 가격 사이에 상품명을 놓는다.
+            if(active)Ink(title,ShopTitle(offer),17);else Label(title,ShopTitle(offer),17); // 선택한 줄은 남색 글자로 표시한다.
+            ShopCost(325,y+27,offer,!active); // 가격을 같은 열에 정렬한다.
+            if(clicked){shopSelected=offer;shopFailed=false;Cue("01");} // 기존 주문 상태와 선택음을 유지한다.
         }
         int remain=3-profile.Settled.Length%3; // 다음 상품 교체까지 남은 경기 수를 구한다.
         Ink(new Rect(69,548,398,43),en?"Refresh after "+remain+" results":"정산 "+remain+"회 후 단품 교체",16); // 무승부와 포기는 제외한 주기를 표시한다.
@@ -106,7 +114,9 @@ public sealed partial class Arena // 아카데미 상점의 선택과 확인 상
         if(Button(new Rect(534,604,268,60),en?"Collection":"소환수 도감",19))screen="Collection"; // 구매 카드와 환산 설정을 확인한다.
         if(selected.CanBuy(profile)) // 구매 가능한 경우에만 확인 창을 연다.
         {
-            if(Button(new Rect(850,604,342,60),(en?"Review   ":"구매하기   ")+ShopPrice(selected),19))shopConfirm=true; // 주문 선택과 실제 지불을 구분한다.
+            if(Button(new Rect(850,604,342,60),"",19))shopConfirm=true; // 구매 확정 전 금액을 확인할 수 있게 한다.
+            Label(new Rect(901,604,131,60),en?"Review":"구매하기",19); // 버튼 안에서 금액과 제목을 나눠 배치한다.
+            ShopCost(1041,634,selected,true); // 클릭할 상품과 같은 가격을 표시한다.
         }
         else // 부족한 재화 또는 해금 조건을 밝은 상태판에 표시한다.
         {

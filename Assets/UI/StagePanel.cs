@@ -20,20 +20,37 @@ public sealed partial class Arena // 상세 열람과 실제 경기 입장을 �
         previewStage=selectedStage>=1 && selectedStage<=profile.Unlocked && selectedStage<=Match.Names.Length?selectedStage:0; // 방금 편집했던 경기로 돌아오도록 한다.
         saveError="";screen="Stages"; // 저장이 완료된 뒤에만 경기 상세로 이동한다.
     }
-    static string PrizeText(int goldAmount,int seals,Card card) // 보상이 없는 항목은 숨기고 지급되는 항목만 나열한다.
+    static void RewardLine(Rect area,int gold,int seals,Card card,int size) // 첫 승리와 재승, 실제 정산에 같은 표시 방식을 쓴다.
     {
-        string text=goldAmount>0?goldAmount+" G":""; // 지급 예정 골드를 표시한다.
-        if(seals>0)text+=(text.Length>0?"    +    ":"")+(prefs.English?"Seal":"인장")+" × "+seals; // 재승으로 얻을 수 있는 인장도 표시한다.
-        if(card!=null)text+=(text.Length>0?"    +    ":"")+(prefs.English?card.English:card.Name)+" × 1"; // 지정 카드를 보상 규칙에서 조회한다.
-        return text.Length>0?text:prefs.English?"None":"없음"; // 무보상과 미표시를 구분한다.
+        float coin=gold>0?size*4.7f:0,stamp=seals>0?size*3.6f:0; // 지급하지 않는 재화는 표시 공간을 차지하지 않는다.
+        float prize=card==null?0:Mathf.Min(area.width-coin-stamp,size*11.5f); // 카드명이 긴 경우에도 다른 재화와 겹치지 않게 한다.
+        float x=area.center.x-(coin+stamp+prize)*.5f; // 표시할 항목 전체를 가운데에 맞춘다.
+        if(coin+stamp+prize==0)Ink(area,prefs.English?"None":"없음",size); // 무승부와 패배는 별도로 표시한다.
+        if(gold>0) // 큰 보상에는 동전 주머니를 사용한다.
+        {
+            RewardEntry(x,area,coin,gold>=100?"GoldBag":"Gold",gold.ToString(),size); // 지급되는 골드만 표시한다.
+            x+=coin; // 다음 항목을 위한 공간을 확보한다.
+        }
+        if(seals>0) // 획득할 인장이 있을 때만 표시한다.
+        {
+            RewardEntry(x,area,stamp,"Seal",seals.ToString(),size); // 인장 아이콘과 수량을 묶는다.
+            x+=stamp; // 카드 이름의 위치를 계산한다.
+        }
+        if(card!=null)RewardEntry(x,area,prize,"RewardCard",(prefs.English?card.English:card.Name)+" ×1",size); // 실물 보상 카드명과 수량을 함께 표시한다.
     }
-    static void StageReward(int y,string label,string reward,bool current) // 첫 승리 보상과 재승 보상을 한 행씩 표시한다.
+    static void RewardEntry(float x,Rect area,float width,string item,string value,int size) // 보상 행의 아이콘과 숫자 간격을 통일한다.
+    {
+        float side=size*1.8f; // 화면의 본문 글자 크기에 맞춘다.
+        Art("Icon/"+item,new Rect(x,area.center.y-side*.5f,side,side),ScaleMode.ScaleToFit); // 투명 여백과 원본 가로세로 비율을 지킨다.
+        Ink(new Rect(x+side,area.y,width-side-4,area.height),value,size); // 지급값은 아이콘 오른쪽에 놓는다.
+    }
+    static void StageReward(int y,string label,int gold,int seals,Card card,bool current) // 첫 승리 보상과 재승 보상을 한 행씩 표시한다.
     {
         var row=new Rect(648,y,554,52); // 보상 내용을 가로로 나란히 배치한다.
         Art("Control/ListRow",row); // 수치와 배경의 대비를 유지한다.
         var tag=new Rect(652,y+2,154,48); // 해당 경기의 다음 보상을 강조할 영역이다.
         if(current)Art("Control/Selected",tag); // 다음 승리에서 실제로 받을 보상만 금색으로 표시한다.
-        Ink(tag,label,17);Ink(new Rect(808,y,377,52),reward,18); // 긴 보상명과 수량을 구분한다.
+        Ink(tag,label,17);RewardLine(new Rect(808,y,377,52),gold,seals,card,18); // 긴 보상명과 수량을 구분한다.
     }
     void StageList() // 경기 버튼은 상세 정보를 고르는 데만 사용한다.
     {
@@ -62,8 +79,8 @@ public sealed partial class Arena // 상세 열람과 실제 경기 입장을 �
         }
         Fill(new Rect(654,316,542,2),new Color(.74f,.55f,.27f,.62f)); // 적 정보와 공략 안내를 나눈다.
         Ink(new Rect(642,326,566,76),en?tacticsEn[stage-1]:tacticsKo[stage-1],18); // 위험 요소와 공략을 두 줄로 안내한다.
-        StageReward(415,en?"First win":"첫 승리",PrizeText(info.FirstGold,info.FirstSeals,info.FirstCard),!replay); // 첫 승리로 지급할 자산을 표시한다.
-        StageReward(472,en?"Repeat win":"재승",PrizeText(info.ReplayGold,info.ReplaySeals,null),replay); // 반복 승리의 보상을 구분한다.
+        StageReward(415,en?"First win":"첫 승리",info.FirstGold,info.FirstSeals,info.FirstCard,!replay); // 첫 승리로 지급할 자산을 표시한다.
+        StageReward(472,en?"Repeat win":"재승",info.ReplayGold,info.ReplaySeals,null,replay); // 반복 승리의 보상을 구분한다.
         string note=locked?(en?"Clear stage "+(stage-1)+" to unlock.":Match.Names[stage-2]+" 승리 후 해금"):!profile.ValidDeck?(en?"Build a valid 20-card deck.":"덱을 20장으로 완성하세요."):stage==1?(en?"Practice deck  ·  20 cards":"실습용 고정 덱   ·   20장"):(en?"Current deck  ·  20 cards":"현재 덱   ·   20장"); // 해금 조건과 사용할 덱을 표시한다.
         Ink(new Rect(659,527,532,41),note,17); // 잠긴 이유를 출전 버튼 가까이에 표시한다.
         if(Button(new Rect(674,578,239,66),"덱 편성",19)){if(!locked)selectedStage=stage;screen="Deck";return;} // 잠긴 경기의 번호를 출전용으로 저장하지 않는다.

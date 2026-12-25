@@ -31,7 +31,8 @@ public sealed partial class Arena // 현재 프로필의 재화와 실제 수료
         var record=new AcademyRecord(profile);bool en=prefs.English; // 보상을 다시 지급하지 않고 기존 학습 여부를 읽는다.
         Art("Portrait/LumiCampus",new Rect(514,42,460,460),ScaleMode.ScaleToFit); // 투명 여백이 있는 루미의 발을 실내 바닥에 맞춘다.
         Art("Frame/Archive",new Rect(874,32,373,447)); // 로비와 경기 선택에 같은 금장 패널을 사용한다.
-        Label(new Rect(902,52,317,46),en?"Lumi   ·   Achievements":"루미   ·   실습 업적",19); // 업적의 범위가 실습 두 종류임을 표시한다.
+        Art("Icon/Achievement",new Rect(923,54,47,41),ScaleMode.ScaleToFit); // 업적 목록에는 트로피 메달을 붙인다.
+        Label(new Rect(975,52,232,46),en?"Lumi   ·   Achievements":"루미   ·   실습 업적",19); // 업적의 범위가 실습 두 종류임을 표시한다.
         AcademyBadge(118,"Advice",en?"Yui’s advice":"유이의 조언",en?"Lesson 6":"실습 6단계",record.Advice); // 여섯 단계 학습 완료 여부를 읽는다.
         AcademyBadge(211,"Welcome",en?"Welcome to Arclight":"아크라이트에 오신 걸\n환영합니다",en?"Orientation":"실습 수료",record.Welcome); // 마지막 수료 확인을 별도 업적으로 표시한다.
         Fill(new Rect(910,316,300,2),new Color(.73f,.54f,.27f,.64f)); // 수업과 정식 경기의 진도를 분리한다.

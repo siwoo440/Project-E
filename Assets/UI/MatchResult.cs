@@ -45,8 +45,10 @@ public sealed partial class Arena // 경기 정산과 이후 이동을 한 패�
         Label(new Rect(292,356,179,65),en?"Rewards":"획득 보상",19); // 현 경기에서 지급된 내역만 표시한다.
         if(game.AddedCard!=null)Art("Units/"+game.AddedCard.Art,new Rect(490,350,85,77),ScaleMode.ScaleToFit); // 지정 카드는 이름 옆에 원화를 함께 보여 준다.
         float x=game.AddedCard!=null?574:488; // 원화가 없는 경우 금액을 가운데에 둔다.
-        Ink(new Rect(x,354,983-x,70),PrizeText(game.Gain,game.AddedSeals,game.AddedCard),22); // 실제 늘어난 골드·인장·지정 카드만 표시한다.
-        Ink(new Rect(279,441,720,59),(en?"Balance":"현재 보유")+"     "+profile.Gold+" G      ·      인장 "+profile.Seals,19); // 경기 후의 전체 재화를 별도로 알려 준다.
+        RewardLine(new Rect(x,354,983-x,70),game.Gain,game.AddedSeals,game.AddedCard,21); // 실제 늘어난 골드·인장·지정 카드만 표시한다.
+        Ink(new Rect(376,441,162,59),en?"Balance":"현재 보유",19); // 지급 내역과 누적 보유량을 구분한다.
+        RewardEntry(557,new Rect(0,441,0,59),184,"Gold",profile.Gold.ToString(),20); // 잔액이 0이어도 보유량을 표시한다.
+        RewardEntry(763,new Rect(0,441,0,59),141,"Seal",profile.Seals.ToString(),20); // 인장 잔액도 같은 기준으로 표시한다.
         if(!game.Saved) // 저장 실패 시 결과를 유지하고 다음 화면으로 보내지 않는다.
         {
             Ink(new Rect(284,501,712,46),en?"Save failed. Retry to keep these rewards.":"저장하지 못했습니다. 보상을 유지하려면 다시 저장하세요.",17); // 재시도에 보상 중복이 없음을 안내한다.
