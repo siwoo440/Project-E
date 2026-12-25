@@ -8,7 +8,7 @@ public sealed partial class Arena // 덱 편성 화면을 제공한다.
     GUIStyle searchStyle; // 검색창에 쓸 글꼴과 여백을 유지한다.
     void DeckSearch() // 검색과 등급 조작을 패널 상단에 한 줄로 정리한다.
     {
-        var field=new Rect(480,47,200,48); // 등급과 정렬 버튼이 한 줄에 들어가도록 안내를 검색창 안에 넣는다.
+        var field=new Rect(479,47,158,48); // 등급과 정렬 버튼이 한 줄에 들어가도록 안내를 검색창 안에 넣는다.
         Art("Control/ListRow",field); // 기본 입력칸 뒤에 밝은 테두리 원화를 표시한다.
         if(searchStyle==null) // 검색창을 처음 그릴 때 글꼴과 정렬을 정한다.
         {
@@ -17,7 +17,7 @@ public sealed partial class Arena // 덱 편성 화면을 제공한다.
         }
         var cursor=GUI.skin.settings.cursorColor;GUI.skin.settings.cursorColor=navy; // 밝은 바탕에 맞춰 입력 커서를 짙게 표시한다.
         GUI.SetNextControlName("DeckQuery");  // 검색어 입력은 일시정지 단축키보다 우선한다.
-        query=GUI.TextField(new Rect(field.x+13,field.y+6,140,36),query,24,searchStyle); // 한글과 영문 검색어를 받는다.
+        query=GUI.TextField(new Rect(field.x+13,field.y+6,field.width-56,36),query,24,searchStyle); // 한글과 영문 검색어를 받는다.
         GUI.skin.settings.cursorColor=cursor; // 다른 입력칸의 설정을 복구한다.
         if(query.Length>0) // 검색 중에만 지우기 버튼을 제공한다.
         {
@@ -25,12 +25,14 @@ public sealed partial class Arena // 덱 편성 화면을 제공한다.
             if(GUI.Button(clear,"",GUIStyle.none)){query="";GUI.FocusControl(null);Cue("01");} // 등급을 유지하고 이름 조건만 해제한다.
         }
         if(query.Length==0 && GUI.GetNameOfFocusedControl()!="DeckQuery")Ink(field,prefs.English?"Search cards":"카드 검색",16); // 입력하면 검색 안내를 감춘다.
-        GradeFilters(686,ref filter); // 보유 카드의 등급만 좁힌다.
-        OrderButton(new Rect(1050,47,149,48),deckOrder); // 등급 필터와 별도로 정렬 기준을 고른다.
+        GradeFilters(642,ref filter); // 보유 카드의 등급만 좁힌다.
+        FilterButton(new Rect(955,47,114,48),deckFilters); // 속성과 특징별로 보유 카드 결과를 좁힌다.
+        OrderButton(new Rect(1073,47,132,48),deckOrder); // 등급 필터와 별도로 정렬 기준을 고른다.
     }
-    bool Matches(Card card) // 보유량과 등급을 먼저 확인한 뒤 이름을 비교한다.
+    bool Matches(Card card)=>MatchesDeck(card,deckFilters); // 적용한 필터와 검색 조건을 조합한다.
+    bool MatchesDeck(Card card,CardFilter criteria) // 목록과 필터 미리보기가 같은 기준으로 검색한다.
     {
-        if(profile.Owned(card)==0 || filter!=0 && card.Rarity!=rarity[filter])return false; // 미보유 카드와 다른 등급을 숨긴다.
+        if(!criteria.Matches(card) || profile.Owned(card)==0 || filter!=0 && card.Rarity!=rarity[filter])return false; // 미보유 카드와 다른 등급을 숨긴다.
         if(card.ElementKo.Contains(query) || card.ElementEn.IndexOf(query,System.StringComparison.OrdinalIgnoreCase)>=0)return true; // 보석으로 표시되는 속성도 한글과 영어로 찾을 수 있다.
         return traitKo[(int)card.Trait].Contains(query) || traitEn[(int)card.Trait].IndexOf(query,System.StringComparison.OrdinalIgnoreCase)>=0 || card.Name.Contains(query) || card.English.IndexOf(query,System.StringComparison.OrdinalIgnoreCase)>=0; // 영문 대소문자를 구분하지 않는다.
     }
@@ -41,7 +43,7 @@ public sealed partial class Arena // 덱 편성 화면을 제공한다.
         {
             Art("Icon/Deck",new Rect(813,198,64,64),ScaleMode.ScaleToFit); // 빈 목록의 중앙에 카드 아이콘을 그린다.
             Ink(new Rect(492,266,706,55),prefs.English?"No cards match your search.":"조건에 맞는 카드가 없습니다.",21); // 이름과 등급 조건이 모두 적용됨을 알린다.
-            if(Button(new Rect(726,328,238,54),prefs.English?"Clear filters":"검색 조건 초기화",17)){filter=0;query="";GUI.FocusControl(null);} // 보유 카드 전체를 다시 보여 준다.
+            if(Button(new Rect(726,328,238,54),prefs.English?"Clear filters":"검색 조건 초기화",17)){ClearCardCriteria();GUI.FocusControl(null);} // 보유 카드 전체를 다시 보여 준다.
             return; // 빈 목록에는 카드 입력 영역을 만들지 않는다.
         }
         if(lastQuery!=query || lastFilter!=filter){deckPage=0;lastQuery=query;lastFilter=filter;} // 새 조건은 첫 페이지에서 시작한다.
@@ -115,7 +117,8 @@ public sealed partial class Arena // 덱 편성 화면을 제공한다.
             try{profile.Save(SavePath);saveError="저장 완료";}catch(System.Exception){saveError="저장 실패";} // 저장 결과를 표시한다.
         }
         string guide=prefs.English?"Search by name, trait or element. Select a trait for details.":"이름·특징·속성으로 검색할 수 있습니다. 특징을 누르면 효과를 확인합니다."; // 특징 효과를 찾는 방법을 안내한다.
-        Ink(new Rect(516,570,658,34),saveError==""?guide:saveError,16); // 하단 버튼과 분리한 줄에 상태를 표시한다.
+        if(deckFilters.Active && saveError=="")FilterSummary(new Rect(465,570,758,34),deckFilters,FilterResultCount(deckFilters)); // 조건과 조회 결과 수를 함께 표시한다.
+        else Ink(new Rect(516,570,658,34),saveError==""?guide:saveError,16); // 하단 버튼과 분리한 줄에 상태를 표시한다.
         if(Button(new Rect(727,609,236,58),"로비",19))screen="Lobby"; // 덱 편집 후 로비로 돌아간다.
         GUI.enabled=GUI.enabled && profile.ValidDeck && draft==null; // 출전할 수 있는 20장만 허용한다.
         if(Button(new Rect(988,609,236,58),"출전",19)){try{profile.Save(SavePath);BrowseStages();}catch(System.Exception){saveError="저장 실패";}} // 덱을 저장한 뒤 상세에서 출전할 경기를 확인한다.

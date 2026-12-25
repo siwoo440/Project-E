@@ -11,9 +11,17 @@ public sealed partial class Arena // 실제 보유량과 편성 가능 장수를
         Label(new Rect(355,37,82,68),profile.Gold.ToString(),20); // 수량이 길어도 원화 보기 버튼과 겹치지 않는다.
         if(opened!=null){InspectBook();return;} //  닫기 전에는 목록에 입력이 전달되지 않는다.
         GradeFilters(442,ref bookFilter); // 도감은 미획득 카드를 포함한 등급별 목록을 보여 준다.
-        OrderButton(new Rect(807,47,149,48),bookOrder); // 덱 정렬과 별개로 도감의 기준을 선택한다.
-        if(Button(new Rect(963,45,193,51),prefs.English?"Gallery":"원화 보기",18)){SelectArt(0);return;} // 도감에서 미채택 후보와 합체 원화를 포함한 전체 목록을 연다.
-        var cards=VisibleBookCards();Browse(ref bookPage,Mathf.Max(1,(cards.Length+11)/12),574,613,228); // 도감에 등록된 카드 전체를 열두 장씩 본다.
+        FilterButton(new Rect(755,47,114,48),bookFilters); // 도감 전용 속성과 특징을 설정한다.
+        OrderButton(new Rect(873,47,132,48),bookOrder); // 덱 정렬과 별개로 도감의 기준을 선택한다.
+        if(Button(new Rect(1009,47,151,48),prefs.English?"Gallery":"원화 보기",18)){SelectArt(0);return;} // 도감에서 미채택 후보와 합체 원화를 포함한 전체 목록을 연다.
+        var cards=VisibleBookCards(); // 필터를 반영한 도감 목록에서 페이지 수를 구한다.
+        Browse(ref bookPage,Mathf.Max(1,(cards.Length+11)/12),574,bookFilters.Active?628:613,228); // 필터 요약과 페이지 버튼을 분리한다.
+        if(cards.Length==0) // 미획득 카드를 포함해도 일치하는 조합이 없는 경우를 안내한다.
+        {
+            Art("Icon/Deck",new Rect(608,234,64,64),ScaleMode.ScaleToFit); // 빈 도감에도 카드 그림을 표시한다.
+            Ink(new Rect(270,302,740,56),prefs.English?"No cards match these filters.":"조건에 맞는 소환수가 없습니다.",21); // 다른 조건을 선택할 수 있도록 안내한다.
+            if(Button(new Rect(512,372,256,59),prefs.English?"Clear all filters":"검색 조건 초기화",18))ClearCardCriteria(); // 전체 등급과 모든 속성·특징을 복원한다.
+        }
         for(int i=0;i<12 && bookPage*12+i<cards.Length;i++) // 잠긴 항목도 표시한다.
         {
             var c=cards[bookPage*12+i];int amount=profile.Owned(c);var r=new Rect(67+289*(i%4),130+151*(i/4),279,143); // 네 열 세 행 모두 패널 안의 같은 여백을 유지한다.
@@ -37,6 +45,7 @@ public sealed partial class Arena // 실제 보유량과 편성 가능 장수를
             Ink(new Rect(r.x+184,r.y+101,76,31),limit,15); // 이름과 독립된 열에 편성 한도를 맞춘다.
         }
         Fill(new Rect(80,587,1120,2),new Color(.74f,.55f,.27f,.62f)); // 카드와 하단 동작을 금색 선으로 분리한다.
+        if(bookFilters.Active)FilterSummary(new Rect(523,cards.Length>12?592:615,348,35),bookFilters,cards.Length); // 조건이 많아도 환산 및 덱 이동 버튼을 가리지 않는다.
         if(ChoiceButton(new Rect(93,601,434,64),"초과 카드 자동 환산   "+(profile.ConvertExtras?"ON":"OFF"),profile.ConvertExtras,20)){profile.ConvertExtras=!profile.ConvertExtras;Cue("01");} // 새 획득에만 적용될 환산 상태를 표시한다.
         if(Button(new Rect(864,601,323,64),"덱 편성으로"))screen="Deck"; // 덱 화면으로 복귀한다.
     }

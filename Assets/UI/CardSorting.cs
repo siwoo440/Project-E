@@ -17,7 +17,7 @@ public sealed partial class Arena // 편성 데이터와 별개로 화면에 적
     Card[] VisibleDeckCards()=>CardOrder.Sort(Card.All.Where(Matches),deckOrder.Mode,deckOrder.Descending,prefs.English); // 보유 카드에만 검색과 등급 조건을 적용한 뒤 정렬한다.
     Card[] VisibleBookCards() // 도감의 등급 필터는 덱 검색 조건과 별도로 유지한다.
     {
-        var items=Card.All.Where(c=>bookFilter==0 || c.Rarity==rarity[bookFilter]); // 미획득 카드의 등급 표시를 유지한다.
+        var items=Card.All.Where(c=>MatchesBook(c,bookFilters)); // 미획득 카드의 등급 표시를 유지한다.
         var sorted=CardOrder.Sort(items,bookOrder.Mode,bookOrder.Descending,prefs.English); // 이름은 표시 언어로 비교한다.
         return bookOrder.Mode==CardOrder.Mode.Registration?sorted:sorted.OrderBy(c=>profile.Owned(c)==0).ToArray(); // 정보가 가려진 항목은 정렬한 카드 뒤에서 보여 준다.
     }
@@ -25,7 +25,7 @@ public sealed partial class Arena // 편성 데이터와 별개로 화면에 적
     {
         for(int i=0;i<rarity.Length;i++) // 실제로 보유할 수 있는 등급만 나열한다.
         {
-            var slot=new Rect(x+72*i,49,70,44); // 검색창과 정렬 버튼 사이에 다섯 칸을 둔다.
+            var slot=new Rect(x+62*i,49,60,44); // 검색창과 정렬 버튼 사이에 다섯 칸을 둔다.
             bool chosen=grade==i; // 현재 등급을 색과 체크 표시로 알린다.
             string title=i==0?(prefs.English?"All":"전체"):""; // 전체 버튼만 문자로 표시한다.
             if(ChoiceButton(slot,title,chosen,15) && !chosen) // 다른 등급을 고르면 첫 페이지부터 보여 준다.
@@ -33,11 +33,12 @@ public sealed partial class Arena // 편성 데이터와 별개로 화면에 적
                 grade=i;Cue("01"); // 선택한 필터만 바꾼다.
                 if(screen=="Collection")bookPage=0;else{focused=lastCard=null;deckPage=0;synergyTab=-1;} // 이전 목록의 두 번 누르기를 이어받지 않는다.
             }
-            if(i>0)Grade(new Rect(slot.x+(chosen?22:7),ButtonFace(slot).y+8,chosen?42:56,27),rarity[i]); // 등급 로고와 체크가 겹치지 않게 한다.
+            if(i>0)Grade(new Rect(slot.x+(chosen?20:5),ButtonFace(slot).y+8,chosen?35:50,27),rarity[i]); // 등급 로고와 체크가 겹치지 않게 한다.
         }
     }
     void ResetListingOrder() // 다른 저장 슬롯에서 이전 플레이어의 정렬 조건이 남지 않게 한다.
     {
+        deckFilters=bookFilters=pendingFilter=default;filterOpen=false; // 다른 프로필에 필터 설정을 넘기지 않는다.
         deckOrder=bookOrder=pendingOrder=default;bookFilter=0;orderOpen=false; // 기본 등록순과 전체 등급을 복원한다.
     }
     void OpenOrder() // 변경 전의 상태를 임시로 복사한다.

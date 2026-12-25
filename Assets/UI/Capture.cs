@@ -180,7 +180,8 @@ public sealed partial class Arena // 실제 게임 창의 프레임 버퍼만 �
         foreach(string key in args[index+1].Split(',')) // 변경된 장면만 요청 순서대로 저장한다.
         {
             if(!System.Text.RegularExpressions.Regex.IsMatch(key,"^[A-Za-z0-9_]+$")) continue; // 파일명에 경로 문자를 허용하지 않는다.
-            if(key.StartsWith("Order",System.StringComparison.Ordinal))CheckOrder(key);else CaptureScreenState(key); // 각 캡처의 기본값과 검수 전용 화면을 준비한다.
+            if(key.StartsWith("Filter",System.StringComparison.Ordinal))CheckFilters(key); // 두 화면에서 속성 및 특징 필터를 비교한다.
+            else if(key.StartsWith("Order",System.StringComparison.Ordinal))CheckOrder(key);else CaptureScreenState(key); // 각 캡처의 기본값과 검수 전용 화면을 준비한다.
             if(key=="Settings" || key=="Speed1" || key=="Speed2")VerifySpeed(key=="Speed1"?0:key=="Speed2"?2:1); // 대표 캡처는 1.5배, 나머지는 배속별 확인용으로 쓴다.
             if(key=="Lesson" || key=="Push")LessonFrame(key=="Push"?5:0); // 기존 입학과 밀기 화면의 경로를 유지한다.
             else if(key.StartsWith("Lesson",System.StringComparison.Ordinal) && int.TryParse(key.Substring(6),out int step) && step>=1 && step<=10)LessonFrame(step); // 열 가지 중간 안내를 파일명으로 지정한다.

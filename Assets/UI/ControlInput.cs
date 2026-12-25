@@ -77,6 +77,7 @@ public sealed partial class Arena // 기존 설정 초안에 키 배정 편집�
         bool escape=id=="Escape"; // 설정 안에서 취소는 항상 Esc로 할 수 있다.
         if(draft==null && screen=="Deck" && GUI.GetNameOfFocusedControl()=="DeckQuery" && !escape)return; // 카드 검색 중에는 문자 입력을 우선한다.
         if(e.type==EventType.KeyDown && !shortcutDown.Add(e.keyCode)){e.Use();return;} // 키 반복으로 메뉴가 열리고 닫히는 일을 방지한다.
+        if(filterOpen && draft==null){if(escape)filterOpen=false;e.Use();return;} // 취소 키로 임시 선택만 버리고 필터 창을 닫는다.
         if(orderOpen && draft==null){if(escape)orderOpen=false;e.Use();return;} // 정렬 창에서는 취소 키만 처리한다.
         if(controlsOpen) // 키 입력 대기와 조작 설정 취소를 분리한다.
         {

@@ -10,9 +10,9 @@ public sealed partial class Arena // 새 게임과 이어하기를 구분한다.
         if(screen=="Shop"){Shop();return true;} // 상품 선택과 구매 확인을 진행한다.
         if(screen=="Collection" || screen=="Deck") // 카드 목록의 공통 정렬 창을 가장 위에 그린다.
         {
-            bool enabled=GUI.enabled;GUI.enabled=enabled && !orderOpen; // 정렬 중에는 아래 카드를 조작하지 못한다.
+            bool enabled=GUI.enabled;GUI.enabled=enabled && !orderOpen && !filterOpen; // 정렬과 필터 선택 중에는 아래 카드를 조작하지 못한다.
             if(screen=="Collection")Collection();else Builder(); // 원래 목록을 새로 만들지 않고 배경으로 유지한다.
-            GUI.enabled=enabled;if(orderOpen)OrderDialog(); // 설정 메뉴가 떠 있는 동안에는 정렬도 차단한다.
+            GUI.enabled=enabled;if(filterOpen)FilterDialog();else if(orderOpen)OrderDialog(); // 설정 메뉴가 떠 있는 동안에는 정렬도 차단한다.
             return true; // 전투 입력으로 넘어가지 않게 한다.
         }
         if(screen=="Battle") return false; // 준비가 되면 전투 화면으로 진입한다.
