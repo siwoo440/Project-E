@@ -68,6 +68,7 @@ public sealed partial class Arena // 실제 게임 창의 프레임 버퍼만 �
         pauseChoice=PauseChoice.None; // 이전 화면의 경기 중단 요청이 다음 검수에 영향을 주지 않게 한다.
         routeTest=-1; // 이전 경로 검수의 가상 포인터가 남지 않게 한다.
         inspectTest=0; // 카드 안내 검수 상태를 장면마다 비운다.
+        opened=focused=lastCard=null;deckPage=bookPage=listPage=lastFilter=0;lastQuery=""; // 검수 중 다른 카드의 선택과 화면 번호를 초기화한다.
         filter=0;query="";saveError="";replace=false;exitPrompt=false; // 검색·등급·확인 창을 초기화한다.
         game=null;page=0;drag=-1;picks.Clear(); // 이전 경기와 교환 선택을 비운다.
         if(key=="ExitPrompt"){screen="Start";exitPrompt=true;return;} // 종료는 실행하지 않고 확인 창만 띄운다.
@@ -75,7 +76,7 @@ public sealed partial class Arena // 실제 게임 창의 프레임 버퍼만 �
         if(!deckTest && key!="CollectionEN")return; // 기본 타이틀·로비·경기 선택·덱·도감은 원래 상태를 보존한다.
         screen=deckTest?"Deck":"Collection"; // 실제 화면 처리기를 사용한다.
         prefs.English=key=="DeckEN" || key=="CollectionEN"; // 영문 검수 화면에서만 번역을 켠다.
-        filter=key=="DeckN"?1:key=="DeckR"?2:key=="DeckSSR"?3:0; // 지정한 등급만 선택한다.
+        filter=key=="DeckN"?1:key=="DeckR"?2:key=="DeckSSR"?4:0; // 지정한 등급만 선택한다.
         if(key=="DeckEmpty")query="없는 카드"; // 20장 덱을 유지한 채 검색 결과가 없는 상태를 재현한다.
         foreach(var card in Card.All)if(profile.Owned(card)==0)profile.Acquire(card); // 미획득 카드도 한 장씩 채워 모든 등급을 검사한다.
         if(key=="DeckFull" || key=="DeckEN") // 가장 긴 카드명과 열두 번째 행을 두 언어로 확인한다.
@@ -146,6 +147,8 @@ public sealed partial class Arena // 실제 게임 창의 프레임 버퍼만 �
             if(key=="Health" || key=="Healing")HealthFrame(key=="Healing"); // 실제 피격과 자가 회복 직후의 두 상태를 확인한다.
             if(key=="Skills" || key=="SkillsEN")SkillFrame(key=="SkillsEN"); // 상태 표식과 최근 세 행동을 한국어와 영어로 확인한다.
             if(key=="StepHint" || key=="AttackHint" || key=="DragHint")PathReview(key); // 이동과 공격, 배치 전 경로를 각각 확인한다.
+            if(key=="BookDetail"){screen="Collection";opened=Card.Get("EX-01");} // 도감의 탄야 상세와 합체 설명을 확인한다.
+            if(key=="DeckSlot"){screen="Deck";profile.SwitchDeck(1);profile.Change(Card.Get("N-09"),-1);focused=Card.Get("N-09");} // 19장 초안의 추가 버튼과 다른 슬롯을 확인한다.
             if(key=="Battle"){Begin();game.Place(2,9);game.Place(2,15);} // 실제 배치 규칙으로 두 기를 놓는다.
             yield return null;yield return null;yield return new WaitForEndOfFrame(); // 글꼴과 사용자 인터페이스가 그려지길 기다린다.
             yield return new WaitForSecondsRealtime(.4f);yield return new WaitForEndOfFrame(); // 그래픽 장치가 초기화될 때까지 기다린다.

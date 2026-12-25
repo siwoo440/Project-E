@@ -15,7 +15,7 @@ public sealed partial class Profile // 한 계정의 진행과 지급 이력을 
         using(var stream=File.OpenRead(path)) // 읽기가 끝나면 파일을 닫는다.
         {
             var data=(Profile)codec.Deserialize(stream); // 새 객체로 내용을 복원한다.
-            if(data.Version!=1 || data.Gold<0 || data.Unlocked<1) throw new InvalidDataException(); // 잘못된 상태를 배제한다.
+            if(!data.ValidSlots() || data.Version!=1 || data.Gold<0 || data.Unlocked<1) throw new InvalidDataException(); // 잘못된 상태를 배제한다.
             if(data.Unlocked>=2 && data.FirstCards>0 && data.Owned(Card.Get("N-03"))==0)data.Acquire(Card.Get("N-03")); // 이전 형식에 없던 첫 승리 보상을 복원한다.
             if(data.Deck.Length>20 || data.Unlocked>5 || data.Deck.Concat(data.Cards).Any(id=>!Card.All.Any(c=>c.Id==id)))throw new InvalidDataException(); // 미등록 ID를 차단한다.
             if(!File.ReadAllText(path).Contains("<Cards")) // 보유 목록이 없던 구버전 저장만 선택한다.

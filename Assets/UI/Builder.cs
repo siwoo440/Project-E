@@ -3,13 +3,13 @@ using System.Linq; // 조건에 맞는 카드만 나열한다.
 public sealed partial class Arena // 덱 편성 화면을 제공한다.
 {
     int filter; string query=""; // 등급 필터와 이름 검색을 저장한다.
-    static readonly string[] rarity={"","N","R","SSR"}; // 전체와 카드 데이터에 있는 세 가지 등급을 같은 순서로 사용한다.
+    static readonly string[] rarity={"","N","R","SR","SSR"}; // 전체와 카드 데이터에 있는 세 가지 등급을 같은 순서로 사용한다.
     static readonly string[] crests={"Passion","Nebula","Tide","Legacy"}; // 진영 표시 순서에 맞춘 문장 이름을 기억한다.
     GUIStyle searchStyle; // 검색창에 쓸 글꼴과 여백을 유지한다.
     void DeckSearch() // 검색과 등급 조작을 패널 상단에 한 줄로 정리한다.
     {
         Label(new Rect(488,44,103,54),"카드 검색",18); // 왼쪽 별 장식과 검색창 사이에 제목을 둔다.
-        var field=new Rect(596,47,264,48); // 입력란의 외곽을 머리글 중앙에 맞춘다.
+        var field=new Rect(596,47,205,48); // 입력란의 외곽을 머리글 중앙에 맞춘다.
         Art("Control/ListRow",field); // 기본 입력칸 뒤에 밝은 테두리 원화를 표시한다.
         if(searchStyle==null) // 검색창을 처음 그릴 때 글꼴과 정렬을 정한다.
         {
@@ -17,7 +17,7 @@ public sealed partial class Arena // 덱 편성 화면을 제공한다.
             searchStyle.normal.textColor=searchStyle.hover.textColor=searchStyle.focused.textColor=searchStyle.active.textColor=navy; // 포커스에 관계없이 글씨 색을 유지한다.
         }
         var cursor=GUI.skin.settings.cursorColor;GUI.skin.settings.cursorColor=navy; // 밝은 바탕에 맞춰 입력 커서를 짙게 표시한다.
-        query=GUI.TextField(new Rect(field.x+13,field.y+6,202,36),query,24,searchStyle); // 한글과 영문 검색어를 받는다.
+        query=GUI.TextField(new Rect(field.x+13,field.y+6,144,36),query,24,searchStyle); // 한글과 영문 검색어를 받는다.
         GUI.skin.settings.cursorColor=cursor; // 다른 입력칸의 설정을 복구한다.
         if(query.Length>0) // 검색 중에만 지우기 버튼을 제공한다.
         {
@@ -26,7 +26,7 @@ public sealed partial class Arena // 덱 편성 화면을 제공한다.
         }
         for(int i=0;i<rarity.Length;i++) // 세 가지 등급과 전체 보기를 제공한다.
         {
-            var slot=new Rect(873+81*i,49,78,44); // 선택 항목의 클릭 범위가 서로 닿지 않도록 한다.
+            var slot=new Rect(809+78*i,49,76,44); // 선택 항목의 클릭 범위가 서로 닿지 않도록 한다.
             string title=i==0?(prefs.English?"All":"전체"):rarity[i]; // 등급 자체는 두 언어가 같은 이름을 사용한다.
             if(ChoiceButton(slot,title,filter==i,15) && filter!=i){filter=i;Cue("01");} // 선택한 등급에만 금색과 체크를 남긴다.
         }
@@ -46,33 +46,46 @@ public sealed partial class Arena // 덱 편성 화면을 제공한다.
             if(Button(new Rect(726,328,238,54),prefs.English?"Clear filters":"검색 조건 초기화",17)){filter=0;query="";GUI.FocusControl(null);} // 보유 카드 전체를 다시 보여 준다.
             return; // 빈 목록에는 카드 입력 영역을 만들지 않는다.
         }
-        bool compact=cards.Length>8;int pitch=compact?111:166; // 세 번째 행이 필요할 때만 카드를 줄인다.
-        for(int i=0;i<cards.Length;i++) // 결과 수에 상관없이 같은 네 열을 사용한다.
+        if(lastQuery!=query || lastFilter!=filter){deckPage=0;lastQuery=query;lastFilter=filter;} // 새 조건은 첫 페이지에서 시작한다.
+        Browse(ref deckPage,(cards.Length+8)/9,555,430,283); // 한 쪽에 아홉 장까지만 배치한다.
+        int first=deckPage*9;int length=Mathf.Min(9,cards.Length-first); // 마지막 쪽의 실제 표시 수량을 읽는다.
+        if(focused==null || System.Array.IndexOf(cards,focused,first,length)<0)focused=cards[first]; // 페이지 밖 카드의 상세 표시를 막는다.
+        for(int i=0;i<length;i++) // 세 열과 세 행으로 오른쪽 상세 영역을 확보한다.
         {
-            var box=new Rect(451+i%4*199,130+i/4*pitch,190,pitch-7); // 마지막 카드도 진영 표시 위에 놓는다.
-            var face=ButtonFace(box);Art("Frame/Panel",face); // 카드에 마우스를 올리면 금테까지 함께 움직인다.
-            float textY=face.yMax-(compact?32:44); // 아래쪽에 카드명 한 줄을 확보한다.
-            var c=cards[i]; // 원화와 입력이 동일한 카드를 참조한다.
-            Art("Units/"+c.Art,new Rect(face.x+8,face.y+7,86,textY-face.y-5),ScaleMode.ScaleToFit); // 원래 소환수 비율을 유지한다.
-            Ink(new Rect(face.x+89,face.y+7,88,textY-face.y-7),c.Faction+" · "+c.Rarity+"\nMP "+c.Cost+"   +",compact || c.Rarity=="SSR"?13:14); // 세 글자 등급에도 테두리와 글자 사이에 여백을 둔다.
-            Ink(new Rect(face.x+5,textY,180,compact?24:34),c.Name,compact?15:17); // 긴 명칭도 카드 아래에 한 줄로 표시한다.
-            if(GUI.Button(box,"",GUIStyle.none))profile.Change(c,1); // 덱 한도 안에서 한 장 추가한다.
+            var box=new Rect(449+i%3*166,130+i/3*99,159,95);var c=cards[first+i]; // 실제 클릭 영역에 원화를 맞춘다.
+            var face=ButtonFace(box); // 클릭하기 전에 해당 카드를 올려 표시한다.
+            if(c==focused)Art("Control/Selected",new Rect(face.x-4,face.y-6,face.width+8,face.height+12)); // 현재 선택을 외곽 금색으로 나타낸다.
+            Art("Frame/Panel",face); // 카드 정보를 밝은 원화 위에 표시한다.
+            Art("Units/"+c.Art,new Rect(face.x+9,face.y+6,77,56),ScaleMode.ScaleToFit); // 실제 소환수의 초상을 표시한다.
+            Ink(new Rect(face.x+84,face.y+6,67,58),c.Rarity+"\nMP "+c.Cost,14); // 상세 보기 전에도 등급과 비용을 알려 준다.
+            Ink(new Rect(face.x+6,face.y+60,147,28),c.Name,14); // 긴 이름이 들어가는 폭을 보장한다.
+            if(GUI.Button(box,"",GUIStyle.none))PickCard(c); // 한 번 누르면 상세, 두 번 누르면 추가한다.
         }
+        DetailPanel(focused); // 선택한 한 장에 대한 능력과 편성 상한을 표시한다.
     }
     void DeckList() // 왼쪽 장부에 덱 구성과 평균 마나를 표시한다.
     {
         Label(new Rect(50,37,326,68),"현재 덱    "+profile.Deck.Length+"/20",26); // 머리글에서 편성 수와 최대 장수를 알린다.
         var listed=Card.All.Where(c=>profile.Count(c)>0).ToArray(); // 한 장이라도 편성한 종류만 모은다.
-        int height=408/Mathf.Max(8,listed.Length); // 기본 여덟 종류의 높이를 상한으로 삼아 열두 종류까지 한 화면에 담는다.
-        for(int row=0;row<listed.Length;row++) // 편성한 항목만 빈줄 없이 이어서 그린다.
+        int perPage=10;int pages=Mathf.Max(1,(listed.Length+perPage-1)/perPage); // 20종 모두 한 장씩 넣을 때도 목록을 넘길 수 있다.
+        Browse(ref listPage,pages,89,450,248); // 초안이 짧아지면 첫 장으로 돌아간다.
+        int first=listPage*perPage;int height=(pages>1?316:356)/Mathf.Max(8,Mathf.Min(perPage,listed.Length)); // 별도 편성 슬롯 영역을 확보한다.
+        for(int row=0;row<perPage && first+row<listed.Length;row++) // 현재 쪽의 카드 종류만 나열한다.
         {
-            var c=listed[row];var button=new Rect(36,128+height*row,354,height); // 초상과 글자의 정렬 기준을 정한다.
+            var c=listed[first+row];var button=new Rect(36,128+height*row,354,height); // 초상과 글자의 정렬 기준을 정한다.
             Art("Control/ListRow",button); // 클릭할 수 있는 카드 행을 표시한다.
             Art("Units/"+c.Art,new Rect(45,button.y+3,48,height-6),ScaleMode.ScaleToFit); // 편성한 카드의 초상을 왼쪽에 둔다.
             Ink(new Rect(93,button.y,189,height),c.Name,16); // 명칭의 길이가 달라도 오른쪽 숫자 위치를 유지한다.
             Ink(new Rect(284,button.y,59,height),"× "+profile.Count(c),16); // 덱에 들어 있는 장수를 맞춰 표시한다.
             Ink(new Rect(345,button.y,36,height),"−",19); // 한 장을 뺄 수 있는 행임을 안내한다.
-            if(GUI.Button(button,"",GUIStyle.none))profile.Change(c,-1); // 한 장씩 편성에서 뺀다.
+            if(GUI.Button(button,"",GUIStyle.none)){profile.Change(c,-1);saveError="";} // 한 장씩 편성에서 뺀다.
+        }
+        for(int index=0;index<3;index++) // 서로 독립된 세 편성 중 하나를 사용한다.
+        {
+            if(ChoiceButton(new Rect(43+index*115,495,107,48),(prefs.English?"Deck ":"덱 ")+(index+1),profile.ActiveSlot==index,16) && index!=profile.ActiveSlot) // 처음 선택한 칸은 현재 덱을 복제한다.
+            {
+                profile.SwitchDeck(index);listPage=0;saveError="";Cue("01"); // 덱과 평균 비용을 함께 변경한다.
+            }
         }
         Fill(new Rect(43,550,340,2),new Color(.74f,.55f,.27f,.62f)); // 목록과 비용 사이를 구분한다.
         Art("Icon/MP",new Rect(92,563,29,33),ScaleMode.ScaleToFit); // 비용과 동일한 마나 아이콘을 사용한다.
