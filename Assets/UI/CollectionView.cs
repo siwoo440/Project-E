@@ -4,18 +4,22 @@ public sealed partial class Arena // 실제 보유량과 편성 가능 장수를
     void Collection() // 카드 도감을 그린다.
     {
         Art("Campus",new Rect(0,0,1280,720)); // 도감 배경을 덱 편성실과 연결한다.
-        Fill(new Rect(44,18,1189,685),new Color(.02f,.08f,.21f,.88f)); // 도감 배경을 표시한다.
-        Label(new Rect(100,24,1080,60),"소환수 도감   ·   보유 골드 "+profile.Gold,28); // 현재 소지 골드를 알린다.
+        Art("Frame/Archive",new Rect(17,0,1246,720)); // 덱 편성과 같은 금테의 가로형 도감을 편다.
+        Label(new Rect(150,37,980,68),(prefs.English?"Collection   ·   Gold ":"소환수 도감   ·   보유 골드 ")+profile.Gold,28); // 남색 머리글에 현재 소지 골드를 알린다.
         for(int i=0;i<Card.All.Length;i++) // 잠긴 항목도 표시한다.
         {
-            var c=Card.All[i];int amount=profile.Owned(c);var r=new Rect(69+286*(i%4),100+159*(i/4),272,147); // 네 열로 정돈한다.
+            var c=Card.All[i];int amount=profile.Owned(c);var r=new Rect(67+289*(i%4),130+151*(i/4),279,143); // 네 열 세 행 모두 패널 안의 같은 여백을 유지한다.
             Art("Frame/Panel",r); // 도감의 공통 카드 배경을 넣는다.
-            if(amount>0)Art("Units/"+c.Art,new Rect(r.x+9,r.y+4,118,111),ScaleMode.ScaleToFit); // 얻은 카드만 원화를 공개한다.
+            if(amount>0)Art("Units/"+c.Art,new Rect(r.x+15,r.y+9,110,93),ScaleMode.ScaleToFit); // 원화가 카드명이나 금테에 닿지 않도록 여백을 둔다.
             else Ink(new Rect(r.x+8,r.y+6,118,100),"?",56); // 아직 얻지 못한 상대의 모습은 가린다.
-            Ink(new Rect(r.x+127,r.y+18,129,78),amount==0?"미획득   ·   "+c.Rarity:c.Faction+"  ·  "+c.Rarity+"\nMP "+c.Cost+"   보유 "+amount,16); // 진영과 보유 수량을 구분한다.
-            if(amount>0)Ink(new Rect(r.x+8,r.y+103,256,31),c.Name+"    ·    최대 "+Profile.Limit(c)+"장",17); // 편성 한도까지 안내한다.
+            Ink(new Rect(r.x+126,r.y+18,129,78),amount==0?"미획득   ·   "+c.Rarity:c.Faction+"  ·  "+c.Rarity+"\nMP "+c.Cost+"   보유 "+amount,16); // 진영과 보유 수량을 구분한다.
+            if(amount==0)continue; // 얻지 못한 카드의 이름과 한도는 공개하지 않는다.
+            Ink(new Rect(r.x+16,r.y+101,164,31),c.Name,16); // 길이가 다른 카드명도 테두리 안으로 맞춘다.
+            string limit=prefs.English?"Max "+Profile.Limit(c):"최대 "+Profile.Limit(c)+"장"; // 영문 표기에 한국어 수량 단위를 섞지 않는다.
+            Ink(new Rect(r.x+184,r.y+101,76,31),limit,15); // 이름과 독립된 열에 편성 한도를 맞춘다.
         }
-        if(Button(new Rect(104,613,434,62),"초과 카드 자동 환산   "+(profile.ConvertExtras?"ON":"OFF")))profile.ConvertExtras=!profile.ConvertExtras; // 새 획득에만 적용한다.
-        if(Button(new Rect(871,613,314,62),"덱 편성으로"))screen="Deck"; // 덱 화면으로 복귀한다.
+        Fill(new Rect(80,587,1120,2),new Color(.74f,.55f,.27f,.62f)); // 카드와 하단 동작을 금색 선으로 분리한다.
+        if(ChoiceButton(new Rect(93,601,434,64),"초과 카드 자동 환산   "+(profile.ConvertExtras?"ON":"OFF"),profile.ConvertExtras,20)){profile.ConvertExtras=!profile.ConvertExtras;Cue("01");} // 새 획득에만 적용될 환산 상태를 표시한다.
+        if(Button(new Rect(864,601,323,64),"덱 편성으로"))screen="Deck"; // 덱 화면으로 복귀한다.
     }
 }

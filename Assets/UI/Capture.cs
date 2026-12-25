@@ -61,6 +61,34 @@ public sealed partial class Arena // 실제 게임 창의 프레임 버퍼만 �
         if(school.Step!=target || profile.Learned!=(target==10) || profile.TutorialDone)throw new System.InvalidOperationException("실습 기록 오류 "+target); // 학습과 수료가 혼동되지 않도록 확인한다.
         Debug.Log("Lesson OK step "+school.Step+" unit "+school.Number); // 세부 안내와 일곱 단원의 대응을 남긴다.
     }
+    void CaptureScreenState(string key) // 한 장면의 검색 조건과 설정이 다른 촬영에 섞이지 않게 한다.
+    {
+        profile=new Profile{Unlocked=4};selectedStage=1; // 실사용 저장을 열지 않고 새 검수 프로필을 만든다.
+        draft=null;prefs=new Options();Time.timeScale=1;screen=key; // 배속과 언어를 기본값으로 되돌린다.
+        filter=0;query="";saveError="";replace=false;exitPrompt=false; // 검색·등급·확인 창을 초기화한다.
+        game=null;page=0;drag=-1;picks.Clear(); // 이전 경기와 교환 선택을 비운다.
+        if(key=="ExitPrompt"){screen="Start";exitPrompt=true;return;} // 종료는 실행하지 않고 확인 창만 띄운다.
+        bool deckTest=key=="DeckN" || key=="DeckR" || key=="DeckSSR" || key=="DeckEmpty" || key=="DeckFull" || key=="DeckEN"; // 기본 덱 촬영과 경계 조건을 분리한다.
+        if(!deckTest && key!="CollectionEN")return; // 기본 타이틀·로비·경기 선택·덱·도감은 원래 상태를 보존한다.
+        screen=deckTest?"Deck":"Collection"; // 실제 화면 처리기를 사용한다.
+        prefs.English=key=="DeckEN" || key=="CollectionEN"; // 영문 검수 화면에서만 번역을 켠다.
+        filter=key=="DeckN"?1:key=="DeckR"?2:key=="DeckSSR"?3:0; // 지정한 등급만 선택한다.
+        if(key=="DeckEmpty")query="없는 카드"; // 20장 덱을 유지한 채 검색 결과가 없는 상태를 재현한다.
+        foreach(var card in Card.All)if(profile.Owned(card)==0)profile.Acquire(card); // 미획득 카드도 한 장씩 채워 모든 등급을 검사한다.
+        if(key=="DeckFull" || key=="DeckEN") // 가장 긴 카드명과 열두 번째 행을 두 언어로 확인한다.
+        {
+            foreach(var id in new[]{"N-01","N-02","N-05","N-09"}) // 처음부터 세 장씩 가진 카드 네 종을 고른다.
+            {
+                if(!profile.Change(Card.Get(id),-1))throw new System.InvalidOperationException("검수용 덱 제거 실패 "+id); // 실제 편성 규칙으로 자리를 확보한다.
+            }
+            foreach(var card in Card.All) // 덱에 없던 카드 네 종을 한 장씩 추가한다.
+            {
+                if(profile.Count(card)==0 && !profile.Change(card,1))throw new System.InvalidOperationException("검수용 덱 편성 실패 "+card.Id); // 보유량과 편성 한도를 검증한다.
+            }
+            if(!profile.ValidDeck || System.Array.Exists(Card.All,c=>profile.Count(c)==0))throw new System.InvalidOperationException("12종 20장 덱 확인 실패"); // 실제로 출전 가능한 20장인지 확인한다.
+        }
+        Debug.Log("Card screen "+key+" filter "+filter+" query "+query.Length+" en "+prefs.English+" deck "+profile.Deck.Length+" types "+System.Array.FindAll(Card.All,c=>profile.Count(c)>0).Length); // 임시 상태의 합계와 표시 조건을 기록한다.
+    }
     int paints; // 검수 중 실제 그리기 횟수를 확인한다.
     IEnumerator Start() // 실행 인수에 명시한 경우에만 검수용 화면을 생성한다.
     {
@@ -76,8 +104,7 @@ public sealed partial class Arena // 실제 게임 창의 프레임 버퍼만 �
         foreach(string key in args[index+1].Split(',')) // 변경된 장면만 요청 순서대로 저장한다.
         {
             if(!System.Text.RegularExpressions.Regex.IsMatch(key,"^[A-Za-z0-9_]+$")) continue; // 파일명에 경로 문자를 허용하지 않는다.
-            profile=new Profile{Unlocked=4}; selectedStage=1; // 검수용 프로필은 실제 저장과 분리한다.
-            draft=null;prefs=new Options();Time.timeScale=1;screen=key; // 검수하려는 화면을 연다.
+            CaptureScreenState(key); // 각 캡처의 기본값과 검수 전용 화면을 준비한다.
             if(key=="Settings" || key=="Speed1" || key=="Speed2")VerifySpeed(key=="Speed1"?0:key=="Speed2"?2:1); // 대표 캡처는 1.5배, 나머지는 배속별 확인용으로 쓴다.
             if(key=="Lesson" || key=="Push")LessonFrame(key=="Push"?5:0); // 기존 입학과 밀기 화면의 경로를 유지한다.
             else if(key.StartsWith("Lesson",System.StringComparison.Ordinal) && int.TryParse(key.Substring(6),out int step) && step>=1 && step<=10)LessonFrame(step); // 열 가지 중간 안내를 파일명으로 지정한다.

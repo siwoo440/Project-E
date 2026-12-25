@@ -14,17 +14,29 @@ public sealed partial class Arena // 타이틀과 아카데미 로비를 연결�
         }
         GUI.DrawTexture(rect,image,mode,true); // 투명한 부분은 배경을 유지한다.
     }
+    static Rect ButtonFace(Rect area) // 버튼 외곽에 네모난 배경을 남기지 않고 입력 상태를 표시한다.
+    {
+        if(GUI.enabled && area.Contains(Event.current.mousePosition))area.y+=GUIUtility.hotControl!=0?1:-2; // 마우스를 올리면 살짝 떠오르고 누르면 내려간다.
+        return area; // 실제 클릭 범위와 분리한 그림 위치를 반환한다.
+    }
     bool Button(Rect r,string name,int size=21) // 금장 버튼과 입력 영역을 일치시킨다.
     {
-        Art("Blue",r);if(r.Contains(Event.current.mousePosition))Fill(r,new Color(1,1,1,.11f)); // 마우스 위치에 반응한다.
-        Label(r,name,size);bool click=GUI.Button(r,"",GUIStyle.none);if(click)Cue("01");return click; // 버튼 위에 글자를 그린 후 클릭을 받는다.
+        var face=ButtonFace(r);Art("Blue",face); // 실루엣에 맞춰 원화만 움직인다.
+        Label(face,name,size);bool click=GUI.Button(r,"",GUIStyle.none);if(click)Cue("01");return click; // 버튼 위에 글자를 그린 후 클릭을 받는다.
+    }
+    static void MenuPanel(Rect panel) // 타이틀과 로비의 세로 메뉴를 같은 원화로 구성한다.
+    {
+        Art("Frame/Menu",panel); // 모서리 장식과 별이 있는 금장 패널을 배치한다.
+        var logo=new Rect(panel.x+panel.width*.135f,panel.y+panel.height*.042f,panel.width*.73f,panel.height*.2f); // 별 장식을 피해서 남색 머리글의 중앙에 맞춘다.
+        Art("Title",logo,ScaleMode.ScaleToFit); // 화면마다 로고의 원래 비율을 유지한다.
     }
     void Lobby() // 경기와 카드 관리로 연결되는 출전 준비 화면이다.
     {
         Art("Campus",new Rect(0,0,1280,720)); // 동아리실을 배경으로 표시한다.
-        Fill(new Rect(48,44,535,632),new Color(.035f,.08f,.22f,.89f)); // 메뉴 글자를 읽을 수 있도록 명도를 낮춘다.
-        Art("Title",new Rect(140,66,350,117)); // 게임 로고를 표시한다.
-        Label(new Rect(62,191,503,59),screen=="Lobby"?"아크라이트   ·   "+profile.Gold+" G     인장 "+profile.Seals:"소환 리그   /   1막",25); // 현재 상태를 표시한다.
+        MenuPanel(new Rect(46,30,539,660)); // 좌측 메뉴 뒤의 실내 배경만 가린다.
+        var status=new Rect(90,212,451,51); // 로고 아래에 상태를 한 줄로 정리한다.
+        Art("Control/ListRow",status); // 메뉴 버튼과 구분된 얇은 테두리의 상태판을 둔다.
+        Ink(status,screen=="Lobby"?"아크라이트   ·   "+profile.Gold+" G     인장 "+profile.Seals:"소환 리그   /   1막",22); // 밝은 배경에 골드와 인장 또는 진행 중인 리그를 표시한다.
         if(profile.Unlocked>Match.Names.Length && screen=="Lobby") // 전 경기를 마친 저장에서만 완료 안내를 표시한다.
         {
             Art("Control/Tab",new Rect(706,495,481,94)); // 로비 오른쪽에 수료 배너를 그린다.
@@ -35,7 +47,7 @@ public sealed partial class Arena // 타이틀과 아카데미 로비를 연결�
             for(int i=0;i<Match.Names.Length;i++) // 기획서 순서대로 나열한다.
             {
                 bool open=profile.Unlocked>i;GUI.enabled=open && draft==null; // 이전 경기를 클리어해야 해금한다.
-                if(Button(new Rect(102,262+i*72,428,65),(i+1)+"   "+Match.Names[i]+(open?"":"    · 잠김"))){selectedStage=i+1;OpenGame();} // 고른 경기를 시작한다.
+                if(Button(new Rect(102,272+i*72,428,65),(i+1)+"   "+Match.Names[i]+(open?"":"    · 잠김"))){selectedStage=i+1;OpenGame();} // 고른 경기를 시작한다.
             }
             GUI.enabled=draft==null;if(Button(new Rect(166,573,300,62),"로비로"))screen="Lobby"; // 로비로 돌아간다.
         }

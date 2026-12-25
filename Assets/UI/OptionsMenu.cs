@@ -3,24 +3,24 @@ public sealed partial class Arena // 전투 시간과 입력을 동시에 정지
 {
     static Options prefs=new Options();Options draft; // 적용 값과 수정 값을 나누어 둔다.
     static readonly string[] speeds={"1×","1.5×","2×"}; // 설정값과 버튼 순서를 일치시킨다.
-    static bool SpeedButton(Rect area,int index,bool selected) // 선택한 버튼만 금색 원화와 진한 숫자를 사용한다.
+    static bool ChoiceButton(Rect area,string text,bool selected,int size=18) // 배속과 등급 등 선택된 항목만 금색 원화와 체크로 강조한다.
     {
-        var face=area; // 그림의 움직임과 클릭 영역을 분리한다.
-        if(area.Contains(Event.current.mousePosition))face.y+=GUIUtility.hotControl!=0?1:-2; // 마우스를 올리면 살짝 떠오르고 누르면 내려간다.
+        var face=ButtonFace(area); // 기본 버튼과 같은 방식으로 입력에 반응한다.
         if(selected) // 색상 외에도 체크 표시로 현재 선택값을 알린다.
         {
             Art("Control/Selected",new Rect(face.x-1,face.y-3,face.width+2,face.height+6)); // 투명 여백을 보정해 파란 버튼과 같은 크기로 그린다.
             var saved=GUI.matrix; // 해상도별 확대 비율을 보존한다.
-            var joint=new Vector2(face.x+28,face.center.y+3); // 체크의 두 획이 만나는 점을 정한다.
+            float inset=face.width<100?17:Mathf.Max(28,face.width*.15f); // 짧은 등급과 긴 자동 환산 버튼의 여백을 따로 계산한다.
+            var joint=new Vector2(face.x+inset,face.center.y+3); // 체크를 글자 왼쪽에 놓는다.
             GUI.matrix=Diagonal(joint); // 두 획을 체크 모양으로 기울인다.
             Fill(new Rect(-7,-2,9,3),navy); // 왼쪽의 짧은 획을 그린다.
             Fill(new Rect(-1,-12,3,13),navy); // 오른쪽으로 올라가는 긴 획을 그린다.
             GUI.matrix=saved; // 숫자는 기울이지 않고 중앙에 맞춘다.
-            face.x+=7;Ink(face,speeds[index],18); // 밝은 금색 위에 짙은 배속 숫자를 놓는다.
+            face.x+=7;Ink(face,text,size); // 밝은 금색 위에 진한 글자를 놓는다.
         }
         else // 선택하지 않은 버튼은 기본 모양을 유지한다.
         {
-            Art("Blue",face);Label(face,speeds[index],18); // 파란 면에 흰색 배속을 표시한다.
+            Art("Blue",face);Label(face,text,size); // 파란 면에 흰색 글자를 표시한다.
         }
         return GUI.Button(area,"",GUIStyle.none); // 원래 영역 안에서 마우스를 놓았을 때만 선택한다.
     }
@@ -70,7 +70,7 @@ public sealed partial class Arena // 전투 시간과 입력을 동시에 정지
         for(int i=0;i<speeds.Length;i++) // 1배, 1.5배, 2배를 선택한다.
         {
             var area=new Rect(527+i*119,401,113,55); // 각 배속의 클릭 범위와 간격을 유지한다.
-            if(SpeedButton(area,i,i==draft.Speed))SelectSpeed(i); // 선택이 바뀌면 이전 버튼은 원래 색으로 돌아간다.
+            if(ChoiceButton(area,speeds[i],i==draft.Speed))SelectSpeed(i); // 선택이 바뀌면 이전 버튼은 원래 색으로 돌아간다.
         }
         Ink(new Rect(363,473,168,49),"언어",18); // 적용 예정 언어를 표시한다.
         if(Button(new Rect(530,469,348,56),draft.English?"English":"한국어",18))draft.English=!draft.English; // 한국어와 영어를 바꾼다.
