@@ -16,6 +16,12 @@ Windows 데모 0.1.0은 입학 실습 일곱 단계와 일반전 세 곳, 카이
 
 ## 플레이 방법
 
+| 키 | 기능 |
+|:---:|---|
+| <img src="Assets/StreamingAssets/Control/KeyDrag.png" width="56" alt="왼쪽 버튼 드래그"> | 파란 칸에 카드 배치 |
+| <img src="Assets/StreamingAssets/Control/KeyRight.png" width="56" alt="우클릭"> | 손패 한 장 버리기 · 턴당 1회 |
+| <img src="Assets/StreamingAssets/Control/KeyEnter.png" width="56" alt="Enter"> | 현재 배치 확정 후 자동 전투 진행 |
+
 손패에서 카드를 파란 칸으로 드래그합니다.
 
 배치한 아군을 클릭하면 취소하고, 손패를 우클릭하거나 마우스를 올리고 Delete를 누르면 턴에 한 번 버립니다.
@@ -129,6 +135,16 @@ EX에는 탄야와 웨이브 가디언을 포함한 추가 소환수와 강화�
 ![해류관 전용 카드 팩](Docs/Screenshots/TeamPack.png)
 
 ![인장으로 교환하는 진영 상품](Docs/Screenshots/SealShop.png)
+
+### 전장 오른쪽에 키 이미지와 조작 안내 배치
+
+무덤 더미 오른쪽에 마우스와 Enter 키 그림을 배치했습니다.
+
+턴에 한 번 카드를 버리면 우클릭 안내가 흐려집니다.
+
+합체를 예약하면 조작 안내와 턴 종료 버튼 사이에서 합체를 취소할 수 있습니다.
+
+![탄야 합체를 예약한 배치 화면](Docs/Screenshots/FusionReady.png)
 
 ## 게임 화면
 
@@ -559,7 +575,8 @@ Esc로 일시정지한 뒤 같은 경기 재시작 또는 로비 복귀를 고�
 | [58일차](https://github.com/siwoo440/Project-E/blob/fcbf4f09a35e9fb9e1574bc0b6cc10abade6c692/README.md) | 성운관 상대 편성과 자동 전투 화면 갱신 | 성운관 모의전 · 자동 전투 |
 | [59일차](https://github.com/siwoo440/Project-E/blob/8a30401e8b8fdcaa4e0b5cd13d41c0f7c3f93eb3/README.md) | 카드 테두리와 속성 아이콘 | EX 원화 도감 · N/R/SR/SSR 테두리 · 속성 검색 · 손패와 상점 |
 | [60일차](https://github.com/siwoo440/Project-E/blob/d52a465b258105c61a111628180e150544c905ec/README.md) | EX 소환수 5종 속성 확정과 번개 보석 추가 | 원화 도감 · 스파크 위스프 |
-| 61일차 | 재화와 보상 아이콘 및 카드 팩 5종 추가 | 로비 · 상점 · 도감 · 경기 상세와 정산 |
+| [61일차](https://github.com/siwoo440/Project-E/blob/98461cc0de7d6b2d2e9f7b31e5a152f1c7c48f1e/README.md) | 재화와 보상 아이콘 및 카드 팩 5종 추가 | 로비 · 상점 · 도감 · 경기 상세와 정산 |
+| 62일차 | 전장 오른쪽에 키 이미지와 조작 안내 배치 | 배치 · 손패 · 합체 예약 |
 
 ## Windows 데모 0.1.0 검증
 

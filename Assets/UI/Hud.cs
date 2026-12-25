@@ -9,6 +9,29 @@ public sealed partial class Arena // 게임 상태별로 안내를 전환한다.
         var area=new Rect(center-62,panel.y+7,124,36); // 이름표 안쪽의 세로 중앙에 한 줄을 배치한다.
         Ink(area,title,nameSize); // 양쪽 이름에 같은 글꼴과 중앙 정렬을 적용한다.
     }
+    static void KeyHint(float y,string key,string action,bool enabled) // 조작 그림과 기능 이름의 열을 고정한다.
+    {
+        var tint=GUI.color; // 앞서 설정한 화면색을 보존한다.
+        if(!enabled)GUI.color=new Color(tint.r,tint.g,tint.b,tint.a*.46f); // 이번 턴에 쓸 수 없는 조작을 흐리게 표시한다.
+        Art("Control/Key"+key,new Rect(1155,y,42,28),ScaleMode.ScaleToFit); // 누를 쪽이 금색인 마우스와 엔터 키를 표시한다.
+        Label(new Rect(1198,y-1,10,30),":",15); // 기호를 키와 설명 사이의 같은 위치에 놓는다.
+        Label(new Rect(1209,y-1,60,30),action,15); // 설명은 오른쪽 버튼 너비 안에서 읽을 수 있도록 한다.
+        GUI.color=tint; // 다음 행과 전투 버튼에는 원래 색상을 사용한다.
+    }
+    void BattleKeys() // 손패와 무덤 더미의 오른쪽 여백에 조작 안내를 배치한다.
+    {
+        bool en=prefs.English,held=game.Hand.Held.Count>0; // 언어와 손패에 따라 안내를 바꾼다.
+        RoundBand(new Rect(1149,477,126,111),new Color(.79f,.63f,.33f,.92f),10); // 턴 종료 버튼과 어울리는 얇은 금빛 테두리를 만든다.
+        RoundBand(new Rect(1150,478,124,109),new Color(.036f,.076f,.167f,.94f),9); // 배경 그림과 키 안내의 명암을 분리한다.
+        KeyHint(484,"Drag",en?"Place":"배치",held); // 왼쪽 버튼으로 카드를 끌어 배치한다.
+        KeyHint(518,"Right",en?"Discard":"버리기",held && !game.Hand.Discarded); // 턴에 한 번만 버릴 수 있다.
+        KeyHint(552,"Enter",en?"Confirm":"턴 확정",true); // 손패가 없어도 현재 배치를 확정할 수 있다.
+        if(game.Hand.Empty) // 뽑을 카드가 없을 때도 기존 알림을 유지한다.
+        {
+            RoundBand(new Rect(170,473,185,33),navy,7); // 뽑을 더미 위에만 안내한다.
+            Label(new Rect(170,473,185,33),"뽑을 카드가 없어요",14); // 안내문이 카드나 조작 키를 가리지 않는다.
+        }
+    }
     void Hud() // 경기 중 사용하는 상태 정보를 모아 그린다.
     {
         var allyPanel=new Rect(94,14,417,93); // 아군의 이름표와 상태창 위치를 정한다.
@@ -32,9 +55,6 @@ public sealed partial class Arena // 게임 상태별로 안내를 전환한다.
         Fill(new Rect(0,504,1280,216),new Color(.03f,.075f,.2f,.27f)); // 손패 주변의 배경 명도를 조절한다.
         HandPiles(); // 왼쪽 뽑을 더미와 오른쪽 무덤의 실제 장수를 표시한다.
         BattleTraits(); // 이전 편성 목록 자리에 네 가지 특징의 효과를 표시한다.
-        if(!game.Locked) // 배치할 수 있을 때만 조작법을 안내한다.
-        {
-            Art("Control/Tab",new Rect(386,470,507,40));Label(new Rect(394,470,469,40),game.Hand.Empty?"뽑을 카드가 없어요":"드래그 배치   ·   우클릭 버리기   ·   Enter 확정",14); // 키보드와 마우스 조작을 함께 설명한다.
-        }
+        if(!game.Locked)BattleKeys(); // 배치 단계에서만 조작 안내를 표시한다.
     }
 }

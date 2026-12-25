@@ -154,6 +154,9 @@ public sealed partial class Arena // 실제 게임 창의 프레임 버퍼만 �
         foreach(string item in new[]{"Gold","GoldBag","Seal","Achievement","RewardCard","PackStandard","PackPassion","PackNebula","PackTide","PackLegacy"}) // 모든 보상과 상품을 실행 환경에서 읽는다.
             if(ArtTexture("Icon/"+item)==null)throw new System.InvalidOperationException("보상 이미지 누락 "+item); // 잘못된 리소스 경로는 검수에서 바로 보고한다.
         Debug.Log("Rewards OK 10 icons"); // 개별 게임 창의 검수 로그를 확인한다.
+        foreach(string keyName in new[]{"Drag","Right","Enter"}) // 키캡 세 개가 빌드에 포함됐는지 확인한다.
+            if(ArtTexture("Control/Key"+keyName)==null)throw new System.InvalidOperationException("조작 키 누락 "+keyName); // 아이콘이 없는 상태를 검수 실패로 처리한다.
+        Debug.Log("Controls OK 3 keys"); // 양쪽 언어의 캡처 기록에 남긴다.
         Debug.Log("Capture "+SystemInfo.graphicsDeviceName+" "+Screen.width+" x "+Screen.height); // 검수한 장치와 해상도를 기록한다.
         string dir=Path.Combine(Application.dataPath,"..","Captures");Directory.CreateDirectory(dir); // 게임 내부에 별도 캡처 폴더를 만든다.
         foreach(string key in args[index+1].Split(',')) // 변경된 장면만 요청 순서대로 저장한다.
@@ -169,12 +172,14 @@ public sealed partial class Arena // 실제 게임 창의 프레임 버퍼만 �
                 selectedStage=key=="Nebula"?3:2; // 열정관 실습전과 성운관 모의전의 실제 이름을 불러온다.
                 screen="Battle";Begin(); // 해당 경기의 기본 배치 상태를 촬영한다.
             }
-            if(key=="Fusion") // 정상 20장 덱의 순서만 바꾸어 합체 상황을 준비한다.
+            if(key=="Fusion" || key=="FusionReady") // 정상 20장 덱의 순서만 바꾸어 합체 상황을 준비한다.
             {
                 screen="Battle";Begin();var hand=game.Hand; // 초반 고정 손패를 받는다.
                 var tanya=Card.Get("EX-01");int other=hand.DrawPile.IndexOf(tanya); // 나머지 탄야를 찾는다.
                 hand.DrawPile[other]=hand.Held[0];hand.Held[0]=tanya; // 손패 크기와 총 수량을 보존한다.
-                game.Place(0,16);game.Place(0,15);game.Fuse=true;game.Confirm();cutUntil=Time.time+3; // 배치 비용을 실제 차감하여 합체한다.
+                game.Place(0,16);game.Place(0,15);game.Fuse=true; // 합체 신청과 조작 안내를 한 화면에서 확인한다.
+                if(!game.CanFuse)throw new System.InvalidOperationException("인접 탄야 합체 조건 불일치"); // 검수용 카드가 정상적으로 배치돼야 한다.
+                if(key=="Fusion"){game.Confirm();cutUntil=Time.time+3;} // 확정 전과 후를 분리한다.
             }
             if(key=="Auto"){screen="Battle";Begin();game.Place(2,9);game.Place(2,15);game.Confirm();game.Fight.Act();due=Time.time+1.2f;} // 첫 이동 후 자동 전투의 방향을 확인한다.
             if(key=="Exchange"){selectedStage=2;screen="Battle";game=Match.Create(profile,2,true,3636);picks.Clear();picks.Add(2);} // 첫 일반전의 교환 선택을 나타낸다.
