@@ -46,6 +46,14 @@ Esc로 일시정지한 뒤 같은 경기 재시작 또는 로비 복귀를 고�
 
 ![전장 상세](Docs/Screenshots/UnitTip.png)
 
+### 아군과 적군 체력 게이지 및 피해·회복 표시
+
+파란 막대는 아군, 붉은 막대는 적군의 남은 체력입니다. 피격과 회복 수치는 해당 행동에서 실제로 바뀐 체력만 표시합니다.
+
+![피해 표시](Docs/Screenshots/Health.png)
+
+![회복과 반격](Docs/Screenshots/Healing.png)
+
 ## 게임 화면
 
 Unity의 Battle 장면에서 게임 상태에 따라 아래 화면으로 전환합니다.
@@ -223,7 +231,8 @@ Unity의 Battle 장면에서 게임 상태에 따라 아래 화면으로 전환�
 | [35일차](https://github.com/siwoo440/Project-E/blob/2247fd595a98898931f06393cc5bb2a676630566/README.md) | 교란 후 배치 취소와 방향 표시 | 교란된 아군 |
 | [36일차](https://github.com/siwoo440/Project-E/blob/d6ee16eb5dc29ed31fef4e3e1841056c7b4aaf0f/README.md) | 일반전 첫 손패와 재도전 섞기 | 첫 손패 교환 |
 | [37일차](https://github.com/siwoo440/Project-E/blob/cdc53898ad176052f086414b4e42833389a46b2b/README.md) | 경기 재시작과 무보상 포기 | 일시정지와 설정 · 재시작 확인 · 경기 포기 확인 |
-| 38일차 | 소환수 능력과 손패 상세 보기 | 손패 상세 · 전장 상세 |
+| [38일차](https://github.com/siwoo440/Project-E/blob/f5fce4a5cd5399a54dd60dc690de28346aa85691/README.md) | 소환수 능력과 손패 상세 보기 | 손패 상세 · 전장 상세 |
+| 39일차 | 아군과 적군 체력 게이지 및 피해·회복 표시 | 피해 표시 · 회복과 반격 · 첫 손패 · 배치 · 자동 전투 · 카이 각성 · 보스 승리 · 경기 결과 · 열정관 실습전 · 탄야 합체 · 교란 예고 · 일시정지와 설정 · 경기 포기 · 재시작 · 손패 상세 · 전장 상세 · 영어 전투 |
 
 ## Windows 데모 0.1.0 검증
 

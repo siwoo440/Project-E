@@ -42,6 +42,7 @@ public sealed partial class Arena // 카드를 선택하고 전장으로 이동�
         if(!game.Locked && drag<0)foreach(var unit in view)DrawDisplacement(unit); // 교란으로 이동한 아군의 출발지를 표시한다.
         foreach(var u in view) Piece(u); // 실제 또는 가상 배치의 유닛과 수치를 표시한다.
         if(drag>=0 && drag<held.Count && ghost==null)Creature(held[drag],false,new Rect(evt.mousePosition.x-38,evt.mousePosition.y-36,76,72)); // 배치 범위 밖에서도 선택한 대상을 따라 그린다.
+        HealthNumbers(); // 정산과 합체 안내가 나오기 전에 소환수의 체력 변화를 표시한다.
         TurnAction(); // 편성 상태와 진행 버튼을 표시한다.
         InspectBattle(view); // 배치 전 스킬과 능력치를 확인할 수 있다.
     }

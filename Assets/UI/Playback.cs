@@ -7,7 +7,7 @@ public sealed partial class Arena // 자동 행동을 시간 순서대로 재생
         Soundtrack();if(draft!=null)return; // 멈춘 동안에는 전투 판정을 중단한다.
         Time.timeScale=screen=="Battle"?prefs.Rate:1f; // 시간에 따라 동작과 애니메이션이 함께 빨라진다.
         if(screen!="Battle" || Time.time<cutUntil || game==null || !game.Locked || Time.time<due || game.Fight.Ended) return; // 대기 중에는 진행하지 않는다.
-        game.Fight.Act();if(game.Fight.Victim!=null)Cue("05");if(game.Fight.Ended)Cue("09"); due=Time.time+.42f; // 움직임과 타격을 구분할 간격을 둔다.
+        ResolveBeat();if(game.Fight.Victim!=null)Cue("05");if(game.Fight.Ended)Cue("09"); due=Time.time+.42f; // 움직임과 타격을 구분할 간격을 둔다.
     }
     void TurnAction() // 준비와 결과 확인 입력을 받는다.
     {
@@ -28,7 +28,7 @@ public sealed partial class Arena // 자동 행동을 시간 순서대로 재생
         }
         else if(game.Fight.Ended) // 결과를 정산한다.
         {
-            game.Settle(); // 같은 결과를 여러 번 그려도 중복 적용하지 않는다.
+            if(!game.Scored)ResolveBeat(true); // 최종 효과와 정산 직후의 체력 변화도 한 번만 표시한다.
             string msg=game.Finished?(game.Result>0?"승리":game.Result<0?"패배":"무승부"):"턴 결과  "+(game.Delta>0?"상대":"아군")+" HP -"+Mathf.Abs(game.Delta); // 중간 턴과 최종 결과를 구분한다.
             if(game.Finished && !game.Saved && (saveError=="" || Button(r,saveError,14))) Record(); // 실패 시 직접 다시 저장한다.
             Art("Control/Tab",new Rect(310,459,660,48)); // 결과가 배경 위에서도 선명하게 보이도록 한다.

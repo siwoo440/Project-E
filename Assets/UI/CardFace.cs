@@ -64,6 +64,7 @@ public sealed partial class Arena // 같은 수치와 아이콘을 여러 화면
         var c=GUI.color;if(fight!=null && fight.Victim==u && phase<.45f)GUI.color=new Color(1,.57f,.44f); // 피해 대상을 짧게 강조한다.
         Creature(u.Card,u.Enemy,new Rect(at.x+21,at.y-8,103,72));GUI.color=c; // 원화 비율을 유지해 칸 중앙에 그린다.
         if(Event.current.type!=EventType.Repaint)return; // 입력 처리 중에는 읽기 전용 수치를 다시 그리지 않는다.
+        HealthBar(u,at); // 공격력과 체력 수치 위에 진영색 체력 막대를 그린다.
         float left=at.center.x-(statSpacing+32f)*.5f; // 한 쌍의 기본 폭 32픽셀을 포함해 두 능력치를 유닛 아래 중앙에 둔다.
         UnitStat(left,at.y+61,"Icon/Attack",u.Attack); // 검 오른쪽에 현재 공격력을 표시한다.
         UnitStat(left+statSpacing,at.y+61,"Icon/HP",u.Hp); // 하트 오른쪽에 남은 체력을 표시한다.
