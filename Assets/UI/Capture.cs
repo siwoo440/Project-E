@@ -159,6 +159,13 @@ public sealed partial class Arena // 실제 게임 창의 프레임 버퍼만 �
         foreach(string keyName in new[]{"Drag","Right","Enter"}) // 키캡 세 개가 빌드에 포함됐는지 확인한다.
             if(ArtTexture("Control/Key"+keyName)==null)throw new System.InvalidOperationException("조작 키 누락 "+keyName); // 아이콘이 없는 상태를 검수 실패로 처리한다.
         Debug.Log("Controls OK 3 keys"); // 양쪽 언어의 캡처 기록에 남긴다.
+        for(int i=0;i<campusIcons.Length;i++) // 메뉴의 그림과 입력 영역을 함께 검증한다.
+        {
+            var area=CampusSlot(i); // 실제 버튼의 영역을 가져온다.
+            if(ArtTexture("Icon/Menu"+campusIcons[i])==null || area.x<66 || area.xMax>562 || area.y<263 || area.yMax>650)throw new System.Exception("로비 버튼 배치 또는 그림 오류 "+i); // 패널 안에서만 입력을 받는다.
+            for(int j=0;j<i;j++)if(area.Overlaps(CampusSlot(j)))throw new System.Exception("로비 버튼 중첩"); // 이웃 버튼을 가리지 않아야 한다.
+        }
+        Debug.Log("Campus buttons OK 6 icons"); // 메뉴 검증 성공을 기록한다.
         Debug.Log("Capture "+SystemInfo.graphicsDeviceName+" "+Screen.width+" x "+Screen.height); // 검수한 장치와 해상도를 기록한다.
         string dir=Path.Combine(Application.dataPath,"..","Captures");Directory.CreateDirectory(dir); // 게임 내부에 별도 캡처 폴더를 만든다.
         foreach(string key in args[index+1].Split(',')) // 변경된 장면만 요청 순서대로 저장한다.

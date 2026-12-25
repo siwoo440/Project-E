@@ -21,9 +21,10 @@ public sealed partial class Arena // 상대에 맞는 스탠딩 상단과 대사
     }
     void AcademyCapture(string key) // 별도 검수 프로필에서만 로비와 상대 모습을 재현한다.
     {
-        if(key=="Lobby" || key=="LobbyStart" || key=="LobbyTrack" || key=="LobbyTrackEN") // 처음 들어온 로비와 수료 후 중간 진행을 구분한다.
+        if(key=="Lobby" || key=="LobbyStart" || key=="LobbyEdit" || key=="LobbyEditEN" || key=="LobbyTrack" || key=="LobbyTrackEN") // 처음 들어온 로비와 수료 후 중간 진행을 구분한다.
         {
-            screen="Lobby";profile=new Profile();prefs.English=key=="LobbyTrackEN"; // 실제 저장 파일을 열거나 변경하지 않는다.
+            screen="Lobby";profile=new Profile();prefs.English=key.EndsWith("EN",System.StringComparison.Ordinal); // 실제 저장 파일을 열거나 변경하지 않는다.
+            if(key=="LobbyEdit" || key=="LobbyEditEN")profile.Change(Card.Get("N-09"),-1); // 덱 미완성 상태의 아이콘과 안내를 확인한다.
             if(key=="LobbyTrack" || key=="LobbyTrackEN") // 조건에 맞는 실습과 이전 경기 보상을 같은 순서로 받는다.
             {
                 var lesson=new School(); // 실제 실습으로 기초 학습과 수료가 각각 기록되게 한다.

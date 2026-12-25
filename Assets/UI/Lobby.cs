@@ -54,12 +54,55 @@ public sealed partial class Arena // 타이틀과 아카데미 로비를 연결�
         }
         else // 아카데미의 기능을 고른다.
         {
-            if(Button(new Rect(105,276,420,80),profile.ValidDeck?"경기 선택":"미완성 덱 편집"))screen=profile.ValidDeck?"Stages":"Deck"; // 덱 조건을 먼저 확인한다.
-            if(Button(new Rect(105,366,420,80),"덱 편성"))screen="Deck"; // 덱 편집을 연다.
-            if(Button(new Rect(105,456,205,80),"소환수 도감",18))screen="Collection"; // 도감으로 이동한다.
-            if(Button(new Rect(320,456,205,80),prefs.English?"Shop":"상점",18))OpenShop(); // 로비에서 상점 진열대를 연다.
-            if(Button(new Rect(105,546,205,80),profile.TutorialDone?"실습 복습":"실습 안내",18))Enroll(); // 학습 상태에 따라 다시 볼 수 있다.
-            if(Button(new Rect(320,546,205,80),"시작 화면",18))screen="Start"; // 타이틀로 돌아간다.
+            bool ready=profile.ValidDeck; // 경기 진입과 덱 보완 중 표시할 기능을 정한다.
+            if(CampusButton(0,ready?"경기 선택":"미완성 덱 편집",ready?0:1))screen=ready?"Stages":"Deck"; // 덱이 미완성이면 카드 그림으로 편집을 안내한다.
+            if(CampusButton(1,"덱 편성"))screen="Deck"; // 덱 편집을 연다.
+            if(CampusButton(2,"소환수 도감"))screen="Collection"; // 소환수를 살펴본다.
+            if(CampusButton(3,prefs.English?"Shop":"상점"))OpenShop(); // 상점 진열대를 연다.
+            if(CampusButton(4,profile.TutorialDone?"실습 복습":"실습 안내"))Enroll(); // 수료한 사용자는 다시 실습한다.
+            if(CampusButton(5,"시작 화면"))screen="Start"; // 타이틀로 돌아간다.
         }
+    }
+    static readonly string[] campusIcons={"Duel","Deck","Album","Shop","Lesson","Home"}; // 로비의 그림을 기능 순서대로 둔다.
+    static Rect CampusSlot(int index) // 메뉴 그룹에 공통 여백을 적용한다.
+    {
+        if(index==0)return new Rect(87,268,456,93); // 경기 선택을 가장 크게 표시한다.
+        if(index==1)return new Rect(87,364,456,84); // 덱 편성에 두 번째 줄을 할당한다.
+        return new Rect(94+(index%2)*228,468+(index-2)/2*88,214,74); // 나머지는 두 열에 맞춘다.
+    }
+    static void CampusDivider(float x,float y,float h,Color color) // 양 끝에 작은 마름모가 달린 세로 구분선을 그린다.
+    {
+        Fill(new Rect(x-.5f,y-h,1,2*h),color); // 그림과 문구 사이를 가른다.
+        var old=GUI.matrix; // 회전 전 화면 배율을 보관한다.
+        for(int i=-1;i<=1;i+=2) // 구분선 양 끝에 같은 장식을 단다.
+        {
+            GUI.matrix=Diagonal(new Vector2(x,y+i*h)); // 중심을 유지하며 사각형을 돌린다.
+            Fill(new Rect(-2,-2,4,4),color);GUI.matrix=old; // 다음 요소에서 회전이 누적되지 않게 한다.
+        }
+    }
+    bool CampusButton(int index,string title,int icon=-1) // 기능별 그림과 글자를 한 묶음으로 배치한다.
+    {
+        var slot=CampusSlot(index);var face=ButtonFace(slot); // 그림과 배경을 함께 움직인다.
+        bool wide=index<2,over=GUI.enabled && slot.Contains(Event.current.mousePosition); // 크기와 선택 상태를 구한다.
+        float y=face.center.y; // 문구와 장식의 세로축을 맞춘다.
+        if(wide || over)Art(over?"Control/Selected":"Blue",face); // 마우스를 올리면 금색으로 바꾼다.
+        else // 보조 메뉴에는 양피지와 금테를 적용한다.
+        {
+            RoundBand(new Rect(face.x,face.y+3,face.width,face.height),new Color(.29f,.15f,.07f,.28f),12); // 그림자로 버튼 두께를 표현한다.
+            RoundBand(face,new Color(.49f,.28f,.12f),12); // 갈색 바깥 테를 두른다.
+            RoundBand(new Rect(face.x+1.5f,face.y+1.5f,face.width-3,face.height-3),new Color(1,.83f,.48f),11); // 안쪽에 금테를 더한다.
+            Art("Control/ListRow",new Rect(face.x+1,face.y+1,face.width-2,face.height-2)); // 실습 업적과 같은 바탕을 쓴다.
+        }
+        float size=wide?(index==0?67:59):51; // 버튼 높이에 맞게 그림을 축소한다.
+        float center=face.x+(wide?88:42); // 각 열의 아이콘 중심을 고정한다.
+        Art("Icon/Menu"+campusIcons[icon<0?index:icon],new Rect(center-size/2,y-size/2,size,size),ScaleMode.ScaleToFit); // 원본 비율을 유지한다.
+        bool dark=wide && !over; // 파란 바탕 위에서는 흰 글자를 사용한다.
+        CampusDivider(face.x+(wide?143:80),y,wide?19:14,dark?new Color(1,.83f,.48f,.82f):new Color(.70f,.45f,.18f,.8f)); // 아이콘 구획을 표시한다.
+        var text=new Rect(face.x+(wide?151:84),face.y,wide?232:117,face.height); // 긴 이름도 그림과 겹치지 않게 한다.
+        int font=index==0?26:wide?23:18; // 경기 선택을 가장 크게 강조한다.
+        if(dark)Label(text,title,font);else Ink(text,title,font); // 배경과 명암 차이를 유지한다.
+        bool clicked=GUI.Button(slot,"",GUIStyle.none); // 그림과 문구를 포함한 전체를 누르게 한다.
+        if(clicked)Cue("01"); // 활성화될 때 한 번만 효과음을 낸다.
+        return clicked; // 해당 메뉴의 이동 처리에 전달한다.
     }
 }
