@@ -90,6 +90,18 @@ Esc로 일시정지한 뒤 같은 경기 재시작 또는 로비 복귀를 고�
 
 ![조건 미달](Docs/Screenshots/SynergyOff.png)
 
+### 직접 조작하는 소환 실습
+
+첫 턴에는 플레임폭스와 아쿠아슬라임 두 기를 드래그하고 턴을 종료합니다. 두 번째 턴에는 탄야로 적을 밀어냅니다. 이후 마나 초과와 클릭 취소를 연습하고, 성운관 카드 4장을 편성합니다.
+
+![첫 배치](Docs/Screenshots/Lesson1.png)
+
+![두 번째 소환](Docs/Screenshots/LearnPair.png)
+
+![배치 취소 실습](Docs/Screenshots/LearnRefund.png)
+
+![시너지 실습](Docs/Screenshots/LearnSynergy.png)
+
 ## 게임 화면
 
 Unity의 Battle 장면에서 게임 상태에 따라 아래 화면으로 전환합니다.
@@ -272,7 +284,8 @@ Unity의 Battle 장면에서 게임 상태에 따라 아래 화면으로 전환�
 | [40일차](https://github.com/siwoo440/Project-E/blob/86cf1bd9d39ceab8fbb9b00395020f833b121d35/README.md) | 전투 기록과 스킬 상태 아이콘 | 스킬과 전투 기록 · 영어 스킬 기록 · 피해 표시 · 회복과 반격 · 첫 손패 · 배치 · 자동 전투 · 카이 각성 · 보스 승리 · 경기 결과 · 열정관 실습전 · 탄야 합체 · 교란 예고 · 손패 상세 · 전장 상세 · 영어 전투 |
 | [41일차](https://github.com/siwoo440/Project-E/blob/e73145b40612911c687a041048baf72e6bebf426/README.md) | 첫 행동 이동 경로와 공격 대상 예고 | 이동 예상 경로 · 공격 대상 · 배치 예상 · 스킬과 전투 기록 · 영어 스킬 기록 · 회복과 반격 |
 | [42일차](https://github.com/siwoo440/Project-E/blob/b7547acfe1c5a2fdb990b6d4b12b3fdeffdc7106/README.md) | 덱 세 칸 저장과 카드 상세 편집 | 덱 편성 · 두 번째 덱 초안 · 도감 상세 · 영어 덱 편성 |
-| 43일차 | 진영별 시너지 조건과 활성 효과 | 진영별 효과 · 조건 미달 · 덱 편성 · undefined · undefined · 이동 예상 경로 · 공격 대상 · 전장 상세 |
+| [43일차](https://github.com/siwoo440/Project-E/blob/9eed661b94275fc06ae47e95af28a25259aaee11/README.md) | 진영별 시너지 조건과 활성 효과 | 진영별 효과 · 조건 미달 · 덱 편성 · undefined · undefined · 이동 예상 경로 · 공격 대상 · 전장 상세 |
+| 44일차 | 직접 조작하는 소환 실습 | 첫 배치 · 두 번째 소환 · 밀어내기 · 배치 취소 실습 · 시너지 실습 |
 
 ## Windows 데모 0.1.0 검증
 

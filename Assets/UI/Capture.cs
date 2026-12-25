@@ -53,7 +53,7 @@ public sealed partial class Arena // 실제 게임 창의 프레임 버퍼만 �
     }
     void LessonFrame(int target) // 세부 단계에 도달하는 실제 연습 동작을 재현한다.
     {
-        Enroll(); // 실습마다 별도의 연습 경기로 초기화한다.
+        Enroll(false); // 전체 단계를 자동 재현할 때도 실습과 같은 판정을 사용한다.
         for(int i=0;i<target;i++) // 앞선 안내 순서를 그대로 따른다.
         {
             if(!school.Accept(i,profile))throw new System.InvalidOperationException("실습 재현 오류 "+i); // 허용되지 않는 건너뛰기를 실패 처리한다.
@@ -150,6 +150,7 @@ public sealed partial class Arena // 실제 게임 창의 프레임 버퍼만 �
             if(key=="BookDetail"){screen="Collection";opened=Card.Get("EX-01");} // 도감의 탄야 상세와 합체 설명을 확인한다.
             if(key=="DeckSlot"){screen="Deck";profile.SwitchDeck(1);profile.Change(Card.Get("N-09"),-1);focused=Card.Get("N-09");} // 19장 초안의 추가 버튼과 다른 슬롯을 확인한다.
             if(key=="Synergy" || key=="SynergyOff" || key=="SynergyEN"){screen="Deck";prefs.English=key=="SynergyEN";synergyTab=key=="SynergyOff"?3:1;} // 활성화된 성운관과 미달인 유산관을 구분한다.
+            if(key=="LearnPair" || key=="LearnRefund" || key=="LearnSynergy" || key=="LearnEnd")CheckLessonCase(key); // 직접 조작이 필요한 세부 단계를 검증한다.
             if(key=="Battle"){Begin();game.Place(2,9);game.Place(2,15);} // 실제 배치 규칙으로 두 기를 놓는다.
             yield return null;yield return null;yield return new WaitForEndOfFrame(); // 글꼴과 사용자 인터페이스가 그려지길 기다린다.
             yield return new WaitForSecondsRealtime(.4f);yield return new WaitForEndOfFrame(); // 그래픽 장치가 초기화될 때까지 기다린다.
