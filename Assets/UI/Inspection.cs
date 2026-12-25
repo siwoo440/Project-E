@@ -1,0 +1,31 @@
+using UnityEngine; // 현재 손패와 전장에 같은 상세 정보를 표시한다.
+public sealed partial class Arena // 카드를 고르기 전에 능력과 배치 조건을 설명한다.
+{
+    string inspectKey="";float inspectAt;int inspectTest; // 포인터가 같은 대상에 머무른 시간을 확인한다.
+    void InspectBattle(System.Collections.Generic.List<Unit> view) // 패널이 카드를 가리지 않도록 포인터 반대편에 배치한다.
+    {
+        if(draft!=null || drag>=0 || game.Locked){inspectKey="";return;} // 조작과 전투 재생 중에는 안내창을 닫는다.
+        Vector2 mouse=Event.current.mousePosition;Card c=null;Unit unit=null;string id=""; // 현재 가리키는 카드를 찾는다.
+        for(int i=0;i<game.Hand.Held.Count;i++) // 손패 수에 맞춘 실제 좌표를 사용한다.
+        {
+            if(CardSlot(i,game.Hand.Held.Count).Contains(mouse) || inspectTest==i+1){c=game.Hand.Held[i];id="hand"+i+c.Art;break;} // 왼쪽부터 차례로 찾는다.
+        }
+        foreach(var u in view)if(Tile(u.Cell).Contains(mouse) || inspectTest<0 && !u.Enemy){unit=u;c=u.Card;id="unit"+u.Cell+c.Art;break;} // 미리보기에서 이동한 위치를 사용한다.
+        if(inspectKey!=id){inspectKey=id;inspectAt=Time.unscaledTime;} // 다른 대상에 들어가면 대기 시간을 갱신한다.
+        if(c==null || inspectTest==0 && Time.unscaledTime-inspectAt<.23f)return; // 빠르게 지나가는 카드에는 표시하지 않는다.
+        bool right=inspectTest!=0 || mouse.x<640; // 확인하려는 대상이 패널에 가리지 않도록 한다.
+        float x=right?811:21;bool en=prefs.English; // 한글과 영어로 동일한 구도를 사용한다.
+        Art("Frame/Lesson",new Rect(x,104,448,392)); // 밝은 바탕 위에 카드 상세를 그린다.
+        Label(new Rect(x+62,119,324,50),c.Name,22); // 상단에 긴 이름이 들어갈 여백을 둔다.
+        Art("Units/"+c.Art,new Rect(x+29,181,136,103),ScaleMode.ScaleToFit); // 원화의 비율을 보존한다.
+        Ink(new Rect(x+158,175,252,44),c.Faction+"   ·   "+CardInfo.Element(c,en)+"   ·   "+c.Rarity,17); // 속성과 진영을 구분한다.
+        int atk=unit?.Attack??c.Attack,hp=unit?.Hp??c.Hp,max=unit?.MaxHp??c.Hp; // 전장 강화와 남은 체력을 읽는다.
+        Ink(new Rect(x+160,219,252,34),"MP  "+c.Cost+"     ATK  "+atk+"     HP  "+hp+"/"+max,17); // 실제 능력치와 최대 체력을 표시한다.
+        Ink(new Rect(x+149,251,274,31),(en?"Base":"기본")+"   ATK "+c.Attack+"     HP "+c.Hp,15); // 강화가 반영되기 전의 수치와 비교한다.
+        Fill(new Rect(x+39,292,370,2),new Color(.74f,.55f,.27f,.62f)); // 효과와 능력치를 구분한다.
+        Ink(new Rect(x+27,300,394,74),CardInfo.Skill(c,en),16); // 이 카드의 실제 스킬을 표시한다.
+        Ink(new Rect(x+30,372,388,37),en?"Range 1    ·    Move 1":"사거리 1칸     ·     이동 거리 1칸",16); // 기본 공격 사거리와 이동 거리를 알린다.
+        string tip=unit==null?(game.Mp<c.Cost?(en?"Not enough MP":"마나 부족"):(en?"Drag to an empty blue tile":"파란 빈칸에 드래그")):unit.Enemy?(en?"Enemy plan":"상대의 예정 배치"):(en?"Click to cancel":"클릭하면 배치 취소"); // 지금 할 수 있는 조작을 구분한다.
+        Art("Control/ListRow",new Rect(x+49,412,350,43));Ink(new Rect(x+50,412,348,43),tip,16); // 하단에 조작 안내를 붙인다.
+    }
+}

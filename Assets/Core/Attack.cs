@@ -16,12 +16,17 @@ public sealed partial class Combat // 행동을 한 번에 하나씩 수행한�
         if(Units.Contains(actor)) // 이미 사망한 유닛은 행동하지 않는다.
         {
             if(actor.Card.Art=="N-09") actor.Heal(1); // 그로우래빗의 회복을 적용한다.
+            if(actor.Card.Art=="N-03" && !actor.Used) // 첫 행동 직전에 빈틈을 메우도록 인접 아군과 교대한다.
+            {
+                actor.Used=true;var partner=Units.FirstOrDefault(u=>u.Enemy==actor.Enemy && Board.Distance(u.Cell,actor.Cell)==1); // 발동은 한 번만 허용한다.
+                if(partner!=null){int cell=partner.Cell;partner.Cell=actor.Cell;actor.Cell=cell;changed=true;} // 점유 칸을 두 기가 함께 교체한다.
+            }
             var target=Target(actor); // 행동 직전 공격 대상을 다시 찾는다.
             if(target==null) changed|=Step(actor); // 공격할 대상이 없으면 이동한다.
             else // 공격 대상을 찾았다면 한 번만 타격한다.
             {
                 Victim=target;int before=target.Hp; // 피해가 들어가기 전 수치를 기억한다.
-                int extra=actor.Card.Art=="N-02" && !actor.Used?1:0; actor.Used=true; // 불꽃 장난은 한 턴에 한 번만 사용한다.
+                int extra=actor.Used?0:actor.Card.Art=="R-01"?2:actor.Card.Art=="N-02"?1:0; actor.Used=true; // 불꽃 장난은 한 턴에 한 번만 사용한다.
                 if(!target.Evade || random.Next(10)!=0) Hit(target,System.Math.Max(0,actor.Attack-(actor.Pierce?0:target.Defense))+extra);Loss=before-target.Hp; // 방어 관통과 회피를 적용한다.
             }
         }

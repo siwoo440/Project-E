@@ -38,6 +38,14 @@ Esc로 일시정지한 뒤 같은 경기 재시작 또는 로비 복귀를 고�
 
 ![경기 포기 확인](Docs/Screenshots/PauseLeave.png)
 
+### 소환수 능력과 손패 상세 보기
+
+배치 단계에서 손패나 전장 유닛에 잠시 마우스를 올리면 효과와 기본·현재 능력치를 비교할 수 있습니다. 마나가 부족한 손패는 그림이 어두워지고 비용이 붉게 바뀝니다.
+
+![손패 상세](Docs/Screenshots/CardTip.png)
+
+![전장 상세](Docs/Screenshots/UnitTip.png)
+
 ## 게임 화면
 
 Unity의 Battle 장면에서 게임 상태에 따라 아래 화면으로 전환합니다.
@@ -214,7 +222,8 @@ Unity의 Battle 장면에서 게임 상태에 따라 아래 화면으로 전환�
 | [34일차](https://github.com/siwoo440/Project-E/blob/f87261a81250efcb93e3d6df1d1c5cbde0623de0/README.md) | 시작 화면과 로비·경기 선택 패널 개선, 덱 검색과 등급 필터 정리, 검색 조건 초기화 추가, 도감 카드명과 수량 정렬 | 시작 화면 · 아카데미 로비 · 덱 편성 · 소환수 도감 · 경기 선택 · 1막 완료와 이어하기 |
 | [35일차](https://github.com/siwoo440/Project-E/blob/2247fd595a98898931f06393cc5bb2a676630566/README.md) | 교란 후 배치 취소와 방향 표시 | 교란된 아군 |
 | [36일차](https://github.com/siwoo440/Project-E/blob/d6ee16eb5dc29ed31fef4e3e1841056c7b4aaf0f/README.md) | 일반전 첫 손패와 재도전 섞기 | 첫 손패 교환 |
-| 37일차 | 경기 재시작과 무보상 포기 | 일시정지와 설정 · 재시작 확인 · 경기 포기 확인 |
+| [37일차](https://github.com/siwoo440/Project-E/blob/cdc53898ad176052f086414b4e42833389a46b2b/README.md) | 경기 재시작과 무보상 포기 | 일시정지와 설정 · 재시작 확인 · 경기 포기 확인 |
+| 38일차 | 소환수 능력과 손패 상세 보기 | 손패 상세 · 전장 상세 |
 
 ## Windows 데모 0.1.0 검증
 
