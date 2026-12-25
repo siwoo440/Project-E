@@ -84,7 +84,7 @@ public sealed partial class Arena // 실제 게임 창의 프레임 버퍼만 �
     }
     void CaptureScreenState(string key) // 한 장면의 검색 조건과 설정이 다른 촬영에 섞이지 않게 한다.
     {
-        saveSlot=0;slotPicker=false; // 촬영마다 처음 슬롯을 가리키고 선택 패널을 닫는다.
+        traitProbe=-1;saveSlot=0;slotPicker=false; // 촬영마다 처음 슬롯을 가리키고 선택 패널을 닫는다.
         profile=new Profile{Unlocked=4};selectedStage=1; // 실사용 저장을 열지 않고 새 검수 프로필을 만든다.
         draft=null;prefs=new Options();Time.timeScale=1;screen=key; // 배속과 언어를 기본값으로 되돌린다.
         videoOpen=videoPicked=false; // 화면 설정을 촬영한 뒤 다른 검수 화면으로 상태를 넘기지 않는다.
@@ -93,7 +93,7 @@ public sealed partial class Arena // 실제 게임 창의 프레임 버퍼만 �
         inspectTest=0; // 카드 안내 검수 상태를 장면마다 비운다.
         synergyTab=-1;opened=focused=lastCard=null;deckPage=bookPage=listPage=lastFilter=0;lastQuery=""; // 검수 중 다른 카드의 선택과 화면 번호를 초기화한다.
         filter=0;query="";saveError="";replace=false;exitPrompt=false; // 검색·등급·확인 창을 초기화한다.
-        game=null;page=0;drag=-1;picks.Clear(); // 이전 경기와 교환 선택을 비운다.
+        game=null;drag=-1;picks.Clear(); // 이전 경기와 교환 선택을 비운다.
         if(key=="ExitPrompt"){screen="Start";exitPrompt=true;return;} // 종료는 실행하지 않고 확인 창만 띄운다.
         bool deckTest=key=="DeckN" || key=="DeckR" || key=="DeckSR" || key=="DeckSSR" || key=="DeckEmpty" || key=="DeckFull" || key=="DeckEN"; // 기본 덱 촬영과 경계 조건을 분리한다.
         if(!deckTest && key!="CollectionEN")return; // 기본 타이틀·로비·경기 선택·덱·도감은 원래 상태를 보존한다.
@@ -165,7 +165,7 @@ public sealed partial class Arena // 실제 게임 창의 프레임 버퍼만 �
             if(key=="StepHint" || key=="AttackHint" || key=="DragHint")PathReview(key); // 이동과 공격, 배치 전 경로를 각각 확인한다.
             if(key=="BookDetail"){screen="Collection";opened=Card.Get("EX-01");} // 도감의 탄야 상세와 합체 설명을 확인한다.
             if(key=="DeckSlot"){screen="Deck";profile.SwitchDeck(1);profile.Change(Card.Get("N-09"),-1);focused=Card.Get("N-09");} // 19장 초안의 추가 버튼과 다른 슬롯을 확인한다.
-            if(key=="Synergy" || key=="SynergyOff" || key=="SynergyEN"){screen="Deck";prefs.English=key=="SynergyEN";synergyTab=key=="SynergyOff"?3:1;} // 활성화된 성운관과 미달인 유산관을 구분한다.
+            if(key=="Synergy" || key=="SynergyOff" || key=="SynergyEN"){screen="Deck";prefs.English=key=="SynergyEN";synergyTab=key=="SynergyOff"?3:1;} // 두 단계가 활성화된 지원과 한 단계만 활성화된 강습을 구분한다.
             if(key=="LearnPair" || key=="LearnRefund" || key=="LearnSynergy" || key=="LearnEnd")CheckLessonCase(key); // 직접 조작이 필요한 세부 단계를 검증한다.
             StageCapture(key); // 경기별 적 구성과 최초·재승·잠김 안내를 검수한다.
             ResultCapture(key); // 경기별 승리·재승·패배·동점과 보상 중복 여부를 검증한다.
@@ -184,6 +184,21 @@ public sealed partial class Arena // 실제 게임 창의 프레임 버퍼만 �
             if(key=="Saves" || key=="SavesEN"){screen="Start";prefs.English=key=="SavesEN";replace=true;ChooseSlot(1);if(saveSlot!=1 || replace)throw new System.InvalidOperationException("슬롯 전환 오류");slotPicker=true;} // 덮어쓰기 경고가 사라진 두 번째 저장 칸을 확인한다.
             AcademyCapture(key); // 실습 수료와 중간 승리 기록 및 네 상대의 전투 초상을 점검한다.
             if(key=="DeckWave" || key=="DeckWaveEN" || key=="DeckPageTwo" || key=="DeckPageThree" || key=="DeckPageThreeEN")CheckCardGrid(key); // 전용 삽화와 속성 배경을 비교한다.
+            if(key=="Piles" || key=="TraitTip" || key=="TraitTipEN" || key=="PilesEmpty") // 전투의 두 더미와 특징 상세를 실제 입력으로 확인한다.
+            {
+                screen="Battle";selectedStage=2;Begin();prefs.English=key=="TraitTipEN"; // 소환학 개론과 다른 일반전의 시너지를 확인한다.
+                if(ArtTexture("Cards/Back")==null || System.Array.Exists(traitArt,x=>ArtTexture(x)==null))throw new System.Exception("뒷면 또는 특징 문장 누락"); // 필요한 투명 이미지를 확인한다.
+                for(int n=1;n<=6;n++)for(int slot=0;slot<n;slot++)if(CardSlot(slot,n).Overlaps(PileRect(true)) || CardSlot(slot,n).Overlaps(PileRect(false)))throw new System.Exception("더미와 손패 중첩"); // 한 장부터 여섯 장까지 손패 영역을 검사한다.
+                if(key=="Piles" || key=="PilesEmpty") // 무덤에 실제로 버린 카드를 넣는다.
+                {
+                    Handle(EventType.MouseDown,CardSlot(0,6).center,1,KeyCode.None); // 첫 카드에 우클릭 입력을 전달한다.
+                    if(game.Hand.Grave.Count!=1 || game.Hand.DrawPile.Count!=14 || game.Hand.Held.Count!=5)throw new System.Exception("버리기와 장수 오류"); // 현재 전장과 모델의 일치 여부를 확인한다.
+                    if(key=="PilesEmpty")for(int n=0;n<14;n++){game.Hand.NewTurn();game.Hand.Discard(0);} // 마지막 카드를 뽑고 무덤이 쌓인 상태를 검사한다.
+                }
+                else traitProbe=1; // 지원의 발동 조건과 설명을 확인한다.
+                Debug.Log("Piles OK "+key+" draw "+game.Hand.DrawPile.Count+" grave "+game.Hand.Grave.Count+" held "+game.Hand.Held.Count); // 카드 이동 결과를 검수 기록으로 남긴다.
+            }
+            if(key=="TraitSearch"){screen="Deck";query="지원";if(!Matches(Card.Get("N-01")) || !Matches(Card.Get("R-08")) || Matches(Card.Get("EX-01")))throw new System.Exception("특징 검색 오류");} // 서로 다른 진영의 같은 특징을 찾는다.
             if(key=="Battle"){Begin();game.Place(2,9);game.Place(2,15);} // 실제 배치 규칙으로 두 기를 놓는다.
             yield return null;yield return null;yield return new WaitForEndOfFrame(); // 글꼴과 사용자 인터페이스가 그려지길 기다린다.
             yield return new WaitForSecondsRealtime(.4f);yield return new WaitForEndOfFrame(); // 그래픽 장치가 초기화될 때까지 기다린다.

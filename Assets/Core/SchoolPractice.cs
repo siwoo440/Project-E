@@ -3,7 +3,7 @@ public sealed partial class School // 화면 조작과 자동 진행이 같은 �
 {
     public bool Manual; // 직접 학습 중에는 동작이 끝나기 전 다음 단계로 넘어갈 수 없다.
     readonly Match practice=CreateTrial(); // 비용과 환급은 두 번째 턴의 실제 결과에 영향을 주지 않는 별도 판에서 배운다.
-    readonly Profile sample=new Profile{Deck=new[]{Card.Get("N-09").Id,Card.Get("EX-01").Id}}; // 두 장으로 시작하는 임시 덱을 준비한다.
+    readonly Profile sample=new Profile{Deck=new[]{Card.Get("N-01").Id,Card.Get("R-08").Id}}; // 두 장으로 시작하는 임시 덱을 준비한다.
     bool overBudget,returned; // 비용 초과와 환급에 성공했는지 기록한다.
     static Match CreateTrial() // 비용 8 카드와 비용 2 카드를 모두 가진 연습판을 만든다.
     {
@@ -37,7 +37,7 @@ public sealed partial class School // 화면 조작과 자동 진행이 같은 �
     public bool AddSample(int index) // 오른쪽 덱의 빈자리를 차례로 채운다.
     {
         if(Step!=8 || index!=Samples || index>=4)return false; // 이미 찬 슬롯과 순서를 벗어난 입력을 막는다.
-        return sample.Change(Card.Get(index==2?"N-09":"EX-01"),1); // 실제 카드 보유량과 편성 상한을 적용한다.
+        return sample.Change(Card.Get(index==2?"N-01":"R-08"),1); // 실제 카드 보유량과 편성 상한을 적용한다.
     }
     public bool ReadyForLesson() // 단원에서 요구한 마나·배치·시너지 결과를 확인한다.
     {
@@ -45,7 +45,7 @@ public sealed partial class School // 화면 조작과 자동 진행이 같은 �
         if(Step==4 || Step==5)return Placed==1 && Duel.Mp==4 && Duel.Preview().Any(u=>u.Enemy && u.Cell==Board.Cell(6,3)); // 탄야의 비용과 실제 밀어내기 결과를 검사한다.
         if(Step==6)return overBudget; // 마나 부족 경고를 확인해야 한다.
         if(Step==7)return returned; // 취소와 환급을 모두 마쳐야 한다.
-        if(Step==8 || Step==9)return Samples==4 && sample.Tier("성운관")==2; // 덱 네 장이 두 번째 효과를 여는지 검사한다.
+        if(Step==8 || Step==9)return Samples==4 && sample.Tier(SummonTrait.Support)==2; // 덱 네 장이 두 번째 효과를 여는지 검사한다.
         return Step<11; // 나머지 단계는 설명을 확인해 진행한다.
     }
     bool PracticeStep() // 기존 자동 검수와 직접 실습의 완료 조건을 통합한다.

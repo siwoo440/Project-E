@@ -3,7 +3,7 @@ using System.Linq; // 편성 결과를 목록으로 변환한다.
 public sealed partial class Arena // 카드를 선택하고 전장으로 이동한다.
 {
     Match game; int drag=-1; // 현재 경기와 끌고 있는 카드를 기억한다.
-    static Rect CardSlot(int index,int count) => new Rect(676-count*65+index*130,518,124,182); // 손패가 중앙에 놓이도록 계산한다.
+    static Rect CardSlot(int index,int count) => new Rect(664-count*65+index*130,518,124,182); // 손패가 중앙에 놓이도록 계산한다.
     void Begin() // 첫 전투의 손패를 연다.
     {
         drag=-1;cutUntil=0;due=0;picks.Clear();game=capturing?Match.Create(profile,selectedStage):Match.NewGame(profile,selectedStage); // 선택한 챕터로 진입한다.
@@ -49,6 +49,7 @@ public sealed partial class Arena // 카드를 선택하고 전장으로 이동�
         DrawSkills(); // 타격과 회복을 먼저 그리고 그 위에 실제 숫자를 놓는다.
         HealthNumbers(); // 정산과 합체 안내가 나오기 전에 소환수의 체력 변화를 표시한다.
         TurnAction(); // 편성 상태와 진행 버튼을 표시한다.
-        InspectBattle(view); // 배치 전 스킬과 능력치를 확인할 수 있다.
+        InspectBattle(view); // 손패와 전장 상세를 우선 표시한다.
+        InspectTrait(); // 특징에 마우스를 올렸을 때 해당 효과를 설명한다.
     }
 }

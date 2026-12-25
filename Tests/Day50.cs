@@ -7,7 +7,7 @@ public static partial class Check // 같은 입력과 덱으로 독립 실행을
     static void Day50() // 덱과 시드 경계 및 CSV 형식을 확인한다.
     {
         var initial=new Profile();var regular=BalanceSimulator.TestDeck(false);var mixed=BalanceSimulator.TestDeck(true); // 사용자 진행을 읽지 않고 비교 대상을 준비한다.
-        Expect(regular.ValidDeck && initial.Deck.SequenceEqual(regular.Deck) && mixed.ValidDeck && mixed.Deck.Distinct().Count()==15 && Profile.Factions.All(team=>mixed.Tier(team)==2),"기본 덱과 15종 혼합 덱"); // 두 가지 유효 덱만 허용한다.
+        Expect(regular.ValidDeck && initial.Deck.SequenceEqual(regular.Deck) && mixed.ValidDeck && mixed.Deck.Distinct().Count()==15 && mixed.TraitCount(SummonTrait.Control)==2 && mixed.Tier(SummonTrait.Assault)==2,"기본 덱과 15종 혼합 덱"); // 두 가지 유효 덱만 허용한다.
         Expect(initial.Cards.Length==32 && initial.Cards.Distinct().Count()==15 && Card.All.All(c=>initial.Owned(c)<=Profile.Limit(c)) && !initial.Cards.Any(id=>Card.Get(id).Rarity=="SR"),"입학 보유 한도와 미보유 5종"); // 등급을 바꾸지 않고 초기 제공 목록만 검증한다.
         int dodges=0; // 첫 공격에서 회피와 명중을 모두 확인한다.
         for(int seed=42;seed<142;seed++) // 전투마다 다른 난수의 첫 번째 판정을 비교한다.

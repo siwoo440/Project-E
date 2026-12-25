@@ -35,6 +35,6 @@ public sealed partial class Match // 배치 순서에 따라 효과 예측을 �
     public void Confirm() // 동일 명령의 중복 적용을 막는다.
     {
         if(Locked || !Hand.Ready) return; // 아직 교환 중이면 확정하지 않는다.
-        Fight=new Combat(Preview(),Turn%2==0,EvadeSeed){Tide=Tier("해류관")==2}; Locked=true; // 예측과 동일한 전투 상태를 확정한다.
+        Fight=new Combat(Preview(),Turn%2==0,EvadeSeed){Tide=Tier(SummonTrait.Guard)==2}; Locked=true; // 예측과 동일한 전투 상태를 확정한다.
     }
 }

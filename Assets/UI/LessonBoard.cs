@@ -46,16 +46,16 @@ public sealed partial class Arena // 학습 단계의 표시만 맡고 판정은
         Art("Control/ListRow",new Rect(685,544,525,50)); // 좌표 안내용 하단 칸을 둔다.
         Ink(new Rect(688,545,519,48),duel.Locked && !duel.Fight.Ended?"자동 전투   ·   "+(duel.Turn==1?"아군 선행":"상대 선행"):boardHints[step],18); // 현재 배치 위치나 결과를 읽을 수 있게 한다.
     }
-    void LessonDeck(int count) // 성운관 카드 2장과 4장을 나란히 비교할 수 있게 한다.
+    void LessonDeck(int count) // 지원 카드 2장과 4장을 나란히 비교할 수 있게 한다.
     {
         Art("Frame/Lesson",new Rect(637,108,621,504)); // 전투판 위치에 별도 덱 예시를 표시한다.
         Label(new Rect(729,132,436,56),"덱 미리보기",24); // 실제 덱과 구분해 예시 화면임을 알린다.
-        Art("Faction/Nebula",new Rect(777,212,52,56),ScaleMode.ScaleToFit); // 성운관 문장을 표시한다.
-        Ink(new Rect(828,212,284,56),"성운관   "+count+"장   ·   "+Profile.Level(count)+"단계",21); // 실제 규칙에서 얻은 시너지 단계를 표시한다.
+        Art(traitArt[(int)SummonTrait.Support],new Rect(777,212,52,56),ScaleMode.ScaleToFit); // 지원 문장을 표시한다.
+        Ink(new Rect(828,212,284,56),"지원   "+count+"장   ·   "+Profile.Level(count)+"단계",21); // 실제 규칙에서 얻은 시너지 단계를 표시한다.
         for(int j=0;j<4;j++) // 4장까지 두 단계의 효과를 비교한다.
         {
             var slot=new Rect(688+132*j,293,121,177); // 네 장의 카드가 한 줄에 놓이게 한다.
-            if(j<count)Face(slot,Card.Get(j%2==0?"N-09":"EX-01"),false); // 같은 진영의 두 소환수를 한 장씩 추가한다.
+            if(j<count)Face(slot,Card.Get(j%2==0?"N-01":"R-08"),false); // 다른 진영에 속한 지원 소환수를 한 장씩 추가한다.
             else AddLessonSlot(slot,j); // 선택할 수 있는 다음 빈자리를 버튼으로 표시한다.
         }
         Ink(new Rect(688,494,520,59),count==3?"한 장을 더 넣어 2단계를 열어 보세요.":count==2?"두 장을 더 넣으면 2단계가 열립니다.":"두 단계 효과를 모두 활성화했습니다.",18); // 다음 목표와 달성 상태를 알려 준다.

@@ -3,7 +3,7 @@ public sealed partial class Arena // 전투 손패의 원화와 금테를 카드
 {
     const int gridColumns=4,gridCapacity=gridColumns*2; // 상세 패널 왼쪽에 두 줄을 배치한다.
     static Rect GridCardRect(int index)=>new Rect(458+index%gridColumns*123,127+index/gridColumns*155,106,146); // 그림과 클릭 판정에 같은 영역을 쓴다.
-    static void GridArt(Card card,Rect area) // 카드 전용 원화가 없는 소환수도 속성에 맞는 배경을 사용한다.
+    static void CardIllustration(Card card,Rect area) // 카드 전용 원화가 없는 소환수도 속성에 맞는 배경을 사용한다.
     {
         if(HasCardArt(card)){Art("Cards/"+card.Art,area);return;} // 웨이브 가디언을 비롯한 손패 전용 삽화는 그대로 표시한다.
         string scene=card.ElementKo=="불"?"Fire":card.ElementKo=="물"?"Water":card.ElementKo=="풀"?"Grove":"Light"; // 프로젝트의 기존 배경 네 가지를 속성으로 구분한다.
@@ -28,7 +28,7 @@ public sealed partial class Arena // 전투 손패의 원화와 금테를 카드
             Color accent=selected?new Color(1f,.70f,.015f):new Color(.20f,.52f,1f,.68f); // 선택한 카드에만 황금빛 강조를 적용한다.
             GUI.DrawTexture(new Rect(r.x-3,r.y-3,r.width+6,r.height+6),Texture2D.whiteTexture,ScaleMode.StretchToFill,true,1f,accent,0,10); // 인접 카드와 간격을 유지하며 테두리를 그린다.
         }
-        GridArt(card,new Rect(r.x+4,r.y+5,r.width-8,94)); // 위쪽 약 3분의 2를 원화에 할당한다.
+        CardIllustration(card,new Rect(r.x+4,r.y+5,r.width-8,94)); // 위쪽 약 3분의 2를 원화에 할당한다.
         Art("Frame/Hand",r); // 전투 손패와 같은 금색 프레임과 하단 명판을 사용한다.
         Art("Control/Tab",new Rect(r.x-2,r.y+5,27,23)); // 왼쪽 위에 남색 마나 배지를 올린다.
         Label(new Rect(r.x-1,r.y+4,22,24),card.Cost.ToString(),15); // 숫자 전용 글꼴로 마나 비용만 표시한다.

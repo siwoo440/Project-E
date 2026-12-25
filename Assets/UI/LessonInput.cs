@@ -11,7 +11,7 @@ public sealed partial class Arena // 수강 중인 플레이어의 조작만 현
         if(step==1 && school.Placed==1)return "이제 아쿠아슬라임을 (2, 3)으로 옮겨 보세요.\n비용은 마나 1입니다."; // 두 번째 소환수를 안내한다.
         if(step==7 && school.Refunded)return "마나 2를 전부 돌려받았어요.\n플레임폭스도 손패로 돌아왔습니다."; // 배치 취소의 결과를 확인한다.
         if(step==7 && school.WaitingUndo)return "마나 2를 사용했습니다.\n(3, 3)에 있는 플레임폭스를 클릭해\n배치를 취소해 보세요."; // 실제 전장 클릭을 유도한다.
-        if(step==8 && school.Samples==3)return "성운관 카드 3장으로는 여전히 1단계예요.\n남은 + 칸을 눌러 한 장 더 넣어 보세요."; // 두 임계값 사이의 차이를 설명한다.
+        if(step==8 && school.Samples==3)return "지원 카드 3장으로는 여전히 1단계예요.\n남은 + 칸을 눌러 한 장 더 넣어 보세요."; // 두 임계값 사이의 차이를 설명한다.
         return lessonNotes[step]; // 그 밖의 대사는 기존 실습 문장을 사용한다.
     }
     static Rect MiniSlot(int index,int count) => new Rect(948-count*42+84*index,541,79,58); // 여섯 장이 전장 아래 한 줄에 들어가도록 중앙에 맞춘다.

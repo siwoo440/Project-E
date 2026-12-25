@@ -41,5 +41,5 @@ public sealed partial class Arena // 새 게임과 이어하기를 구분한다.
         if(Button(new Rect(275,448,182,78),prefs.English?"Exit":"종료")){exitPrompt=true;replace=false;} // 게임을 끄기 전에 확인창을 연다.
         SlotLink();return true; // 저장 위치와 시각을 항상 확인할 수 있게 한다.
     }
-    void OpenGame(){saveError="";replace=false;screen="Battle";page=0;Begin();} // 이번 경기의 임시 상태를 초기화한다.
+    void OpenGame(){saveError="";replace=false;screen="Battle";Begin();} // 이번 경기의 임시 상태를 초기화한다.
 }

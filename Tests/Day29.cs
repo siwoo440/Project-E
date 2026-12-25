@@ -4,11 +4,11 @@ public static partial class Check // 29일차 기능을 검증한다.
     static void Day29() // 네 경기 실전 경로와 보스 정산·저장 복구 검증 결과를 확인한다.
     {
         var field=Match.Create(new Profile(),1);field.Place(5,9); // 우선순위가 낮은 여섯 번째 손패를 소환한다.
-        Expect(field.Slots(0)[0].Art=="N-02" && field.Slots(0)[1].Art=="N-01","편성 우선순위"); // 배치한 카드 다음은 기존 덱 순서로 표시한다.
-        field.Undo(9);Expect(field.Slots(0)[0].Art=="N-01","취소 순서 복원"); // 소환 취소 뒤 덱 순서로 돌아간다.
+        Expect(field.OnBoard(Card.Get("N-02"))==1 && field.Hand.Held.Count==5,"배치한 카드"); // 놓은 카드는 손에서 빠져야 한다.
+        field.Undo(9);Expect(field.Hand.Held.Count==6 && field.Hand.Grave.Count==0,"취소와 무덤"); // 취소한 카드는 무덤에 들어가지 않는다.
         var fusion=Match.Create(new Profile(),1);var tanya=Card.Get("EX-01"); // 합체할 두 기를 준비한다.
         fusion.Plans.Add(new Unit(tanya,15));fusion.Plans.Add(new Unit(tanya,16));fusion.Fuse=true;fusion.Confirm(); // 실제 합체를 확정한다.
-        Expect(fusion.OnBoard(tanya)==1 && fusion.Slots(0)[0]==tanya,"합체 후 생존 한 기"); // 강화형도 원래 탄야의 슬롯에 집계한다.
+        Expect(fusion.OnBoard(tanya)==1 && fusion.Fight.Units.Any(u=>!u.Enemy && u.Card.Art=="EX-07"),"합체 후 생존 한 기"); // 합체한 개체를 원래 탄야 한 기로 집계한다.
         var p=new Profile(); // 신규 프로필로 네 경기의 보상을 검사한다.
         for(int stage=1;stage<=4;stage++) // 잠금을 순서대로 해제한다.
         {

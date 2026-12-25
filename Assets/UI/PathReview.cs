@@ -21,7 +21,7 @@ public sealed partial class Arena // 첫 이동과 상대의 선행 이동 후 �
             }
         }
         var view=game.Preview(ghost);int index=view.FindIndex(u=>!u.Enemy && u.Cell==routeTest); // 실제 화면과 똑같은 배치 사본을 사용한다.
-        var hint=FirstAction.Predict(view,index,game.Turn%2==0,game.Tier("해류관")==2,game.EvadeSeed); // 선행 순서를 포함한 첫 행동을 검증한다.
+        var hint=FirstAction.Predict(view,index,game.Turn%2==0,game.Tier(SummonTrait.Guard)==2,game.EvadeSeed); // 선행 순서를 포함한 첫 행동을 검증한다.
         if(attack?hint.Result!=FirstAction.Outcome.Attack || hint.Hit!=17 || hint.Damage!=2:hint.Result!=FirstAction.Outcome.Move || hint.End!=10)throw new System.Exception("경로 검수 판정 불일치"); // 한 칸 이동과 적 선행 후 타격 좌표를 구별한다.
         Debug.Log("First action "+key+" "+hint.Result+" "+(attack?hint.Hit:hint.End)); // 검수본의 예상 칸을 출력한다.
     }

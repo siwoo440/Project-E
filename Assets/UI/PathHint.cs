@@ -49,7 +49,7 @@ public sealed partial class Arena // 우선 순위와 교란까지 반영한 첫
         if(index<0)return; // 빈칸과 배치 시 제거된 소환수에는 경로가 없다.
         if(!SameFormation(view,index)) // 배치가 바뀔 때에만 가상의 전투를 첫 한 주기 이내로 실행한다.
         {
-            prediction=FirstAction.Predict(view,index,game.Turn%2==0,game.Tier("해류관")==2,game.EvadeSeed); // 실제 선행 진영과 재생 조건을 동일하게 전달한다.
+            prediction=FirstAction.Predict(view,index,game.Turn%2==0,game.Tier(SummonTrait.Guard)==2,game.EvadeSeed); // 실제 선행 진영과 재생 조건을 동일하게 전달한다.
             priorGame=game;priorTurn=game.Turn;priorView=view;priorIndex=index; // 다음 프레임에서 비교할 상태를 저장한다.
         }
         var p=prediction;bool attack=p.Result==FirstAction.Outcome.Attack,moving=p.Result==FirstAction.Outcome.Move; // 예측 종류에 맞는 그림과 문구를 선택한다.

@@ -39,7 +39,7 @@ public sealed partial class Arena // 아카데미 상점의 선택과 확인 상
         if(c!=null) // 실제 구매 대상을 결제하기 전에 확인한다.
         {
             ShopCard(c,new Rect(535,207,275,277)); // 확정 지급 카드를 크게 보여 준다.
-            Ink(new Rect(827,227,359,47),c.Rarity+"   ·   "+c.Faction,23); // 소속과 희귀도를 알린다.
+            Ink(new Rect(827,227,359,47),c.Rarity+"  ·  "+TraitName(c.Trait)+"  ·  "+c.Faction,19); // 소속과 희귀도를 알린다.
             Ink(new Rect(827,281,359,45),"MP "+c.Cost+"     ATK "+c.Attack+"     HP "+c.Hp,20); // 전투 수치를 비교할 수 있게 한다.
             Ink(new Rect(827,334,359,45),(en?"Owned ":"보유 ")+profile.Owned(c)+(en?"   /   Deck limit ":"   /   편성 한도 ")+Profile.Limit(c),18); // 보유량과 편성 한도를 분리해 표시한다.
             bool excess=profile.ConvertExtras && profile.Owned(c)>=Profile.Limit(c); // 현재 구매가 바로 골드로 전환되는지 미리 계산한다.

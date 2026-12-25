@@ -4,7 +4,7 @@ public sealed partial class Arena // 튜토리얼의 진행과 저장을 관리�
     School school; // 현재 학습 세션을 유지한다.
     void Enroll(bool manual=true){school=new School{Manual=manual};ResetLessonInput();screen="Lesson";saveError="";} // 실습 입력을 초기화하고 사용자의 직접 조작을 기본으로 한다.
     static readonly string[] lessonTitles={ // 일곱 단원의 목표를 한 줄로 알려 준다.
-        "첫 파트너와의 만남","소환수 배치","자동 전투","탄야의 밀어내기","마나와 배치 취소","진영 시너지","실습 수료" // 학습 단계 순서와 제목을 맞춘다.
+        "첫 파트너와의 만남","소환수 배치","자동 전투","탄야의 밀어내기","마나와 배치 취소","특징 시너지","실습 수료" // 학습 단계 순서와 제목을 맞춘다.
     };
     static readonly string[] lessonNotes={ // 세부 행동마다 설명과 다음 행동을 구분한다.
         "루미나리아에 온 걸 환영합니다.\n아크라이트 아카데미에서 첫 파트너와 링크해 보세요.\n소환 대결은 안전한 스포츠입니다.", // 입학과 첫 파트너를 소개한다.
@@ -15,8 +15,8 @@ public sealed partial class Arena // 튜토리얼의 진행과 저장을 관리�
         "탄야는 두 칸 앞까지 적을 밀 수 있어요.\n플레임폭스가 (5, 3)에서 (6, 3)으로 이동했어요.", // 밀기 전과 후의 위치를 비교한다.
         "새 연습판의 기본 마나는 5입니다.\n매 턴 1씩 늘어나 최대 10까지 쓸 수 있어요.\n비용 8인 블레이즈 에이스를 (3, 3)에 놓아 보세요.", // 마나 부족이 일어날 조건을 제시한다.
         "마나 부족으로 카드를 쓰지 않았어요.\n이번에는 비용 2인 플레임폭스를\n(3, 3)에 놓아 보세요.", // 배치 취소에 사용할 소환수를 안내한다.
-        "같은 진영 카드 2장으로 첫 번째 효과가 열려요.\n오른쪽 덱의 빈자리에 두 장을 더 넣어 보세요.", // 실습용 덱의 목표를 설명한다.
-        "같은 진영 카드 4장으로 두 번째 효과도 열립니다.\n소환학 개론에서는 시너지를 적용하지 않습니다.", // 두 번째 시너지와 학습전 예외를 구분한다.
+        "지원 카드 2장으로 매 턴 MP를 1 더 받아요.\n오른쪽 덱의 빈자리에 두 장을 더 넣어 보세요.", // 실습용 덱의 목표를 설명한다.
+        "지원 카드 4장이면 지원 소환수는 10% 확률로 회피해요.\n소환학 개론에서는 시너지를 적용하지 않습니다.", // 두 번째 시너지와 학습전 예외를 구분한다.
         "학습 업적을 획득했습니다.\n실습을 마치고 로비에서 첫 경기에 도전하세요." // 실습 수료와 경기 진입을 안내한다.
     };
     static readonly string[] lessonActions={ // 해당 단계의 허용 동작을 버튼에 표시한다.
@@ -34,7 +34,7 @@ public sealed partial class Arena // 튜토리얼의 진행과 저장을 관리�
         GUI.EndGroup(); // 아래의 이름표는 잘리지 않게 원래 좌표를 복원한다.
         Art("Control/Tab",new Rect(59,278,193,45)); // 초상 하단을 금테 명패로 마감한다.
         Label(new Rect(65,278,166,45),speaker,18); // 명패 안에 담당자 이름을 중앙 정렬한다.
-        string emblem=step>=8 && step<10?"Faction/Nebula":step==10?"Faction/Legacy":step>=6?"Icon/MP":step>=4?"Units/EX-01":"Units/N-01"; // 해당 단원에서 배울 대상을 그림으로 예고한다.
+        string emblem=step>=8 && step<10?traitArt[(int)SummonTrait.Support]:step==10?"Faction/Legacy":step>=6?"Icon/MP":step>=4?"Units/EX-01":"Units/N-01"; // 해당 단원에서 배울 대상을 그림으로 예고한다.
         Art(emblem,new Rect(365,165,117,92),ScaleMode.ScaleToFit); // 소환수 또는 진영 문장을 제목 위에 배치한다.
         Ink(new Rect(250,260,344,53),lessonTitles[chapter-1],26); // 현재 단원의 제목을 강조한다.
         Fill(new Rect(73,337,508,2),new Color(.74f,.55f,.27f,.62f)); // 설명과 인물 영역을 얇은 금색 선으로 구분한다.
@@ -58,7 +58,7 @@ public sealed partial class Arena // 튜토리얼의 진행과 저장을 관리�
         }
         Art("Control/ListRow",new Rect(69,462,516,59)); // 덱과 실습 수료에는 한 줄짜리 정보판을 쓴다.
         int count=school.Samples; // 시범 덱에 실제로 들어간 카드 수를 읽는다.
-        string info=step==0?"첫 파트너     플레임폭스":step==10?"다음 경기     소환학 개론":"성운관   "+count+"장     ·     "+Profile.Level(count)+"단계"; // 현재 예시와 다음 목적지를 알려 준다.
+        string info=step==0?"첫 파트너     플레임폭스":step==10?"다음 경기     소환학 개론": "지원   "+count+"장     ·     "+Profile.Level(count)+"단계"; // 현재 예시와 다음 목적지를 알려 준다.
         Ink(new Rect(80,463,494,56),info,19); // 핵심 정보를 가운데 배치한다.
     }
     void Lesson() // 실습 세션과 현재 패널을 연결한다.
