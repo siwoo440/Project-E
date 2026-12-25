@@ -136,6 +136,14 @@ Esc로 일시정지한 뒤 같은 경기 재시작 또는 로비 복귀를 고�
 
 카드 ID와 등급, 능력치 및 한·영 설명을 카드 목록에서 함께 관리합니다. 목록을 읽을 때 중복 ID와 잘못된 비용·진영을 검사합니다.
 
+### 소환수 12종과 고유 효과 추가
+
+네 진영에 각각 여섯 종씩 총 24종이 등장합니다. 입학 카드로 기본 덱을 바꾸거나 상점에서 SR 카드를 구할 수 있습니다. 광역 공격은 주 대상의 피해를 전투 기록에 남깁니다.
+
+![새 소환수 편성](Docs/Screenshots/NewSummons.png)
+
+![SR 필터](Docs/Screenshots/DeckSR.png)
+
 ## 게임 화면
 
 Unity의 Battle 장면에서 게임 상태에 따라 아래 화면으로 전환합니다.
@@ -323,7 +331,8 @@ Unity의 Battle 장면에서 게임 상태에 따라 아래 화면으로 전환�
 | [45일차](https://github.com/siwoo440/Project-E/blob/3f54e38b23334132e5570c073f81b7bb7d5ddb1e/README.md) | 경기별 상대 편성과 보상 미리보기 | 경기 선택 · 해금 조건 · 고정 덱 안내 |
 | [46일차](https://github.com/siwoo440/Project-E/blob/4d79de3a125aaf7b4a1f660972826a180e31a216/README.md) | 승패에 따른 결과와 실제 지급 보상 표시 | 경기 결과 · 보스전 승리 · 일반전 패배 · 카드 첫 보상 · 영문 결과 |
 | [47일차](https://github.com/siwoo440/Project-E/blob/5f531ff554bc7a9541e5abffe2a90542bd5bff2e/README.md) | 골드 상점과 인장 교환 | 로비 · 1막 완료 · 단품 상점 · 일반 팩 · 결제 확인 · 영문 상점 |
-| 48일차 | 카드 데이터와 능력 설명 통합 | 화면 변경 없음 |
+| [48일차](https://github.com/siwoo440/Project-E/blob/9a4a7d7a0d8e1014d7936e39fddc873a90b1175b/README.md) | 카드 데이터와 능력 설명 통합 | 화면 변경 없음 |
+| 49일차 | 소환수 12종과 고유 효과 추가 | 새 소환수 편성 · SR 필터 · 덱 편성 · 보조 덱 · 소환수 도감 · 단품 상점 · 일반 팩 · 결제 확인 · 영어 상점 · 영어 덱 편성 |
 
 ## Windows 데모 0.1.0 검증
 

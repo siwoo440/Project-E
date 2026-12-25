@@ -28,7 +28,7 @@ public struct FirstAction // 상대 선행, 교대, 전투 조기 종료를 포�
             {
                 prediction.Result=Outcome.Attack;prediction.Hit=fight.Victim.Cell; // 선행 이동으로 비어 있던 칸이 공격 대상이 될 수 있다.
                 prediction.Target=view[System.Array.IndexOf(copies,fight.Victim)]; // 동일한 카드가 여러 장일 때에도 실제 공격 대상을 찾는다.
-                prediction.Damage=System.Math.Max(0,fight.Loss+System.Math.Min(0,fight.Victim.Hp)); // 초과 피해와 회피를 제외한 체력 감소량을 구한다.
+                prediction.Damage=fight.Loss; // 초과 피해와 회피를 제외한 체력 감소량을 구한다.
             }
             break; // 본인의 첫 행동을 판정했으므로 다음 순서는 재생하지 않는다.
         }

@@ -28,7 +28,7 @@ public static class Walkthrough // 최종 배포 파일과 콘솔에서 동일�
                 if(player.Award(match.Attempt,match.Result,stage)!=0 || prior!=player.Gold || player.Unlocked!=stage+1)throw new InvalidDataException("보상 재진입"); // 중복 지급과 진행 잠금을 검사한다.
                 log("DEMO stage "+stage+" turn "+match.Turn+" HP "+match.AllyHp+"/"+match.EnemyHp+" gold "+player.Gold+" seals "+player.Seals); // 최종 판정 수치를 기록한다.
             }
-            if(player.Gold!=375 || player.Seals!=2 || player.Cards.Length!=22 || !player.TutorialDone)throw new InvalidDataException("최종 상태"); // 골드와 인장, 추가 카드, 수료를 확인한다.
+            if(player.Gold!=375 || player.Seals!=2 || player.Cards.Length!=34 || !player.TutorialDone)throw new InvalidDataException("최종 상태"); // 골드와 인장, 추가 카드, 수료를 확인한다.
             log("DEMO COMPLETE");return player; // 복원된 최종 로비 상태를 반환한다.
         }
         finally // 개인 저장이 아닌 검수 전용 파일만 제거한다.

@@ -70,7 +70,7 @@ public sealed class CombatJournal // 실제 처리 결과를 읽어 전투 요�
             }
             else // 초과 피해를 뺀 수치를 기록한다.
             {
-                note.Target=delta.Target;note.Damage=-delta.Delta;note.Defeated=!Fight.Units.Contains(delta.Target); // 실제 제거된 대상만 쓰러짐으로 처리한다.
+                if(note.Target==null || note.Target==delta.Target){note.Target=delta.Target;note.Damage=-delta.Delta;note.Defeated=!Fight.Units.Contains(delta.Target);} // 실제 제거된 대상만 쓰러짐으로 처리한다.
                 if(note.Bonus)Play(delta.Cell,5,0,16,now); // 추가 피해가 포함된 첫 공격에 불꽃 파동을 재생한다.
                 else if(actor!=null && actor.Pierce)Play(delta.Cell,10,0,26,now); // 관통 공격은 별도 찌르기 표시를 사용한다.
                 else Play(delta.Cell,2,1,24,now); // 일반 타격이나 정산 피해에는 반짝이는 충격파를 표시한다.

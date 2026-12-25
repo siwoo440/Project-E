@@ -72,24 +72,17 @@ public sealed partial class Arena // 실제 게임 창의 프레임 버퍼만 �
         filter=0;query="";saveError="";replace=false;exitPrompt=false; // 검색·등급·확인 창을 초기화한다.
         game=null;page=0;drag=-1;picks.Clear(); // 이전 경기와 교환 선택을 비운다.
         if(key=="ExitPrompt"){screen="Start";exitPrompt=true;return;} // 종료는 실행하지 않고 확인 창만 띄운다.
-        bool deckTest=key=="DeckN" || key=="DeckR" || key=="DeckSSR" || key=="DeckEmpty" || key=="DeckFull" || key=="DeckEN"; // 기본 덱 촬영과 경계 조건을 분리한다.
+        bool deckTest=key=="DeckN" || key=="DeckR" || key=="DeckSR" || key=="DeckSSR" || key=="DeckEmpty" || key=="DeckFull" || key=="DeckEN"; // 기본 덱 촬영과 경계 조건을 분리한다.
         if(!deckTest && key!="CollectionEN")return; // 기본 타이틀·로비·경기 선택·덱·도감은 원래 상태를 보존한다.
         screen=deckTest?"Deck":"Collection"; // 실제 화면 처리기를 사용한다.
         prefs.English=key=="DeckEN" || key=="CollectionEN"; // 영문 검수 화면에서만 번역을 켠다.
-        filter=key=="DeckN"?1:key=="DeckR"?2:key=="DeckSSR"?4:0; // 지정한 등급만 선택한다.
+        filter=key=="DeckN"?1:key=="DeckR"?2:key=="DeckSR"?3:key=="DeckSSR"?4:0; // 지정한 등급만 선택한다.
         if(key=="DeckEmpty")query="없는 카드"; // 20장 덱을 유지한 채 검색 결과가 없는 상태를 재현한다.
         foreach(var card in Card.All)if(profile.Owned(card)==0)profile.Acquire(card); // 미획득 카드도 한 장씩 채워 모든 등급을 검사한다.
-        if(key=="DeckFull" || key=="DeckEN") // 가장 긴 카드명과 열두 번째 행을 두 언어로 확인한다.
+        if(key=="DeckFull" || key=="DeckEN") // 도감 전체가 20종을 넘어도 합법적인 덱만 검수한다.
         {
-            foreach(var id in new[]{"N-01","N-02","N-05","N-09"}) // 처음부터 세 장씩 가진 카드 네 종을 고른다.
-            {
-                if(!profile.Change(Card.Get(id),-1))throw new System.InvalidOperationException("검수용 덱 제거 실패 "+id); // 실제 편성 규칙으로 자리를 확보한다.
-            }
-            foreach(var card in Card.All) // 덱에 없던 카드 네 종을 한 장씩 추가한다.
-            {
-                if(profile.Count(card)==0 && !profile.Change(card,1))throw new System.InvalidOperationException("검수용 덱 편성 실패 "+card.Id); // 보유량과 편성 한도를 검증한다.
-            }
-            if(!profile.ValidDeck || System.Array.Exists(Card.All,c=>profile.Count(c)==0))throw new System.InvalidOperationException("12종 20장 덱 확인 실패"); // 실제로 출전 가능한 20장인지 확인한다.
+            profile=Profile.MixedReviewDeck(); // 규정 덱 여덟 종과 신규 소환수 열두 종을 한 장씩 편성한다.
+            foreach(var card in Card.All)if(profile.Owned(card)==0)profile.Acquire(card); // 편성하지 않은 네 종은 도감과 필터 확인용으로만 보유한다.
         }
         Debug.Log("Card screen "+key+" filter "+filter+" query "+query.Length+" en "+prefs.English+" deck "+profile.Deck.Length+" types "+System.Array.FindAll(Card.All,c=>profile.Count(c)>0).Length); // 임시 상태의 합계와 표시 조건을 기록한다.
     }
@@ -157,6 +150,11 @@ public sealed partial class Arena // 실제 게임 창의 프레임 버퍼만 �
             {
                 profile=Walkthrough.Check(message=>Debug.Log(message));prefs.English=key=="ShopEN"; // 사용자 계정에 접근하지 않고 실제 획득 골드를 재현한다.
                 OpenShop(key=="Pack" || key=="ShopEN"?ShopGoods.Pack:ShopGoods.Rare);shopConfirm=key=="ShopConfirm"; // 결제 전에 재화와 내용을 확인하는 화면까지 촬영한다.
+            }
+            if(key=="NewSummons" || key=="NewSummonsEN") // 새로 지급된 카드를 포함하는 실제 손패를 검수한다.
+            {
+                prefs.English=key=="NewSummonsEN";profile=Profile.MixedReviewDeck();selectedStage=2;screen="Battle"; // 무작위 일반전의 첫 전장을 선택한다.
+                game=Match.Create(profile,selectedStage,false,49); // 같은 시드로 한국어와 영어 화면을 재현한다.
             }
             if(key=="Battle"){Begin();game.Place(2,9);game.Place(2,15);} // 실제 배치 규칙으로 두 기를 놓는다.
             yield return null;yield return null;yield return new WaitForEndOfFrame(); // 글꼴과 사용자 인터페이스가 그려지길 기다린다.

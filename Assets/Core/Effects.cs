@@ -25,7 +25,7 @@ public sealed partial class Combat // 피해와 사망 후 효과를 순서대�
     {
         target.Hp-=value; changed|=value>0; // 현재 체력에 피해를 적용한다.
         if(target.Hp>0) return; // 생존 시 추가 처리가 필요 없다.
-        if(target.Revive){target.Revive=false; target.Hp=1;return;} // 부활을 임종보다 먼저 확인한다.
+        if(target.Revive){target.Revive=false;target.Hp=target.Card.Art=="SR-02"?4:1;return;} // 피닉스는 체력 4로, 일반 부활은 체력 1로 한 번 되살린다.
         if(target.DeathBuff)foreach(var a in Units.Where(a=>a.Enemy==target.Enemy && Board.Distance(a.Cell,target.Cell)==1))a.Attack+=2; // 임종 시 인접 아군을 강화한다.
         Units.Remove(target); // 처리한 대상을 전장에서 제거한다.
         if(Tide && !target.Enemy) Order().FirstOrDefault(a=>!a.Enemy)?.Heal(2); // 전방의 아군을 회복한다.

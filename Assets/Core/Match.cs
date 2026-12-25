@@ -11,7 +11,7 @@ public sealed partial class Unit // 전투 중의 상태를 카드 원본과 분
     }
     public static bool Mirror(string art,bool enemy) // 원화별 시선과 소속으로만 방향을 결정한다.
     {
-        bool left=art=="N-01" || art=="N-02" || art=="N-03" || art=="R-01" || art=="EX-06"; // 왼쪽을 보는 원화 다섯 종을 구분한다.
+        bool left=art=="N-01" || art=="N-02" || art=="N-03" || art=="R-01" || art=="EX-06" || art=="N-07" || art=="N-16"; // 원화에서 왼쪽을 보는 일곱 종을 구분한다.
         return left!=enemy; // 적은 왼쪽으로, 아군은 오른쪽으로 향한다.
     }
     public Unit Copy() => (Unit)MemberwiseClone(); // 예측 계산용 사본을 만든다.

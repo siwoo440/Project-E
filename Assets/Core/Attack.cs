@@ -27,8 +27,14 @@ public sealed partial class Combat // 행동을 한 번에 하나씩 수행한�
             else // 공격 대상을 찾았다면 한 번만 타격한다.
             {
                 Victim=target;int before=target.Hp; // 피해가 들어가기 전 수치를 기억한다.
-                int extra=actor.Used?0:actor.Card.Art=="R-01"?2:actor.Card.Art=="N-02"?1:0; actor.Used=true; // 불꽃 장난은 한 턴에 한 번만 사용한다.
-                if(!target.Evade || random.Next(10)!=0) Hit(target,System.Math.Max(0,actor.Attack-(actor.Pierce?0:target.Defense))+extra);Loss=before-target.Hp; // 방어 관통과 회피를 적용한다.
+                bool first=!actor.Used; // 기존 교대와 첫 공격 능력의 발동 상태를 보존한다.
+                if(!target.Evade || random.Next(10)!=0) // 회피된 공격에는 추가 능력을 소모하지 않는다.
+                {
+                    int extra=!first?0:actor.Card.Art=="R-01"?2:actor.Card.Art=="N-02"?1:0;actor.Used=true; // 기존 첫 공격 추가 피해를 한 번만 부여한다.
+                    Hit(target,System.Math.Max(0,actor.Attack-(actor.Pierce?0:target.Defense))+extra); // 일반 방어와 관통 규칙을 적용한다.
+                    if(first)FirstHitEffect(actor,target); // 유효 공격이 끝나면 추가 피해와 치료를 한 번 처리한다.
+                }
+                Loss=System.Math.Max(0,before-System.Math.Max(0,target.Hp)); // 부활한 상대의 체력 증가를 음수 피해로 표시하지 않는다.
             }
         }
         if(actions.Count==0){Cycles++; Idle=changed?0:Idle+1; changed=false;} // 주기 끝에 교착 여부를 갱신한다.

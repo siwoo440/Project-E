@@ -22,6 +22,18 @@ internal static class CardCatalog // 원본 카드의 이름과 전투 수치 �
             new Card("CARD_R_001","R-01","블레이즈 워리어","Blaze Warrior","R","유산관",4,5,5,"불","Fire","첫 공격에 추가 피해 2","The first attack deals 2 extra damage."), // 블레이즈 워리어의 수치와 속성, 표시 문구를 한 행으로 등록한다.
             new Card("CARD_SSR_001","SSR-01","인페르노 제네시스","Inferno Genesis","SSR","유산관",7,9,8,"불","Fire","배치 시 아군 전체의 공격력 +3","All allies gain +3 ATK on deploy."), // 인페르노 제네시스의 수치와 속성, 표시 문구를 한 행으로 등록한다.
             new Card("EX-06","EX-06","블레이즈 에이스","Blaze Ace","SSR","열정관",8,8,8,"불","Fire","적 전체 교란 후 전투 종료 시\n남은 적 중 체력이 가장 낮은 한 기 제거","Displace all foes. Banish the weakest\nremaining foe after combat."), // 블레이즈 에이스의 수치와 속성, 표시 문구를 한 행으로 등록한다.
+            new Card("CARD_N_007","N-07","미스트드롭","Mist Drop","N","열정관",1,2,4,"물","Water","안개 보호 · 인접 아군 체력 +1","Mist Guard · Adjacent allies gain 1 HP.",true), // 미스트드롭의 원본 수치와 입학 지급 여부를 등록한다.
+            new Card("CARD_R_004","R-04","플레임 위저드","Flame Wizard","R","열정관",3,4,4,"불","Fire","불꽃 마법 · 인접 아군 공격력 +2","Flame Magic · Adjacent allies gain 2 ATK.",true), // 플레임 위저드의 원본 수치와 입학 지급 여부를 등록한다.
+            new Card("CARD_SR_016","SR-16","라이트 아크 드래곤","Light Archdragon","SR","열정관",6,8,7,"빛","Light","빛의 브레스 · 첫 공격 후 적 전체 피해 1","Light Breath · First hit deals 1 to all foes.",true), // 라이트 아크 드래곤의 원본 수치와 입학 지급 여부를 등록한다.
+            new Card("CARD_N_014","N-14","스파클윙","Sparklewing","N","성운관",2,3,3,"빛","Light","반짝임 · 인접 아군 공격력 +1","Sparkle · Adjacent allies gain 1 ATK.",true), // 스파클윙의 원본 수치와 입학 지급 여부를 등록한다.
+            new Card("CARD_R_010","R-10","비네스 드래곤","Vines Dragon","R","성운관",5,6,5,"풀","Grass","덩굴 브레스 · 첫 공격에 피해 2 추가\n자신의 체력 1 회복","Vine Breath · First hit deals 2 extra.\nRestore 1 HP to self.",true), // 비네스 드래곤의 원본 수치와 입학 지급 여부를 등록한다.
+            new Card("CARD_SR_004","SR-04","플레임 아크 위저드","Flame Archmage","SR","성운관",5,6,6,"불","Fire","대화염 마법 · 첫 공격 후\n인접한 적 최대 2기에게 피해 3","Fire Burst · After the first hit, deal 3\nto up to 2 adjacent enemies.",true), // 플레임 아크 위저드의 원본 수치와 입학 지급 여부를 등록한다.
+            new Card("CARD_N_016","N-16","프리즘베이비","Prism Baby","N","해류관",3,4,4,"빛","Light","무지개 빛 · 인접 아군 공격력·체력 +1","Prism Light · Adjacent allies gain\n1 ATK and 1 HP.",true), // 프리즘베이비의 원본 수치와 입학 지급 여부를 등록한다.
+            new Card("CARD_SR_001","SR-01","인페르노 팔라딘","Inferno Paladin","SR","해류관",5,7,6,"불","Fire","불꽃의 맹세 · 아군 전체 공격력 +2","Flame Oath · All allies gain 2 ATK.",true), // 인페르노 팔라딘의 원본 수치와 입학 지급 여부를 등록한다.
+            new Card("CARD_R_005","R-05","아쿠아 나이트","Aqua Knight","R","유산관",4,4,6,"물","Water","물의 방패 · 자신의 체력 +2","Water Shield · Gain 2 HP.",true), // 아쿠아 나이트의 원본 수치와 입학 지급 여부를 등록한다.
+            new Card("CARD_R_012","R-12","플라워 드래곤","Flower Dragon","R","유산관",5,5,6,"풀","Grass","꽃잎 폭풍 · 첫 공격에 피해 2 추가\n아군 전체 체력 1 회복","Petal Storm · First hit deals 2 extra.\nRestore 1 HP to all allies.",true), // 플라워 드래곤의 원본 수치와 입학 지급 여부를 등록한다.
+            new Card("CARD_SR_002","SR-02","블레이징 피닉스","Blazing Phoenix","SR","유산관",6,8,5,"불","Fire","불사조의 재탄생 · 사망 시 한 번\n체력 4로 부활","Rebirth · Revive once with 4 HP.",true), // 블레이징 피닉스의 원본 수치와 입학 지급 여부를 등록한다.
+            new Card("CARD_SR_013","SR-13","솔라 세인트","Solar Saint","SR","유산관",5,6,7,"빛","Light","태양의 축복 · 아군 전체 공격력·체력 +1","Sun Blessing · All allies gain\n1 ATK and 1 HP.",true), // 솔라 세인트의 원본 수치와 입학 지급 여부를 등록한다.
         };
     }
     internal static Card AscendedTanya() => new Card("EX-07","EX-07","탄야 (강화형)","Tanya Ascended","N","성운관",0,3,2,"바람","Wind","정면 3칸 안의 적을 밀고 막히면 피해 2","Push within 3 cells. Blocked: 2 damage."); // 합체 전용 카드를 판매와 편성에서 분리한다.
