@@ -1,0 +1,52 @@
+using UnityEngine; // 화면 설정과 일시정지를 담당한다.
+public sealed partial class Arena // 전투 시간과 입력을 동시에 정지한다.
+{
+    static Options prefs=new Options();Options draft; // 적용 값과 수정 값을 나누어 둔다.
+    void Settings(bool open,bool save=false) // 설정 진입과 이탈을 한곳에서 처리한다.
+    {
+        drag=-1; // 설정을 열 때 들고 있는 카드를 내려놓는다.
+        if(open){draft=prefs.Copy();Time.timeScale=0;return;} // 전투 행동과 컷인 시간을 정지한다.
+        if(save && draft!=null) // 확인한 경우에만 적용한다.
+        {
+            prefs=draft; // 선택한 언어와 속도를 반영한다.
+            if(!capturing){PlayerPrefs.SetString("options",JsonUtility.ToJson(prefs));PlayerPrefs.Save();} // 진행 저장과 별도로 유지한다.
+        }
+        draft=null;Time.timeScale=screen=="Battle"?prefs.Rate:1;ApplyAudio(prefs); // 원래 설정으로 취소하거나 확정한 상태로 복귀한다.
+    }
+    int Volume(int y,string name,int amount) // 백분율을 변경한다.
+    {
+        Ink(new Rect(380,y,160,40),name,18); // 조절하는 대상을 표시한다.
+        int value=Mathf.RoundToInt(GUI.HorizontalSlider(new Rect(542,y+12,246,25),amount,0,100)); // 슬라이더 값을 정수로 반올림한다.
+        Ink(new Rect(794,y,89,40),value+"%",18);return value; // 실제 적용할 백분율을 확인한다.
+    }
+    void OptionsMenu() // 설정창 외의 입력을 막는다.
+    {
+        var e=Event.current; // 단축키를 메뉴와 전투가 함께 사용한다.
+        if(e.type==EventType.KeyDown && e.keyCode==KeyCode.Escape){Settings(draft==null);e.Use();} // 취소가 기본 동작이다.
+        if(draft==null) // 평상시에는 하나의 버튼만 보인다.
+        {
+            if(screen=="Battle") // 현재 턴을 유지하고 일시정지한다.
+            {
+                var icon=new Rect(1227,8,45,45);Art("Icon/Pause",icon); // 소환사 초상 오른쪽 위에 두어 칸을 가리지 않는다.
+                if(GUI.Button(icon,"",GUIStyle.none))Settings(true); // 버튼으로 일시정지한다.
+            }
+            return; // 설정창을 숨긴다.
+        }
+        Fill(new Rect(0,0,1280,720),new Color(.01f,.04f,.12f,.64f)); // 배경과 메뉴를 구분한다.
+        Art("Frame/Panel",new Rect(313,51,654,618)); // 설정판을 배치한다.
+        Art("Control/Tab",new Rect(399,86,479,64));Label(new Rect(401,86,452,64),screen=="Battle"?"일시정지   ·   설정":"설정",25); // 현재 정지 상태를 명시한다.
+        draft.Master=Volume(172,"전체 음량",draft.Master);draft.Music=Volume(227,"배경 음악",draft.Music);draft.Sfx=Volume(282,"효과음",draft.Sfx); // 세 채널의 음량을 선택한다.
+        if(Button(new Rect(423,336,427,56),draft.Mute?"음소거 ON":"음소거 OFF",17))draft.Mute=!draft.Mute; // 전체 소리를 끄거나 켠다.
+        ApplyAudio(draft); // 슬라이더 변경을 미리 듣는다.
+        Ink(new Rect(363,404,168,50),"전투 속도",17); // 전투 중에만 적용할 배속을 알린다.
+        for(int i=0;i<3;i++) // 1배, 1.5배, 2배를 선택한다.
+        {
+            var r=new Rect(527+i*119,401,113,55);if(i==draft.Speed)Fill(r,gold); // 현재 배속을 구분한다.
+            if(Button(r,new[]{"1×","1.5×","2×"}[i],18))draft.Speed=i; // 선택한 배속을 임시 저장한다.
+        }
+        Ink(new Rect(363,473,168,49),"언어",18); // 적용 예정 언어를 표시한다.
+        if(Button(new Rect(530,469,348,56),draft.English?"English":"한국어",18))draft.English=!draft.English; // 한국어와 영어를 바꾼다.
+        if(Button(new Rect(394,557,226,63),"취소"))Settings(false); // 기존 설정을 복구한다.
+        if(Button(new Rect(648,557,226,63),"확인"))Settings(false,true); // 새 설정을 확정한다.
+    }
+}

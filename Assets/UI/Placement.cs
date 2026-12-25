@@ -18,13 +18,13 @@ public sealed partial class Arena // 카드를 선택하고 전장으로 이동�
         {
             Rect r=CardSlot(i,held.Count); var card=held[i]; // 카드의 위치와 정의를 찾는다.
             Face(r,card,!game.Locked && (drag==i || r.Contains(evt.mousePosition))); // 손패의 글자와 원화를 같은 영역에 그린다.
-            if(!game.Locked && evt.type==EventType.MouseDown && r.Contains(evt.mousePosition)){if(evt.button==1) game.Hand.Discard(i); else drag=i;evt.Use();} // 우클릭은 버리고 좌클릭은 집는다.
+            if(draft==null && !game.Locked && evt.type==EventType.MouseDown && r.Contains(evt.mousePosition)){if(evt.button==1) Cue(game.Hand.Discard(i)?"02":"04"); else drag=i;evt.Use();} // 우클릭은 버리고 좌클릭은 집는다.
         }
         for(int i=0;i<Board.Count;i++) // 각 칸에서 놓기와 취소를 판정한다.
         {
-            if(!Tile(i).Contains(evt.mousePosition)) continue; // 커서 아래의 칸만 검사한다.
+            if(draft!=null || !Tile(i).Contains(evt.mousePosition)) continue; // 커서 아래의 칸만 검사한다.
             if(game.CanPlace(drag,i)) Art("Tile/AllyActive",Tile(i)); // 가능한 배치만 강조한다.
-            if(evt.type==EventType.MouseUp && drag>=0) game.Place(drag,i); // 놓는 순간에만 배치한다.
+            if(evt.type==EventType.MouseUp && drag>=0) Cue(game.Place(drag,i)?"02":"04"); // 놓는 순간에만 배치한다.
             if(evt.type==EventType.MouseDown && drag<0 && game.Undo(i)) evt.Use(); // 배치한 아군을 클릭하면 취소한다.
         }
         if(evt.type==EventType.MouseUp) drag=-1; // 영역 밖에 놓아도 끌기를 해제한다.

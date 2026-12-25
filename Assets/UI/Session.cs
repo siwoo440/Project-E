@@ -23,12 +23,14 @@ public sealed partial class Arena // 새 게임과 이어하기를 구분한다.
                 catch(System.Exception){saveError="새 게임 저장 실패";} // 저장 실패를 표시한다.
             }
         }
-        if(existing && Button(new Rect(84,423,350,86),"이어하기")) // 마지막으로 저장된 진행을 선택한다.
+        GUI.enabled=existing && draft==null; // 저장 파일이 없으면 이어하기를 비활성화한다.
+        if(Button(new Rect(84,423,350,86),"이어하기") && existing) // 마지막으로 저장된 진행을 선택한다.
         {
             try{profile=Profile.Load(SavePath);screen="Lobby";} // 초안의 유효성을 다시 확인한다.
             catch(System.Exception){try{profile=Profile.Load(SavePath+".bak");saveError="백업으로 복구";screen="Deck";}catch(System.Exception){saveError="저장 파일 확인 필요";}} // 손상된 파일을 덮어쓰지 않는다.
         }
-        Label(new Rect(15,540,490,62),saveError); return true; // 전투 입력을 차단한다.
+        GUI.enabled=draft==null;if(Button(new Rect(84,515,350,78),"설정"))Settings(true); // 전투 없이도 언어와 소리를 바꾼다.
+        Label(new Rect(15,598,490,62),saveError); return true; // 전투 입력을 차단한다.
     }
     void OpenGame(){saveError="";replace=false;screen="Battle";page=0;Begin();} // 이번 경기의 임시 상태를 초기화한다.
 }

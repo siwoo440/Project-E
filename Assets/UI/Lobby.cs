@@ -14,10 +14,10 @@ public sealed partial class Arena // 타이틀과 아카데미 로비를 연결�
         }
         GUI.DrawTexture(rect,image,mode,true); // 투명한 부분은 배경을 유지한다.
     }
-    static bool Button(Rect r,string name,int size=21) // 금장 버튼과 입력 영역을 일치시킨다.
+    bool Button(Rect r,string name,int size=21) // 금장 버튼과 입력 영역을 일치시킨다.
     {
         Art("Blue",r);if(r.Contains(Event.current.mousePosition))Fill(r,new Color(1,1,1,.11f)); // 마우스 위치에 반응한다.
-        Label(r,name,size);return GUI.Button(r,"",GUIStyle.none); // 버튼 위에 글자를 그린 후 클릭을 받는다.
+        Label(r,name,size);bool click=GUI.Button(r,"",GUIStyle.none);if(click)Cue("01");return click; // 버튼 위에 글자를 그린 후 클릭을 받는다.
     }
     void Lobby() // 경기와 카드 관리로 연결되는 출전 준비 화면이다.
     {
@@ -29,10 +29,10 @@ public sealed partial class Arena // 타이틀과 아카데미 로비를 연결�
         {
             for(int i=0;i<Match.Names.Length;i++) // 기획서 순서대로 나열한다.
             {
-                bool open=profile.Unlocked>i;GUI.enabled=open; // 이전 경기를 클리어해야 해금한다.
+                bool open=profile.Unlocked>i;GUI.enabled=open && draft==null; // 이전 경기를 클리어해야 해금한다.
                 if(Button(new Rect(102,262+i*72,428,65),(i+1)+"   "+Match.Names[i]+(open?"":"    · 잠김"))){selectedStage=i+1;OpenGame();} // 고른 경기를 시작한다.
             }
-            GUI.enabled=true;if(Button(new Rect(166,573,300,62),"로비로"))screen="Lobby"; // 로비로 돌아간다.
+            GUI.enabled=draft==null;if(Button(new Rect(166,573,300,62),"로비로"))screen="Lobby"; // 로비로 돌아간다.
         }
         else // 아카데미의 기능을 고른다.
         {

@@ -4,8 +4,10 @@ public sealed partial class Arena // 자동 행동을 시간 순서대로 재생
     float due,cutUntil; // 다음 동작 시각을 저장한다.
     void Update() // 게임 프레임당 한 번만 상태를 전진시킨다.
     {
+        Soundtrack();if(draft!=null)return; // 멈춘 동안에는 전투 판정을 중단한다.
+        Time.timeScale=screen=="Battle"?prefs.Rate:1f; // 시간에 따라 동작과 애니메이션이 함께 빨라진다.
         if(screen!="Battle" || Time.time<cutUntil || game==null || !game.Locked || Time.time<due || game.Fight.Ended) return; // 대기 중에는 진행하지 않는다.
-        game.Fight.Act(); due=Time.time+.42f; // 움직임과 타격을 구분할 간격을 둔다.
+        game.Fight.Act();if(game.Fight.Victim!=null)Cue("05");if(game.Fight.Ended)Cue("09"); due=Time.time+.42f; // 움직임과 타격을 구분할 간격을 둔다.
     }
     void TurnAction() // 준비와 결과 확인 입력을 받는다.
     {
@@ -22,7 +24,7 @@ public sealed partial class Arena // 자동 행동을 시간 순서대로 재생
         var r=new Rect(1086,570,174,75); // 우측 하단을 조작 영역으로 정한다.
         if(!game.Locked) // 배치는 명령을 확정하기 전까지 허용한다.
         {
-            if(EndTurn(r) || (Event.current.type==EventType.KeyDown && Event.current.keyCode==KeyCode.Return)){drag=-1;game.Confirm();if(game.Fuse)cutUntil=Time.time+2;due=Time.time+.5f;} // 배치를 실행한다.
+            if(EndTurn(r) || (draft==null && Event.current.type==EventType.KeyDown && Event.current.keyCode==KeyCode.Return)){drag=-1;game.Confirm();Cue(game.Fuse?"08":"03");if(game.Fuse)cutUntil=Time.time+2;due=Time.time+.5f;} // 배치를 실행한다.
         }
         else if(game.Fight.Ended) // 결과를 정산한다.
         {

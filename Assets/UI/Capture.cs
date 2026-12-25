@@ -40,7 +40,15 @@ public sealed partial class Arena // 실제 게임 창의 프레임 버퍼만 �
         {
             if(!System.Text.RegularExpressions.Regex.IsMatch(key,"^[A-Za-z0-9_]+$")) continue; // 파일명에 경로 문자를 허용하지 않는다.
             profile=new Profile{Unlocked=4}; selectedStage=1; // 검수용 프로필은 실제 저장과 분리한다.
-            screen=key; // 검수하려는 화면을 연다.
+            draft=null;prefs=new Options();Time.timeScale=1;screen=key; // 검수하려는 화면을 연다.
+            if(key=="Settings") // 결과와 복원 상태를 비교한다.
+            {
+                screen="Battle";Begin();Settings(true);draft.Mute=true;draft.Speed=2;Settings(false); // 변경 후 취소를 시험한다.
+                if(prefs.Mute || prefs.Speed!=0)throw new System.InvalidOperationException("설정 취소 오류"); // 취소한 설정이 남는지 감시한다.
+                var saved=JsonUtility.FromJson<Options>(JsonUtility.ToJson(new Options{Speed=2,Music=21,English=true})); // 게임 설정과 같은 방식으로 변환한다.
+                if(saved.Speed!=2 || !saved.English || saved.Music!=21)throw new System.InvalidOperationException("설정 복구 오류"); // 저장 전후를 비교한다.
+                Settings(true); // 일시정지와 음량 옵션을 표시한다.
+            } // 설정과 일시정지를 동시에 확인한다.
             if(key=="Lesson")Enroll(); // 첫 학습 화면을 확인한다.
             if(key=="Boss"){selectedStage=4;screen="Battle";Begin();game.EnemyHp=3;game.Plans.Clear();game.Turn=3;game.Enemies();} // 체력 절반이 된 카이의 전환을 확인한다.
             if(key=="Practice"){selectedStage=2;screen="Battle";Begin();} // 열정관의 공개 편성을 검수한다.
