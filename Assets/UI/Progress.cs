@@ -8,12 +8,7 @@ public sealed partial class Arena // 결과와 단일 저장 슬롯을 연결한
     bool Record() // 확정된 결과만 저장한다.
     {
         if(game.Saved) return true; // 이미 저장된 결과를 다시 쓰지 않는다.
-        if(game.Attempt!=profile.Last && game.Result>0) // 최초 승리의 추가 보상을 화면용으로 기억한다.
-        {
-            if(game.Stage==4 || (game.Stage==2 && profile.Unlocked==2))game.Extra="인장 +1"; // 보스 보상과 첫 실습 보상을 구분한다.
-            else if(game.Stage==profile.Unlocked)game.Extra=game.Stage==1?"파이어스파크 +1":"블레이즈 워리어 +1"; // 첫 카드 이름을 표시한다.
-        }
-        if(game.Attempt!=profile.Last) game.Gain=profile.Award(game.Attempt,game.Result,game.Stage); // 저장 재시도와 재지급을 구분한다.
+        game.SetRewards(profile); // 보상 계산과 저장 재시도를 분리하고 실제 지급한 항목을 기록한다.
         try{if(!capturing) profile.Save(SavePath); game.Saved=true;saveError=""; return true;} // 저장 완료 후 재도전을 허용한다.
         catch(System.Exception){saveError="저장 실패 · 다시 시도"; return false;} // 정상 파일을 보존하고 실패를 표시한다.
     }

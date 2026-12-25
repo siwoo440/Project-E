@@ -110,6 +110,16 @@ Esc로 일시정지한 뒤 같은 경기 재시작 또는 로비 복귀를 고�
 
 ![고정 덱 안내](Docs/Screenshots/StageIntro.png)
 
+### 승패에 따른 결과와 실제 지급 보상 표시
+
+결과창에서 양쪽 잔여 HP와 획득한 카드·골드·인장, 해금 경기를 확인합니다. 저장에 실패하면 같은 보상을 중복 지급하지 않고 다시 저장할 수 있습니다.
+
+![일반전 패배](Docs/Screenshots/ResultLoss.png)
+
+![카드 첫 보상](Docs/Screenshots/ResultRare.png)
+
+![영문 결과](Docs/Screenshots/ResultEN.png)
+
 ## 게임 화면
 
 Unity의 Battle 장면에서 게임 상태에 따라 아래 화면으로 전환합니다.
@@ -294,7 +304,8 @@ Unity의 Battle 장면에서 게임 상태에 따라 아래 화면으로 전환�
 | [42일차](https://github.com/siwoo440/Project-E/blob/b7547acfe1c5a2fdb990b6d4b12b3fdeffdc7106/README.md) | 덱 세 칸 저장과 카드 상세 편집 | 덱 편성 · 두 번째 덱 초안 · 도감 상세 · 영어 덱 편성 |
 | [43일차](https://github.com/siwoo440/Project-E/blob/9eed661b94275fc06ae47e95af28a25259aaee11/README.md) | 진영별 시너지 조건과 활성 효과 | 진영별 효과 · 조건 미달 · 덱 편성 · undefined · undefined · 이동 예상 경로 · 공격 대상 · 전장 상세 |
 | [44일차](https://github.com/siwoo440/Project-E/blob/a3f880a7aeead5bbd71523c428fcc9a9a2bddbbd/README.md) | 직접 조작하는 소환 실습 | 첫 배치 · 두 번째 소환 · 밀어내기 · 배치 취소 실습 · 시너지 실습 |
-| 45일차 | 경기별 상대 편성과 보상 미리보기 | 경기 선택 · 해금 조건 · 고정 덱 안내 |
+| [45일차](https://github.com/siwoo440/Project-E/blob/3f54e38b23334132e5570c073f81b7bb7d5ddb1e/README.md) | 경기별 상대 편성과 보상 미리보기 | 경기 선택 · 해금 조건 · 고정 덱 안내 |
+| 46일차 | 승패에 따른 결과와 실제 지급 보상 표시 | 경기 결과 · 보스전 승리 · 일반전 패배 · 카드 첫 보상 · 영문 결과 |
 
 ## Windows 데모 0.1.0 검증
 
