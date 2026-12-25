@@ -3,7 +3,7 @@ public sealed partial class Arena // 결과와 단일 저장 슬롯을 연결한
 {
     Profile profile=new Profile(); // 실행 중의 상태를 보관한다.
     bool capturing; // 검사용 실행에서 실제 플레이어의 저장을 보호한다.
-    string SavePath => capturing?System.IO.Path.Combine(Application.temporaryCachePath,"review-profile.xml"): System.IO.Path.Combine(Application.persistentDataPath,"profile.xml"); // 저장 슬롯 경로를 정한다.
+    string SavePath => SlotPath(saveSlot); // 저장 슬롯 경로를 정한다.
     string saveError=""; // 오류가 발생하면 재시도를 안내한다.
     bool Record() // 확정된 결과만 저장한다.
     {

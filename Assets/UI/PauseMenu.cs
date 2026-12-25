@@ -6,6 +6,7 @@ public sealed partial class Arena // 실제 경기와 모의 검수에서 같은
     bool CanInterrupt => draft!=null && screen=="Battle" && game!=null && !game.Finished; // 결산 완료 경기에서 보상을 우회할 수 없게 한다.
     void PauseEscape() // 확인창이 열려 있으면 먼저 그 창만 닫는다.
     {
+        if(screen=="Start" && draft==null && (replace || exitPrompt || slotPicker)){replace=exitPrompt=slotPicker=false;return;} // Esc로 저장 변경과 덮어쓰기 등 확인을 취소한다.
         if(draft!=null && pauseChoice!=PauseChoice.None)pauseChoice=PauseChoice.None; // 작성 중인 옵션과 정지 상태를 유지한다.
         else Settings(draft==null); // 정지 메뉴 자체를 닫을 때는 설정을 원래대로 돌린다.
     }

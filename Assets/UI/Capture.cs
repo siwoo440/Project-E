@@ -63,6 +63,7 @@ public sealed partial class Arena // 실제 게임 창의 프레임 버퍼만 �
     }
     void CaptureScreenState(string key) // 한 장면의 검색 조건과 설정이 다른 촬영에 섞이지 않게 한다.
     {
+        saveSlot=0;slotPicker=false; // 촬영마다 처음 슬롯을 가리키고 선택 패널을 닫는다.
         profile=new Profile{Unlocked=4};selectedStage=1; // 실사용 저장을 열지 않고 새 검수 프로필을 만든다.
         draft=null;prefs=new Options();Time.timeScale=1;screen=key; // 배속과 언어를 기본값으로 되돌린다.
         videoOpen=videoPicked=false; // 화면 설정을 촬영한 뒤 다른 검수 화면으로 상태를 넘기지 않는다.
@@ -159,6 +160,7 @@ public sealed partial class Arena // 실제 게임 창의 프레임 버퍼만 �
             }
             if(key=="Balance" || key=="BalanceEN"){prefs.English=key=="BalanceEN";InspectBalance(42);} // 실제 216경기의 검수 결과를 두 언어로 확인한다.
             if(key=="Video" || key=="VideoEN" || key=="VideoDefault" || key=="DisplaySettings")VerifyDisplay(key); // 화면 선택과 취소를 검증한 뒤 임시 선택만 촬영한다.
+            if(key=="Saves" || key=="SavesEN"){screen="Start";prefs.English=key=="SavesEN";replace=true;ChooseSlot(1);if(saveSlot!=1 || replace)throw new System.InvalidOperationException("슬롯 전환 오류");slotPicker=true;} // 덮어쓰기 경고가 사라진 두 번째 저장 칸을 확인한다.
             if(key=="Battle"){Begin();game.Place(2,9);game.Place(2,15);} // 실제 배치 규칙으로 두 기를 놓는다.
             yield return null;yield return null;yield return new WaitForEndOfFrame(); // 글꼴과 사용자 인터페이스가 그려지길 기다린다.
             yield return new WaitForSecondsRealtime(.4f);yield return new WaitForEndOfFrame(); // 그래픽 장치가 초기화될 때까지 기다린다.

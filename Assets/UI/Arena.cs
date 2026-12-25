@@ -9,6 +9,7 @@ public sealed partial class Arena : MonoBehaviour // 전투 장면의 화면과 
     {
         korean=Font.CreateDynamicFontFromOSFont(new[]{"Malgun Gothic","Arial"},26); // 운영체제의 한글 글꼴을 사용한다.
         capturing=System.Array.IndexOf(System.Environment.GetCommandLineArgs(),"-projectEScreens")>=0; // 촬영 모드를 미리 판별한다.
+        saveSlot=capturing?0:Mathf.Clamp(PlayerPrefs.GetInt("ProjectE.LastSlot",0),0,2); // 마지막으로 사용한 유효 슬롯을 가리킨다.
         NumberText.Load(korean,capturing); // 번들에 포함된 숫자 글꼴과 대체 글꼴을 등록한다.
         AudioSetup(); // 촬영 음소거를 첫 프레임부터 유지한다.
         Application.targetFrameRate=60; // 기본 프레임 속도를 설정한다.
