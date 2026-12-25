@@ -1,0 +1,37 @@
+using UnityEngine; // 장면과 사용자 입력을 연결한다.
+
+public sealed partial class Arena : MonoBehaviour // 전투 장면의 화면과 이벤트를 관리한다.
+{
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)] // 장면을 연 직후 화면을 준비한다.
+    static void Launch() => new GameObject("Project E").AddComponent<Arena>(); // 별도 프리팹 없이 게임을 실행한다.
+    Font korean; // 한글을 표시할 글꼴을 보관한다.
+    void Awake() // 게임을 처음 열 때 렌더링을 설정한다.
+    {
+        korean=Font.CreateDynamicFontFromOSFont(new[]{"Malgun Gothic","Arial"},26); // 운영체제의 한글 글꼴을 사용한다.
+        Application.targetFrameRate=60; // 기본 프레임 속도를 설정한다.
+    }
+    static Rect Tile(int i) => new Rect(160+(Board.X(i)-1)*138,126+(Board.Y(i)-1)*88,135,85); // 전장의 칸을 논리 화면 좌표에 대응시킨다.
+    static void Fill(Rect r,Color color) // 지정한 영역에 단색 배경을 표시한다.
+    {
+        var old=GUI.color; GUI.color=color; // 원래 색을 보관하고 임시 색을 지정한다.
+        GUI.DrawTexture(r,Texture2D.whiteTexture); GUI.color=old; // 사각형을 그린 다음 색을 복구한다.
+    }
+    static void Label(Rect r,string text,int size=20) // 크기를 지정한 중앙 정렬 텍스트를 표시한다.
+    {
+        var style=new GUIStyle(GUI.skin.label){alignment=TextAnchor.MiddleCenter,fontSize=size,fontStyle=FontStyle.Bold,wordWrap=true}; // 글자 크기와 정렬을 지정한다.
+        GUI.Label(r,text,style); // 문자열을 출력한다.
+    }
+    void OnGUI() // 화면 비율에 맞춰 전장을 그린다.
+    {
+        float scale=Mathf.Min(Screen.width/1280f,Screen.height/720f); // 기본 해상도의 비율을 유지한다.
+        GUI.matrix=Matrix4x4.TRS(new Vector3((Screen.width-1280*scale)/2,(Screen.height-720*scale)/2,0),Quaternion.identity,new Vector3(scale,scale,1)); // 여백을 균등하게 나눈다.
+        if(korean!=null) GUI.skin.font=korean; // 한글 글꼴을 적용한다.
+        GUI.skin.button.fontSize=18; // 버튼의 기본 글자 크기를 정한다.
+        for(int i=0;i<Board.Count;i++) // 전장의 28칸을 표시한다.
+        {
+            Fill(Tile(i),Board.Home(i)?new Color(.14f,.39f,.78f):Board.X(i)==4?Color.gray:new Color(.76f,.22f,.28f)); // 각 진영을 색으로 구별한다.
+        }
+        Overlay(); // 전투 정보를 전장 위에 표시한다.
+    }
+    partial void Overlay(); // 추가 정보 표시에 사용할 지점을 선언한다.
+}
