@@ -26,7 +26,9 @@ public sealed partial class Arena // 카드를 선택하고 전장으로 이동�
             if(evt.type==EventType.MouseDown && drag<0 && game.Undo(i)) evt.Use(); // 배치한 아군을 클릭하면 취소한다.
         }
         if(evt.type==EventType.MouseUp) drag=-1; // 영역 밖에 놓아도 끌기를 해제한다.
-        foreach(var u in game.Plans) Label(Tile(u.Cell),u.Card.Name+"\n"+u.Attack+" / "+u.Hp,16); // 전장 위의 유닛을 그린다.
+        Unit ghost=null; // 놓을 칸의 유닛을 임시 생성한다.
+        for(int i=0;i<Board.Count;i++) if(Tile(i).Contains(evt.mousePosition) && game.CanPlace(drag,i)) ghost=new Unit(held[drag],i); // 배치 가능한 칸에서만 예측한다.
+        foreach(var u in game.Locked?game.Fight.Units:game.Preview(ghost)) Label(Tile(u.Cell),u.Card.Name+"\n"+u.Attack+" / "+u.Hp,16); // 확정 전에는 예측 위치를 보여 준다.
         Hud(); // 손패와 편성 상태를 그린다.
     }
 }

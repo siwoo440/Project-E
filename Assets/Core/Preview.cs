@@ -1,0 +1,31 @@
+using System.Collections.Generic; // 예측 결과를 별도 목록으로 만든다.
+using System.Linq; // 같은 행의 가장 가까운 적을 찾는다.
+public sealed partial class Match // 배치 순서에 따라 효과 예측을 반복 계산한다.
+{
+    public Combat Fight; // 확정 시점의 전투 상태를 보관한다.
+    public static void Push(List<Unit> units,Unit actor,int range) // 밀어내기 대상과 목적지를 구한다.
+    {
+        int dir=actor.Enemy?-1:1; // 상대 진영의 방향을 구한다.
+        var target=units.Where(u=>u.Enemy!=actor.Enemy && Board.Y(actor.Cell)==Board.Y(u.Cell) && (u.Cell-actor.Cell)*dir>0 && Board.Distance(actor.Cell,u.Cell)<=range).OrderBy(u=>Board.Distance(actor.Cell,u.Cell)).FirstOrDefault(); // 사거리 안의 정면 적을 고른다.
+        if(target==null) return; // 대상이 없으면 아무것도 바꾸지 않는다.
+        int next=Board.Cell(Board.X(target.Cell)+dir,Board.Y(target.Cell)); // 한 칸 뒤의 좌표를 구한다.
+        if(next<0 || units.Any(u=>u.Cell==next)) target.Hp-=2; else target.Cell=next; // 막히면 피해를 준다.
+        if(target.Hp<=0) units.Remove(target); // 전투 전에 쓰러진 적을 제거한다.
+    }
+    public List<Unit> Preview(Unit ghost=null) // 확정 전 배치 결과를 새 사본으로 계산한다.
+    {
+        var list=Plans.Select(u=>u.Copy()).ToList(); // 원래 명령을 변형하지 않는다.
+        if(ghost!=null) list.Add(ghost.Copy()); // 끌고 있는 한 장까지 예측한다.
+        foreach(var u in list.ToArray()) // 원래 배치 순서를 유지한다.
+        {
+            if(!list.Contains(u)) continue; // 먼저 제거된 유닛을 건너뛴다.
+            if(u.Card.Art=="EX-01") Push(list,u,2); // 탄야의 밀어내기를 적용한다.
+        }
+        return list; // 예측 상태를 돌려준다.
+    }
+    public void Confirm() // 동일 명령의 중복 적용을 막는다.
+    {
+        if(Locked || !Hand.Ready) return; // 아직 교환 중이면 확정하지 않는다.
+        Fight=new Combat(Preview()); Locked=true; // 예측과 동일한 전투 상태를 확정한다.
+    }
+}
