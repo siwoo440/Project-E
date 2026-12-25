@@ -16,7 +16,7 @@ public sealed partial class Match // 한 경기 안의 배치 명령을 처리�
     public readonly List<Unit> Plans=new List<Unit>(); // 확정 전 배치를 순서대로 보관한다.
     public bool Locked; // 자동 전투 중에는 입력을 막는다.
     public int MaxMp => System.Math.Min(10,Turn+4); // 기본 최대 마나를 계산한다.
-    public Match(Hand hand){Hand=hand;} // 준비된 덱을 사용한다.
+    public Match(Hand hand){Hand=hand;Deck=hand.Held.Concat(hand.DrawPile).ToArray();} // 최초 편성 수량을 저장한다.
     public bool CanPlace(int index,int cell) => Hand.Ready && !Locked && Board.Home(cell) && index>=0 && index<Hand.Held.Count && Hand.Held[index].Cost<=Mp && !Plans.Any(u=>u.Cell==cell); // 자원과 빈칸 여부를 검사한다.
     public bool Place(int index,int cell) // 합법적인 배치만 예약한다.
     {

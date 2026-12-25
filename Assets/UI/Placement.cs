@@ -16,7 +16,7 @@ public sealed partial class Arena // 카드를 선택하고 전장으로 이동�
             Rect r=CardSlot(i,held.Count); var card=held[i]; // 카드의 위치와 정의를 찾는다.
             Fill(r,i==drag?new Color(.75f,.46f,.06f):new Color(.13f,.23f,.45f)); // 선택된 카드를 구분한다.
             Label(r,card.Name+"\nMP "+card.Cost+"\n"+card.Attack+" / "+card.Hp,17); // 이름과 비용을 표시한다.
-            if(!game.Locked && evt.type==EventType.MouseDown && r.Contains(evt.mousePosition)){drag=i;evt.Use();} // 카드를 집는다.
+            if(!game.Locked && evt.type==EventType.MouseDown && r.Contains(evt.mousePosition)){if(evt.button==1) game.Hand.Discard(i); else drag=i;evt.Use();} // 우클릭은 버리고 좌클릭은 집는다.
         }
         for(int i=0;i<Board.Count;i++) // 각 칸에서 놓기와 취소를 판정한다.
         {
@@ -27,6 +27,6 @@ public sealed partial class Arena // 카드를 선택하고 전장으로 이동�
         }
         if(evt.type==EventType.MouseUp) drag=-1; // 영역 밖에 놓아도 끌기를 해제한다.
         foreach(var u in game.Plans) Label(Tile(u.Cell),u.Card.Name+"\n"+u.Attack+" / "+u.Hp,16); // 전장 위의 유닛을 그린다.
-        Label(new Rect(0,15,400,60),"MP "+game.Mp+" / "+game.MaxMp); // 남은 마나를 표시한다.
+        Hud(); // 손패와 편성 상태를 그린다.
     }
 }
