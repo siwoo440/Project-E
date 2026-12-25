@@ -119,6 +119,7 @@ public sealed partial class Arena // 실제 게임 창의 프레임 버퍼만 �
         if(Application.platform==RuntimePlatform.WindowsPlayer) EnumThreadWindows(GetCurrentThreadId(),PrepareSurface,System.IntPtr.Zero); // 본인 게임 창만 백그라운드로 유지한다.
         while(paints<5 && Time.realtimeSinceStartup<9f) yield return null; // 실제 출력 완료를 확인한다.
         if(paints<5){Application.Quit(2);yield break;} // 렌더링이 없으면 빈 이미지를 생성하지 않는다.
+        foreach(string grade in CardCatalog.Grades)if(ArtTexture("Icon/Grade"+grade)==null)throw new System.InvalidOperationException("등급 이미지 누락 "+grade); // 화면을 찍기 전에 네 종류의 글자 원화를 검사한다.
         Debug.Log("Capture "+SystemInfo.graphicsDeviceName+" "+Screen.width+" x "+Screen.height); // 검수한 장치와 해상도를 기록한다.
         string dir=Path.Combine(Application.dataPath,"..","Captures");Directory.CreateDirectory(dir); // 게임 내부에 별도 캡처 폴더를 만든다.
         foreach(string key in args[index+1].Split(',')) // 변경된 장면만 요청 순서대로 저장한다.

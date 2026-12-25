@@ -32,6 +32,7 @@ public sealed partial class Arena // 전투 손패의 원화와 금테를 카드
         Art("Frame/Hand",r); // 전투 손패와 같은 금색 프레임과 하단 명판을 사용한다.
         Art("Control/Tab",new Rect(r.x-2,r.y+5,27,23)); // 왼쪽 위에 남색 마나 배지를 올린다.
         Label(new Rect(r.x-1,r.y+4,22,24),card.Cost.ToString(),15); // 숫자 전용 글꼴로 마나 비용만 표시한다.
+        CornerGrade(r,card.Rarity,23); // 카드 목록에서 우측 상단에 등급별 글자 이미지를 붙인다.
         GridCardName(new Rect(r.x+5,r.y+99,r.width-10,21),card); // 원화와 수치 사이의 명판을 사용한다.
         Mark(r.x+9,r.y+118,"Attack",card.Attack.ToString(),39); // 검 오른쪽에 기본 공격력을 표시한다.
         Mark(r.xMax-48,r.y+118,"Defense",card.Hp.ToString(),39); // 방패 오른쪽에 기본 체력을 표시한다.

@@ -25,6 +25,7 @@ public sealed partial class Arena // 같은 수치와 아이콘을 여러 화면
         Art("Frame/Hand",r); // 금테와 하단 능력치 판을 덮는다.
         if(shortMp)Fill(new Rect(r.x+5,r.y+6,r.width-10,r.height*.60f),new Color(.04f,.06f,.12f,.55f)); // 마나가 부족할 때 그림을 어둡게 한다.
         if(shortMp)Fill(new Rect(r.x+2,r.y+5,29,29),new Color(.73f,.035f,.09f));else Art("Control/Tab",new Rect(r.x-2,r.y+5,32,29));Label(new Rect(r.x,r.y+3,25,31),c.Cost.ToString(),17); // 비용을 원화 왼쪽 위에 놓는다.
+        CornerGrade(r,c.Rarity,26); // 왼쪽 비용과 구분해 오른쪽에 희귀도를 표시한다.
         Ink(new Rect(r.x+3,r.yMax-61,r.width-6,31),c.Name,c.Name.Length>7?12:14); // 이름을 공격력 위에 표시한다.
         Mark(r.x+14,r.yMax-32,"Attack",c.Attack.ToString(),43);Mark(r.xMax-55,r.yMax-32,"Defense",c.Hp.ToString(),43); // 기본 공격력과 체력을 그린다.
     }

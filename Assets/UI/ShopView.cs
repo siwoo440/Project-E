@@ -19,6 +19,7 @@ public sealed partial class Arena // 아카데미 상점의 선택과 확인 상
     {
         Art("Frame/Panel",box); // 원화 주위에 밝은 금장 테두리를 둔다.
         Art("Units/"+card.Art,new Rect(box.x+14,box.y+14,box.width-28,box.height-65),ScaleMode.ScaleToFit); // 잘리지 않도록 소환수의 비율을 유지한다.
+        CornerGrade(new Rect(box.x+9,box.y+10,box.width-20,box.height-20),card.Rarity,35); // 단품과 구매 결과 카드에 등급을 표시한다.
         Ink(new Rect(box.x+8,box.yMax-49,box.width-16,37),card.Name,box.width<200?15:19); // 화면 폭에 맞게 이름의 크기를 조정한다.
     }
     void ShopItem() // 단품과 팩의 지급 방식 및 현재 환산 설정을 표시한다.
@@ -39,7 +40,7 @@ public sealed partial class Arena // 아카데미 상점의 선택과 확인 상
         if(c!=null) // 실제 구매 대상을 결제하기 전에 확인한다.
         {
             ShopCard(c,new Rect(535,207,275,277)); // 확정 지급 카드를 크게 보여 준다.
-            Ink(new Rect(827,227,359,47),c.Rarity+"  ·  "+TraitName(c.Trait)+"  ·  "+c.Faction,19); // 소속과 희귀도를 알린다.
+            Ink(new Rect(827,227,359,47),TraitName(c.Trait)+"  ·  "+c.Faction,19); // 특징과 소속을 알린다.
             Ink(new Rect(827,281,359,45),"MP "+c.Cost+"     ATK "+c.Attack+"     HP "+c.Hp,20); // 전투 수치를 비교할 수 있게 한다.
             Ink(new Rect(827,334,359,45),(en?"Owned ":"보유 ")+profile.Owned(c)+(en?"   /   Deck limit ":"   /   편성 한도 ")+Profile.Limit(c),18); // 보유량과 편성 한도를 분리해 표시한다.
             bool excess=profile.ConvertExtras && profile.Owned(c)>=Profile.Limit(c); // 현재 구매가 바로 골드로 전환되는지 미리 계산한다.
@@ -54,7 +55,7 @@ public sealed partial class Arena // 아카데미 상점의 선택과 확인 상
                 Art("Faction/"+examples[i],new Rect(cover.x+19,cover.y+17,90,113),ScaleMode.ScaleToFit); // 문장 원화의 가로세로 비율을 유지한다.
             }
             Ink(new Rect(503,376,701,41),en?"3 random cards   ·   Repeats possible":"무작위 카드 3장   ·   같은 카드가 나올 수 있습니다",19); // 중복 가능성을 안내한다.
-            Ink(new Rect(511,427,685,42),selected.Odds,18); // 실제 편성된 등급 확률을 두 자리까지 표시한다.
+            GradeOdds(selected); // 실제 편성된 등급 확률을 두 자리까지 표시한다.
         }
         Ink(new Rect(505,502,714,38),(en?"Convert extras   ":"초과 카드 자동 환산   ")+(profile.ConvertExtras?"ON":"OFF"),17); // 도감에서 변경할 수 있는 처리 상태를 확인한다.
     }

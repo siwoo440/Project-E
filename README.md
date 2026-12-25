@@ -40,6 +40,10 @@ Esc 또는 상단 일시정지 버튼으로 전투를 멈추고 소리, 언어, 
 
 ![특징 검색](Docs/Screenshots/TraitSearch.png)
 
+### 등급 글자 이미지와 카드 배지
+
+카드 왼쪽 위의 파란 숫자는 소환 비용입니다. 오른쪽 위에서는 은색 N, 파란색 R, 보라색 SR, 금색 SSR로 등급을 확인할 수 있습니다. 덱 필터와 소환수 도감, 상점의 카드 팩 확률에도 같은 글자 이미지를 사용합니다.
+
 ## 게임 화면
 
 Unity의 Battle 장면에서 게임 상태에 따라 아래 화면으로 전환합니다.
@@ -451,7 +455,8 @@ Esc로 일시정지한 뒤 같은 경기 재시작 또는 로비 복귀를 고�
 | [52일차](https://github.com/siwoo440/Project-E/blob/34b4b32f0ccd5e7411ddd18769b2c8e1e2145252/README.md) | 캠페인 저장 슬롯 세 칸과 백업 복구 | 시작 화면 · 저장 슬롯 선택 |
 | [53일차](https://github.com/siwoo440/Project-E/blob/450c5c57e2e42e04d53cc890cb8c7a6cfcedc231/README.md) | 로비 업적과 상대별 초상 및 대사 | 로비와 실습 업적 · 상대별 경기 안내 · 전투와 결과의 초상 · 상점의 재화 아이콘 등 40개 화면 |
 | [54일차](https://github.com/siwoo440/Project-E/blob/aea8f1d64725280ef42edadef659d4cae0aeabed/README.md) | 덱 편성 카드에 손패 디자인 적용 | 덱 편성 · 영어 덱 편성 · SR 필터 · 두 번째 덱 |
-| 55일차 | 전투 카드 더미와 소환수 특징 시너지 | 더미와 특징 설명 · 덱과 도감 · 실습 · 전투 및 결과 · 상점 · 자동 모의전 |
+| [55일차](https://github.com/siwoo440/Project-E/blob/a90ce4b8f4e0e76da148baa85d22dfd3355118c3/README.md) | 전투 카드 더미와 소환수 특징 시너지 | 더미와 특징 설명 · 덱과 도감 · 실습 · 전투 및 결과 · 상점 · 자동 모의전 |
+| 56일차 | 등급 글자 이미지와 카드 배지 | 덱 편성 · 소환수 도감 · 상점 · 전투 |
 
 ## Windows 데모 0.1.0 검증
 

@@ -16,6 +16,7 @@ public sealed class ShopOffer // 구매를 검토할 당시의 상품과 가격�
     public readonly Card Single; // 한 장을 확정 지급하는 경우에만 대상을 표시한다.
     public readonly int Gold,Seals; // 골드와 인장을 각각 별도 통화로 관리한다.
     public readonly string Faction,Odds; // 팩의 실제 후보와 확률을 화면에 제공한다.
+    public string OddsAt(int i)=>pool[i].Length==0?null:(100.0*Weights[i]/weight).ToString("0.##",CultureInfo.InvariantCulture)+"%"; // 사용 가능한 등급의 실제 추첨 비율을 한곳에서 계산한다.
     public bool Team => Goods==ShopGoods.TeamPack || Goods==ShopGoods.Seal; // 선택한 진영에 따라 내용이 달라지는 상품을 구별한다.
     public int Quantity => Single==null?3:1; // 팩 한 개에는 세 장을 각각 추첨한다.
     public ShopOffer(Profile p,ShopGoods goods,int team=0) // 현재 선수의 진행에 맞춰 진열 상품을 만든다.
@@ -34,7 +35,7 @@ public sealed class ShopOffer // 구매를 검토할 당시의 상품과 가격�
             if(picks.Length==0)throw new InvalidOperationException("단품 후보 없음"); // 후보가 없을 때 임의의 다른 등급을 판매하지 않는다.
             Single=picks[cycle%picks.Length]; // 세 경기씩 정산하면 다음 상품으로 교체한다.
         }
-        Odds=string.Join("   ",Enumerable.Range(0,Grades.Length).Where(i=>pool[i].Length>0).Select(i=>Grades[i]+" "+(100.0*Weights[i]/weight).ToString("0.##",CultureInfo.InvariantCulture)+"%")); // 화면에 표시한 확률과 추첨 가중치를 일치시킨다.
+        Odds=string.Join("   ",Enumerable.Range(0,Grades.Length).Where(i=>pool[i].Length>0).Select(i=>Grades[i]+" "+OddsAt(i))); // 화면에 표시한 확률과 추첨 가중치를 일치시킨다.
     }
     public static ShopGoods[] Stock() => ((ShopGoods[])Enum.GetValues(typeof(ShopGoods))).Where(g=>g!=ShopGoods.SuperRare || Card.All.Any(c=>c.Rarity=="SR")).ToArray(); // 현재 데이터에 있는 등급만 진열한다.
     public bool Locked(Profile p) => (Team && p.Unlocked<3) || (Goods==ShopGoods.Legendary && p.Unlocked<5); // 열정관 실습전 후 진영 상품을 열고 카이전 승리 후 전설을 연다.

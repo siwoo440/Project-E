@@ -3,7 +3,7 @@ using System.Linq; // 조건에 맞는 카드만 나열한다.
 public sealed partial class Arena // 덱 편성 화면을 제공한다.
 {
     int filter; string query=""; // 등급 필터와 이름 검색을 저장한다.
-    static readonly string[] rarity={"","N","R","SR","SSR"}; // 전체와 카드 데이터에 있는 세 가지 등급을 같은 순서로 사용한다.
+    static readonly string[] rarity={"","N","R","SR","SSR"}; // 전체와 카드 데이터에 있는 네 가지 등급을 같은 순서로 사용한다.
     static readonly string[] crests={"Passion","Nebula","Tide","Legacy"}; // 진영 표시 순서에 맞춘 문장 이름을 기억한다.
     GUIStyle searchStyle; // 검색창에 쓸 글꼴과 여백을 유지한다.
     void DeckSearch() // 검색과 등급 조작을 패널 상단에 한 줄로 정리한다.
@@ -24,11 +24,13 @@ public sealed partial class Arena // 덱 편성 화면을 제공한다.
             var clear=new Rect(field.xMax-44,field.y+6,36,36);Ink(clear,"×",22); // 검색어 오른쪽에 지우기 기호를 둔다.
             if(GUI.Button(clear,"",GUIStyle.none)){query="";GUI.FocusControl(null);Cue("01");} // 등급을 유지하고 이름 조건만 해제한다.
         }
-        for(int i=0;i<rarity.Length;i++) // 세 가지 등급과 전체 보기를 제공한다.
+        for(int i=0;i<rarity.Length;i++) // 네 가지 등급과 전체 보기를 제공한다.
         {
             var slot=new Rect(809+78*i,49,76,44); // 선택 항목의 클릭 범위가 서로 닿지 않도록 한다.
-            string title=i==0?(prefs.English?"All":"전체"):rarity[i]; // 등급 자체는 두 언어가 같은 이름을 사용한다.
-            if(ChoiceButton(slot,title,filter==i,15) && filter!=i){filter=i;Cue("01");} // 선택한 등급에만 금색과 체크를 남긴다.
+            string title=i==0?(prefs.English?"All":"전체"):""; // 등급 자체는 두 언어가 같은 이름을 사용한다.
+            bool chosen=filter==i; // 클릭 이전에 표시한 바탕과 표식의 기준점을 맞춘다.
+            if(ChoiceButton(slot,title,chosen,15) && !chosen){filter=i;Cue("01");} // 이미지 안쪽과 바깥쪽 어디서든 등급 필터를 바꾼다.
+            if(i>0)Grade(new Rect(slot.x+(chosen?23:9),ButtonFace(slot).y+8,chosen?44:58,27),rarity[i]); // 선택한 등급에만 금색과 체크를 남긴다.
         }
     }
     bool Matches(Card card) // 보유량과 등급을 먼저 확인한 뒤 이름을 비교한다.
