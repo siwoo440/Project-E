@@ -7,6 +7,15 @@ public sealed partial class Unit // 키워드와 발동 기록을 보관한다.
 public sealed partial class Combat // 피해와 사망 후 효과를 순서대로 처리한다.
 {
     readonly System.Random random=new System.Random(325); public bool Tide; // 회피 난수와 사망 회복을 관리한다.
+    public void Banish() // 전투 종료 시 살아 있는 블레이즈 에이스의 소멸을 처리한다.
+    {
+        foreach(var ace in Units.Where(u=>u.Card.Art=="EX-06").ToArray()) // 처리할 수 있는 소환수만 순회한다.
+        {
+            if(!Units.Contains(ace))continue; // 먼저 소멸한 에이스의 발동을 방지한다.
+            var weak=Units.Where(u=>u.Enemy!=ace.Enemy).OrderBy(u=>u.Hp).ThenBy(u=>u.Attack).ThenBy(u=>u.Cell).FirstOrDefault(); // 현재 체력, 공격력, 칸 번호 순서로 정한다.
+            if(weak!=null)Units.Remove(weak); // 사망 후 부활 없이 소멸시킨다.
+        }
+    }
     public void FinishHit() // 전투 종료 보너스를 적용한다.
     {
         var e=Units.Where(u=>u.Enemy).OrderByDescending(u=>u.Attack).FirstOrDefault(); // 가장 강한 적을 찾는다.
@@ -27,6 +36,7 @@ public sealed partial class Match // 배치 효과와 전투 시작 효과를 �
     void OnPlace(List<Unit> list,Unit u,System.Random random) // 교란과 밀기를 한 배치씩 처리한다.
     {
             if(u.Card.Art=="EX-03"){u.Taunt=true; u.Regen++;} // 웨이브 가디언의 상태를 부여한다.
+            if(u.Card.Art=="EX-06")foreach(var other in list.Where(v=>v.Enemy!=u.Enemy).ToArray())Disrupt(list,other,random); // 블레이즈 에이스가 반대편 전체에 교란을 준다.
             if(u.Card.Art=="EX-02") Disrupt(list,list.Where(e=>e.Enemy!=u.Enemy && Board.Y(e.Cell)==Board.Y(u.Cell)).OrderBy(e=>Board.Distance(e.Cell,u.Cell)).FirstOrDefault(),random); // 페인트폭스로 같은 행을 교란한다.
             if(!u.Enemy && Tier("성운관")>0) // 성운관 배치 효과를 처리한다.
             {

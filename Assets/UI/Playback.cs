@@ -31,10 +31,10 @@ public sealed partial class Arena // 자동 행동을 시간 순서대로 재생
             game.Settle(); // 같은 결과를 여러 번 그려도 중복 적용하지 않는다.
             string msg=game.Finished?(game.Result>0?"승리":game.Result<0?"패배":"무승부"):"턴 결과  "+(game.Delta>0?"상대":"아군")+" HP -"+Mathf.Abs(game.Delta); // 중간 턴과 최종 결과를 구분한다.
             if(game.Finished && !game.Saved && (saveError=="" || Button(r,saveError,14))) Record(); // 실패 시 직접 다시 저장한다.
-            Art("Control/Tab",new Rect(371,459,538,48)); // 결과가 배경 위에서도 선명하게 보이도록 한다.
-            Label(new Rect(380,462,520,40),msg+(game.Finished?"   골드 +"+game.Gain+"   보유 "+profile.Gold:"")); // 최종 지급액을 표시한다.
+            Art("Control/Tab",new Rect(310,459,660,48)); // 결과가 배경 위에서도 선명하게 보이도록 한다.
+            Label(new Rect(320,462,612,40),msg+(game.Finished?"   골드 +"+game.Gain+"   보유 "+profile.Gold+"   "+game.Extra:""),18); // 최종 지급액을 표시한다.
             if(game.Finished && !game.Saved) return; // 저장을 끝내야 다음 도전을 연다.
-            if(game.Finished && game.Result>0 && selectedStage<Match.Names.Length && Button(new Rect(1086,512,174,49),"다음 경기")){selectedStage++;Begin();return;} // 해금된 다음 경기를 연다.
+            if(game.Finished && game.Result>0 && profile.ValidDeck && selectedStage<Match.Names.Length && Button(new Rect(1086,512,174,49),"다음 경기")){selectedStage++;Begin();return;} // 해금된 다음 경기를 연다.
             if(game.Finished && Button(new Rect(1086,469,174,43),"로비",16))screen="Lobby"; // 로비로 돌아간다.
             if(game.Finished && Button(new Rect(1086,651,174,44),"덱 편성")) screen="Deck"; // 결과에서 덱을 조정한다.
             if(Button(r,game.Finished?"재도전":"다음 턴")){if(game.Finished) Begin(); else game.Next();} // 결과에 맞게 진행한다.

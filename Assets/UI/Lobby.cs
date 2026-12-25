@@ -24,7 +24,7 @@ public sealed partial class Arena // 타이틀과 아카데미 로비를 연결�
         Art("Campus",new Rect(0,0,1280,720)); // 동아리실을 배경으로 표시한다.
         Fill(new Rect(48,44,535,632),new Color(.035f,.08f,.22f,.89f)); // 메뉴 글자를 읽을 수 있도록 명도를 낮춘다.
         Art("Title",new Rect(140,66,350,117)); // 게임 로고를 표시한다.
-        Label(new Rect(62,191,503,59),screen=="Lobby"?"아크라이트   ·   "+profile.Gold+" G":"소환 리그   /   1막",25); // 현재 상태를 표시한다.
+        Label(new Rect(62,191,503,59),screen=="Lobby"?"아크라이트   ·   "+profile.Gold+" G     인장 "+profile.Seals:"소환 리그   /   1막",25); // 현재 상태를 표시한다.
         if(screen=="Stages") // 스테이지 선택 목록이다.
         {
             for(int i=0;i<Match.Names.Length;i++) // 기획서 순서대로 나열한다.

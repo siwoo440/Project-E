@@ -64,9 +64,15 @@ public sealed partial class Arena // 실제 게임 창의 프레임 버퍼만 �
             if(key=="Exchange"){selectedStage=2;screen="Battle";game=Match.Create(profile,2,true);picks.Clear();picks.Add(2);} // 첫 일반전의 교환 선택을 나타낸다.
             if(key=="HandEN"){screen="Battle";Begin();VerifyInput();Begin();prefs.English=true;} // 조작 검사 뒤 초기 여섯 장을 영문으로 표시한다.
             if(key=="Hand"){screen="Battle";Begin();} // 첫 턴 손패 여섯 장을 확인한다.
+            if(key=="BossWin") // 새 프로필로 보상까지 이어지는 경로를 검수한다.
+            {
+                screen="Battle";selectedStage=4;profile=new Profile(); // 새 캠페인의 초기값을 쓴다.
+                for(int stage=1;stage<=3;stage++){var prior=ReviewPath.Play(profile,stage);profile.Award(prior.Attempt,prior.Result,stage);} // 이전 경기 세 곳의 첫 보상을 받는다.
+                game=ReviewPath.Play(profile,4); // 보스 승리 후 실제 정산 동작을 사용한다.
+            }
             if(key=="Result") // 첫 경기 성공 후 화면을 별도로 남긴다.
             {
-                screen="Battle";Begin();game.Place(0,9);game.Place(1,8);game.Place(1,16);game.Place(2,2); // 비용 5를 실제로 사용한다.
+                screen="Battle";profile=new Profile();Begin();game.Place(0,9);game.Place(1,8);game.Place(1,16);game.Place(2,2); // 비용 5를 실제로 사용한다.
                 game.Confirm();while(game.Fight.Act()){}game.Settle(); // 게임 규칙으로 적 체력을 계산한다.
             }
             if(key=="Battle"){Begin();game.Place(2,9);game.Place(2,15);} // 실제 배치 규칙으로 두 기를 놓는다.
