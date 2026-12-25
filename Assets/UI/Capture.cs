@@ -41,6 +41,7 @@ public sealed partial class Arena // 실제 게임 창의 프레임 버퍼만 �
             if(!System.Text.RegularExpressions.Regex.IsMatch(key,"^[A-Za-z0-9_]+$")) continue; // 파일명에 경로 문자를 허용하지 않는다.
             profile=new Profile{Unlocked=4}; selectedStage=1; // 검수용 프로필은 실제 저장과 분리한다.
             screen=key; // 검수하려는 화면을 연다.
+            if(key=="Boss"){selectedStage=4;screen="Battle";Begin();game.EnemyHp=4;game.Plans.Clear();game.Turn=3;game.Enemies();} // 체력 절반이 된 카이의 전환을 확인한다.
             if(key=="Practice"){selectedStage=2;screen="Battle";Begin();} // 열정관의 공개 편성을 검수한다.
             if(key=="Fusion"){screen="Battle";Begin();game.Plans.Add(new Unit(Card.Get("EX-01"),16));game.Plans.Add(new Unit(Card.Get("EX-01"),15));game.Fuse=true;game.Confirm();cutUntil=Time.time+2;} // 같은 두 재료를 합체시켜 연출을 검사한다.
             if(key=="Battle"){Begin();game.Place(2,9);game.Place(2,15);} // 실제 배치 규칙으로 두 기를 놓는다.
