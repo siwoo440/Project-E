@@ -192,7 +192,7 @@ Unity의 Battle 장면에서 게임 상태에 따라 아래 화면으로 전환�
 
 이동과 공격 중에는 소환수 원화의 방향만 바꾸고 능력치와 카드는 그대로 표시합니다.
 
-![자동 전투 진행](Docs/Screenshots/Auto.png)
+![자동 전투에서 서로를 향한 양쪽 아쿠아슬라임](Docs/Screenshots/Auto.png)
 
 ### 합체 소환
 
@@ -292,7 +292,11 @@ Unity의 Battle 장면에서 게임 상태에 따라 아래 화면으로 전환�
 
 ![열정관 상대](Docs/Screenshots/StageTrial.png)
 
-![성운관 상대](Docs/Screenshots/StageNebula.png)
+성운관 모의전의 상대 편성에는 비네스 드래곤이 등장합니다.
+
+소환수 도감에서 **원화 보기 → R → 두 번째 줄 맨 오른쪽**을 선택하면 같은 소환수의 카드와 전장 이미지를 비교할 수 있습니다.
+
+![성운관 모의전의 비네스 드래곤과 상대 편성](Docs/Screenshots/StageNebula.png)
 
 ![영문 보스 안내](Docs/Screenshots/StageBossEN.png)
 
@@ -495,7 +499,8 @@ Esc로 일시정지한 뒤 같은 경기 재시작 또는 로비 복귀를 고�
 | [54일차](https://github.com/siwoo440/Project-E/blob/aea8f1d64725280ef42edadef659d4cae0aeabed/README.md) | 덱 편성 카드에 손패 디자인 적용 | 덱 편성 · 영어 덱 편성 · SR 필터 · 두 번째 덱 |
 | [55일차](https://github.com/siwoo440/Project-E/blob/a90ce4b8f4e0e76da148baa85d22dfd3355118c3/README.md) | 전투 카드 더미와 소환수 특징 시너지 | 더미와 특징 설명 · 덱과 도감 · 실습 · 전투 및 결과 · 상점 · 자동 모의전 |
 | [56일차](https://github.com/siwoo440/Project-E/blob/640dc6dc1b11ac9112e937f242378829690ed9f5/README.md) | 등급 글자 이미지와 카드 배지 | 덱 편성 · 소환수 도감 · 상점 · 전투 |
-| 57일차 | 소환수 원화 도감과 전장 이미지 | 원화 도감 · 소환수 상세 · 덱 편성 · 손패 · 비네스 드래곤 소환 |
+| [57일차](https://github.com/siwoo440/Project-E/blob/9707101286326f219190a38aab2059b91c52025a/README.md) | 소환수 원화 도감과 전장 이미지 | 원화 도감 · 소환수 상세 · 덱 편성 · 손패 · 비네스 드래곤 소환 |
+| 58일차 | 성운관 상대 편성과 자동 전투 화면 갱신 | 성운관 모의전 · 자동 전투 |
 
 ## Windows 데모 0.1.0 검증
 
