@@ -122,7 +122,7 @@ public sealed partial class Arena // 실제 게임 창의 프레임 버퍼만 �
                 game.Place(0,16);game.Place(0,15);game.Fuse=true;game.Confirm();cutUntil=Time.time+3; // 배치 비용을 실제 차감하여 합체한다.
             }
             if(key=="Auto"){screen="Battle";Begin();game.Place(2,9);game.Place(2,15);game.Confirm();game.Fight.Act();due=Time.time+1.2f;} // 첫 이동 후 자동 전투의 방향을 확인한다.
-            if(key=="Exchange"){selectedStage=2;screen="Battle";game=Match.Create(profile,2,true);picks.Clear();picks.Add(2);} // 첫 일반전의 교환 선택을 나타낸다.
+            if(key=="Exchange"){selectedStage=2;screen="Battle";game=Match.Create(profile,2,true,3636);picks.Clear();picks.Add(2);} // 첫 일반전의 교환 선택을 나타낸다.
             if(key=="HandEN"){screen="Battle";Begin();VerifyInput();Begin();prefs.English=true;} // 조작 검사 뒤 초기 여섯 장을 영문으로 표시한다.
             if(key=="Hand"){screen="Battle";Begin();} // 첫 턴 손패 여섯 장을 확인한다.
             if(key=="Complete"){profile=Walkthrough.Check(message=>Debug.Log(message));screen="Lobby";} // 새 저장으로 네 경기를 통과하고 재접속한 결과를 캡처한다.
