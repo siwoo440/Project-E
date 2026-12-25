@@ -34,6 +34,28 @@ public sealed partial class Arena // 같은 수치와 아이콘을 여러 화면
         Art("Units/"+card.Art,rect,ScaleMode.ScaleToFit); // 원래 비율과 위치를 유지한다.
         GUI.matrix=matrix; // 이후 공격력과 체력은 원래 방향으로 그린다.
     }
+    const float statSpacing=64f; // 720p에서 검과 하트의 중심 간격을 기존 32픽셀의 두 배로 둔다.
+    static GUIStyle statDigits; // 전장 숫자의 글꼴과 왼쪽 정렬 설정을 공유한다.
+    static void UnitStat(float x,float y,string icon,int value) // 아이콘과 현재 능력치를 한 쌍으로 그린다.
+    {
+        Art(icon,new Rect(x,y+2,16,17),ScaleMode.ScaleToFit); // 배경 띠 없이 원본 아이콘의 투명도를 유지한다.
+        if(statDigits==null) // 전장 숫자 전용 스타일을 한 번만 만든다.
+        {
+            statDigits=new GUIStyle{font=GUI.skin.font,fontSize=15,fontStyle=FontStyle.Bold,alignment=TextAnchor.MiddleLeft}; // 한 자리와 두 자리 수의 왼쪽 기준선을 고정한다.
+            statDigits.normal.textColor=Color.white; // 모든 타일에서 숫자 안쪽을 흰색으로 유지한다.
+        }
+        var digits=new Rect(x+19,y,28,21); // 아이콘 오른쪽에서 3픽셀을 띄우고 두 자리까지 표시한다.
+        string text=value.ToString(); // 같은 값을 외곽선과 본문에 사용한다.
+        var previous=GUI.contentColor; // 다른 UI에 적용된 글자색을 기억한다.
+        GUI.contentColor=Color.black; // 밝은 중앙 타일에서도 숫자가 보이도록 얇은 윤곽을 준다.
+        GUI.Label(new Rect(digits.x-1,y,28,21),text,statDigits); // 숫자의 왼쪽 가장자리를 표시한다.
+        GUI.Label(new Rect(digits.x+1,y,28,21),text,statDigits); // 숫자의 오른쪽 가장자리를 표시한다.
+        GUI.Label(new Rect(digits.x,y-1,28,21),text,statDigits); // 숫자의 위쪽 가장자리를 표시한다.
+        GUI.Label(new Rect(digits.x,y+1,28,21),text,statDigits); // 숫자의 아래쪽 가장자리를 표시한다.
+        GUI.contentColor=Color.white; // 윤곽선 안의 숫자를 밝게 그린다.
+        GUI.Label(digits,text,statDigits); // 아이콘 옆에 실제 수치를 표시한다.
+        GUI.contentColor=previous; // 손패와 다른 조작 화면의 글자색을 복원한다.
+    }
     void Piece(Unit u) // 전장에서 유닛의 실제 이동과 타격을 재생한다.
     {
         var fight=game.Fight;var at=Tile(u.Cell); // 유닛의 현재 칸을 읽는다.
@@ -45,8 +67,9 @@ public sealed partial class Arena // 같은 수치와 아이콘을 여러 화면
         }
         var c=GUI.color;if(fight!=null && fight.Victim==u && phase<.45f)GUI.color=new Color(1,.57f,.44f); // 피해 대상을 짧게 강조한다.
         Creature(u.Card,u.Enemy,new Rect(at.x+21,at.y-8,103,72));GUI.color=c; // 원화 비율을 유지해 칸 중앙에 그린다.
-        Fill(new Rect(at.x+37,at.y+61,71,21),u.Enemy?new Color(.5f,.04f,.07f):navy); // 아군과 적을 표식 색으로 구별한다.
-        Art("Icon/Attack",new Rect(at.x+41,at.y+63,16,17));Art("Icon/HP",new Rect(at.x+73,at.y+63,16,17)); // 현재 공격력과 체력을 구별한다.
-        Label(new Rect(at.x+55,at.y+60,20,22),u.Attack.ToString(),14);Label(new Rect(at.x+87,at.y+60,20,22),u.Hp.ToString(),14); // 전투 중 변하는 수치를 사용한다.
+        if(Event.current.type!=EventType.Repaint)return; // 입력 처리 중에는 읽기 전용 수치를 다시 그리지 않는다.
+        float left=at.center.x-(statSpacing+32f)*.5f; // 한 쌍의 기본 폭 32픽셀을 포함해 두 능력치를 유닛 아래 중앙에 둔다.
+        UnitStat(left,at.y+61,"Icon/Attack",u.Attack); // 검 오른쪽에 현재 공격력을 표시한다.
+        UnitStat(left+statSpacing,at.y+61,"Icon/HP",u.Hp); // 하트 오른쪽에 남은 체력을 표시한다.
     }
 }

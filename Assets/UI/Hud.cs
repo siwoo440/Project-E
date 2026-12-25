@@ -3,18 +3,33 @@ using System.Linq; // 상대의 사용 마나를 합산한다.
 public sealed partial class Arena // 게임 상태별로 안내를 전환한다.
 {
     int page; // 네 칸 단위로 편성 목록을 이동한다.
+    const int nameSize=17; // 여섯 글자 경기명도 사선 테두리와 간격을 유지하도록 양쪽 글자 크기를 통일한다.
+    static void Nameplate(Rect panel,bool right,string title) // 양쪽 패널의 같은 기준선에 이름을 맞춘다.
+    {
+        float center=right?panel.xMax-96:panel.xMin+96; // 초상과 사선 테두리 사이의 빈 면을 좌우 대칭으로 잡는다.
+        var area=new Rect(center-62,panel.y+7,124,36); // 이름표 안쪽의 세로 중앙에 한 줄을 배치한다.
+        Ink(area,title,nameSize); // 양쪽 이름에 같은 글꼴과 중앙 정렬을 적용한다.
+    }
     void Hud() // 경기 중 사용하는 상태 정보를 모아 그린다.
     {
-        Art("HUD/Ally",new Rect(94,14,417,93));Art("HUD/Enemy",new Rect(767,14,417,93)); // 양쪽 소환사 패널을 놓는다.
-        Art("Portrait/Lumi",new Rect(0,-15,160,161),ScaleMode.ScaleToFit);Art("Portrait/Student",new Rect(1115,-15,160,161),ScaleMode.ScaleToFit); // 선수 초상화를 양쪽에 배치한다.
-        Ink(new Rect(139,13,94,43),"루미",23);Ink(new Rect(1010,15,133,41),Match.Names[game.Stage-1],15); // 이름과 경기 대상을 알린다.
+        var allyPanel=new Rect(94,14,417,93); // 아군의 이름표와 상태창 위치를 정한다.
+        var enemyPanel=new Rect(1280-allyPanel.xMax,allyPanel.y,allyPanel.width,allyPanel.height); // 같은 여백으로 상대 패널을 배치한다.
+        Art("HUD/Ally",allyPanel); // 아군 패널의 기준 위치를 이름표와 공유한다.
+        Art("HUD/Enemy",enemyPanel); // 상대 패널도 같은 높이와 폭을 유지한다.
+        var portrait=new Rect(-3,-15,160,161); // 이름표 바깥쪽에 아군 초상화를 배치한다.
+        Art("Portrait/Lumi",portrait,ScaleMode.ScaleToFit); // 루미의 초상화 비율을 그대로 유지한다.
+        portrait.x=1280-portrait.xMax; // 긴 경기명과 겹치지 않도록 반대편에도 같은 여백을 둔다.
+        Art("Portrait/Student",portrait,ScaleMode.ScaleToFit); // 상대 초상을 이름표 오른쪽에 표시한다.
+        Nameplate(allyPanel,false,"루미"); // 왼쪽 이름표 중앙에 주인공 이름을 표시한다.
+        Nameplate(enemyPanel,true,Match.Names[game.Stage-1]); // 오른쪽 이름표 중앙에 선택한 경기명을 표시한다.
         Mark(172,68,"HP",game.AllyHp+"/10",82);Mark(276,68,"MP",game.Mp+"/"+(game.MaxMp+game.ManaBonus),88);Mark(392,68,"Deck",game.Hand.DrawPile.Count.ToString()); // 현재 마나와 다음에 뽑을 수량을 확인한다.
         int cost=game.Plans.Where(u=>u.Enemy).Sum(u=>u.Card.Cost); // 상대가 사용한 소환 비용을 계산한다.
         Mark(808,68,"HP",game.EnemyHp.ToString());Mark(896,68,"MP",(game.MaxMp-cost)+"/"+game.MaxMp,87); // 적의 체력과 남은 마나를 표시한다.
         Ink(new Rect(995,60,110,40),game.Enraged?"각성  ATK +1":"STAGE "+game.Stage,15); // 전열 강화 상태를 표시한다.
-        Art("HUD/Turn",new Rect(518,2,244,111));Label(new Rect(538,21,204,48),"TURN "+game.Turn,27); // 현재 턴을 중앙에 크게 표시한다.
+        Art("HUD/Turn",new Rect(518,2,244,111)); // 가운데 턴 표시판을 배치한다.
+        Label(new Rect(538,23,204,48),"TURN "+game.Turn,27); // 장식 아래의 어두운 면 중앙에 현재 턴을 맞춘다.
         string phase=!game.Locked?"배치 단계":!game.Fight.Ended?"자동 전투":game.Finished?"경기 결과":"턴 결과"; // 종료 단계에서 전투 중 문구를 없앤다.
-        Ink(new Rect(540,72,200,34),phase,18); // 전투 진행 단계를 표시한다.
+        Ink(new Rect(540,74,200,34),phase,18); // 아래쪽 밝은 면 중앙에 전투 단계를 맞춘다.
         Fill(new Rect(0,504,1280,216),new Color(.03f,.075f,.2f,.27f)); // 손패 주변의 배경 명도를 조절한다.
         Art("HUD/Roster",new Rect(8,535,263,148)); // 편성 수량을 담는 패널을 배치한다.
         var cards=game.Slots(page);string tip="편성 슬롯    "+(page+1); // 올려 둔 카드가 없을 때의 제목을 정한다.

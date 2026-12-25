@@ -51,7 +51,11 @@ public sealed partial class Arena // 실제 게임 창의 프레임 버퍼만 �
             } // 설정과 일시정지를 동시에 확인한다.
             if(key=="Lesson")Enroll(); // 첫 학습 화면을 확인한다.
             if(key=="Boss"){selectedStage=4;screen="Battle";Begin();game.EnemyHp=3;game.Plans.Clear();game.Turn=3;game.Enemies();} // 체력 절반이 된 카이의 전환을 확인한다.
-            if(key=="Practice"){selectedStage=2;screen="Battle";Begin();} // 열정관의 공개 편성을 검수한다.
+            if(key=="Practice" || key=="Nebula") // 긴 이름을 사용하는 두 일반전의 표시 상태를 따로 확인한다.
+            {
+                selectedStage=key=="Nebula"?3:2; // 열정관 실습전과 성운관 모의전의 실제 이름을 불러온다.
+                screen="Battle";Begin(); // 해당 경기의 기본 배치 상태를 촬영한다.
+            }
             if(key=="Fusion") // 정상 20장 덱의 순서만 바꾸어 합체 상황을 준비한다.
             {
                 screen="Battle";Begin();var hand=game.Hand; // 초반 고정 손패를 받는다.
