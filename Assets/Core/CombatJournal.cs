@@ -9,7 +9,7 @@ public sealed class CombatJournal // 실제 처리 결과를 읽어 전투 요�
     public struct Record // 언어를 바꿔도 현재 행동을 두 언어로 즉시 표시할 수 있다.
     {
         public Unit Actor,Target,Recipient; public int Cell,Damage,Heal; // 대상과 실제 감소량 및 회복량을 기록한다.
-        public bool Moved,Final,Bonus,Defeated,Banished; // 이동, 스킬, 소멸과 쓰러짐을 서로 구분한다.
+        public bool Moved,Final,Bonus,Defeated,Banished,Swapped; // 이동, 스킬, 소멸과 쓰러짐을 서로 구분한다.
     }
     public struct Burst // 시트 행과 재생 시각을 전투 규칙과 분리한다.
     {
@@ -46,7 +46,7 @@ public sealed class CombatJournal // 실제 처리 결과를 읽어 전투 요�
         foreach(var unit in fight.Units) // 실제 전투 인스턴스의 참조를 사용한다.
         {
             before.Add(unit); // 피해 없이 사라진 경우를 구분하기 위해 저장한다.
-            if(!unit.Used && unit.Card.Art=="N-02")ready.Add(unit); // 첫 공격에서만 발동하는 불꽃 장난을 판별한다.
+            if(!unit.Used && (unit.Card.Art=="N-02" || unit.Card.Art=="R-01"))ready.Add(unit); // 두 종류의 최초 공격 강화만 판별한다.
         }
     }
     public void After(HealthTrace trace,bool final,float now) // 체력 표시와 같은 판정 자료를 사용한다.
@@ -61,6 +61,7 @@ public sealed class CombatJournal // 실제 처리 결과를 읽어 전투 요�
         if(!final && (actor==null || !before.Contains(actor)))return; // 이미 사망해 차례가 건너뛰어진 소환수를 무시한다.
         var note=new Record{Actor=actor,Target=final?null:Fight.Victim,Final=final}; // 피격이 무효화된 경우에도 원래 대상을 기록한다.
         if(actor!=null){note.Cell=actor.Cell;note.Moved=actor.Cell!=Fight.From;note.Bonus=ready.Contains(actor) && actor.Used;} // 이동과 첫 스킬 사용을 실제 플래그로 구분한다.
+        if(actor!=null && Fight.ActionBase!=Fight.From){note.Swapped=true;Play(Fight.ActionBase,14,0,18,now);} // 실제로 교대한 경우에만 위치 교환 시트를 재생한다.
         foreach(var delta in trace.Latest) // 한 행동의 회복과 타격을 같은 묶음으로 유지한다.
         {
             if(delta.Delta>0) // 받은 회복량만 적용한다.
@@ -75,7 +76,7 @@ public sealed class CombatJournal // 실제 처리 결과를 읽어 전투 요�
                 else Play(delta.Cell,2,1,24,now); // 일반 타격이나 정산 피해에는 반짝이는 충격파를 표시한다.
             }
         }
-        if(note.Target==null && !note.Moved && note.Heal==0)return; // 대기와 중복 정산은 세 줄 기록을 밀어내지 않는다.
+        if(note.Target==null && !note.Moved && !note.Swapped && note.Heal==0)return; // 대기와 중복 정산은 세 줄 기록을 밀어내지 않는다.
         if(note.Target!=null && note.Damage==0)Play(note.Target.Cell,12,1,12,now); // 공격을 피하거나 전부 막아 체력 변화가 없는 경우를 구분한다.
         Add(note); // 표시할 사건을 하나만 등록한다.
     }

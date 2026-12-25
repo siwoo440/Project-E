@@ -66,6 +66,7 @@ public sealed partial class Arena // 실제 게임 창의 프레임 버퍼만 �
         profile=new Profile{Unlocked=4};selectedStage=1; // 실사용 저장을 열지 않고 새 검수 프로필을 만든다.
         draft=null;prefs=new Options();Time.timeScale=1;screen=key; // 배속과 언어를 기본값으로 되돌린다.
         pauseChoice=PauseChoice.None; // 이전 화면의 경기 중단 요청이 다음 검수에 영향을 주지 않게 한다.
+        routeTest=-1; // 이전 경로 검수의 가상 포인터가 남지 않게 한다.
         inspectTest=0; // 카드 안내 검수 상태를 장면마다 비운다.
         filter=0;query="";saveError="";replace=false;exitPrompt=false; // 검색·등급·확인 창을 초기화한다.
         game=null;page=0;drag=-1;picks.Clear(); // 이전 경기와 교환 선택을 비운다.
@@ -144,6 +145,7 @@ public sealed partial class Arena // 실제 게임 창의 프레임 버퍼만 �
             if(key=="CardTip" || key=="UnitTip"){screen="Battle";Begin();game.Place(0,9);game.Place(1,8);inspectTest=key=="CardTip"?1:-1;} // 배치 전후의 마나와 강화된 수치를 비교한다.
             if(key=="Health" || key=="Healing")HealthFrame(key=="Healing"); // 실제 피격과 자가 회복 직후의 두 상태를 확인한다.
             if(key=="Skills" || key=="SkillsEN")SkillFrame(key=="SkillsEN"); // 상태 표식과 최근 세 행동을 한국어와 영어로 확인한다.
+            if(key=="StepHint" || key=="AttackHint" || key=="DragHint")PathReview(key); // 이동과 공격, 배치 전 경로를 각각 확인한다.
             if(key=="Battle"){Begin();game.Place(2,9);game.Place(2,15);} // 실제 배치 규칙으로 두 기를 놓는다.
             yield return null;yield return null;yield return new WaitForEndOfFrame(); // 글꼴과 사용자 인터페이스가 그려지길 기다린다.
             yield return new WaitForSecondsRealtime(.4f);yield return new WaitForEndOfFrame(); // 그래픽 장치가 초기화될 때까지 기다린다.

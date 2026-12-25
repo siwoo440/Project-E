@@ -21,6 +21,7 @@ public sealed partial class Combat // 행동을 한 번에 하나씩 수행한�
                 actor.Used=true;var partner=Units.FirstOrDefault(u=>u.Enemy==actor.Enemy && Board.Distance(u.Cell,actor.Cell)==1); // 발동은 한 번만 허용한다.
                 if(partner!=null){int cell=partner.Cell;partner.Cell=actor.Cell;actor.Cell=cell;changed=true;} // 점유 칸을 두 기가 함께 교체한다.
             }
+            ActionBase=actor.Cell; // 교대 효과 이후의 실제 행동 출발지를 기록한다.
             var target=Target(actor); // 행동 직전 공격 대상을 다시 찾는다.
             if(target==null) changed|=Step(actor); // 공격할 대상이 없으면 이동한다.
             else // 공격 대상을 찾았다면 한 번만 타격한다.

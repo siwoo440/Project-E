@@ -17,11 +17,13 @@ public sealed partial class Arena // 카드를 선택하고 전장으로 이동�
         var rect=new Rect(-35,-35,70,70);PushArrow(rect,navy,10);PushArrow(rect,gold,5); // 표시된 유닛을 가리지 않게 출발 칸에 표시한다.
         GUI.matrix=matrix; // 전장 좌표를 복구한다.
     }
+    Vector2 BattlePointer=>capturing && routeTest>=0?Tile(routeTest).center:Event.current.mousePosition; // 실제 입력을 변경하지 않고 검수 시에만 가상 위치를 전달한다.
     partial void Overlay() // 배치 상태를 갱신하고 그린다.
     {
         if(Menu()) return; // 선택 화면에서는 배치를 막는다.
         if(game==null) Begin(); // 첫 전투를 준비한다.
         if(!game.Hand.Ready){Exchange();return;} // 교환 전 배치와 턴 종료를 막는다.
+        var pointer=BattlePointer; // 모든 전장 처리가 같은 논리 좌표를 읽는다.
         var input=Event.current; // 화면 좌표를 게임의 기준 좌표로 받는다.
         if(Handle(input.type,input.mousePosition,input.button,input.keyCode))input.Use(); // 실제 입력과 검수에 동일한 처리를 사용한다.
         Hud(); // 카드를 그리기 전에 아래쪽 배경을 처리한다.
@@ -33,15 +35,16 @@ public sealed partial class Arena // 카드를 선택하고 전장으로 이동�
         }
         for(int i=0;i<Board.Count;i++) // 각 칸에서 놓기와 취소를 판정한다.
         {
-            if(draft!=null || !Tile(i).Contains(evt.mousePosition)) continue; // 커서 아래의 칸만 검사한다.
+            if(draft!=null || !Tile(i).Contains(pointer)) continue; // 커서 아래의 칸만 검사한다.
             if(game.CanPlace(drag,i)) Art("Tile/AllyActive",Tile(i)); // 가능한 배치만 강조한다.
         }
         Unit ghost=null; // 놓을 칸의 유닛을 임시 생성한다.
-        for(int i=0;i<Board.Count;i++) if(Tile(i).Contains(evt.mousePosition) && game.CanPlace(drag,i)) ghost=new Unit(held[drag],i); // 배치 가능한 칸에서만 예측한다.
+        for(int i=0;i<Board.Count;i++) if(Tile(i).Contains(pointer) && game.CanPlace(drag,i)) ghost=new Unit(held[drag],i){PlanId=-1}; // 배치 가능한 칸에서만 예측한다.
         var view=game.Locked?game.Fight.Units:game.Preview(ghost); // 이번 프레임의 예상 위치를 한 번 계산한다.
         if(!game.Locked && drag<0)foreach(var unit in view)DrawDisplacement(unit); // 교란으로 이동한 아군의 출발지를 표시한다.
         statusHint=null; // 이번 프레임에 가리킨 표식만 다시 찾는다.
         foreach(var u in view) Piece(u); // 실제 또는 가상 배치의 유닛과 수치를 표시한다.
+        PathHint(view,ghost); // 다른 유닛의 선행 행동을 반영한 첫 이동과 공격을 표시한다.
         if(drag>=0 && drag<held.Count && ghost==null)Creature(held[drag],false,new Rect(evt.mousePosition.x-38,evt.mousePosition.y-36,76,72)); // 배치 범위 밖에서도 선택한 대상을 따라 그린다.
         DrawSkills(); // 타격과 회복을 먼저 그리고 그 위에 실제 숫자를 놓는다.
         HealthNumbers(); // 정산과 합체 안내가 나오기 전에 소환수의 체력 변화를 표시한다.

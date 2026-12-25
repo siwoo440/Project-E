@@ -23,9 +23,11 @@ public sealed partial class Arena // 전투를 멈추지 않고 양 진영의 �
             Fill(new Rect(9,y,3,74),tone); // 전장 체력 막대와 같은 소속을 나타낸다.
             GUI.contentColor=tone;Label(new Rect(13,y+2,105,22),entry.Final?(en?"End effect":"종료 효과"):ShortUnit(actor),13); // 능력을 실행한 주체를 적는다.
             string verb=entry.Banished?(en?"Banished":"소멸"):entry.Bonus?(en?"Flame trick":"불꽃 장난"):target!=null?(en?"Attack":"공격"):entry.Moved?(en?"Move":"이동"):(en?"Heal":"회복"); // 실제 실행한 행동만 이름을 붙인다.
-            if(entry.Heal>0)verb=(entry.Recipient==actor?verb:ShortUnit(entry.Recipient))+"  +"+entry.Heal; // 제삼자 회복은 효과를 받은 소환수의 이름에 회복량을 붙인다.
+            if(entry.Bonus && actor.Card.Art=="R-01")verb=en?"Power hit":"강타"; // 블레이즈 워리어의 첫 공격을 퍼피와 구분한다.
+            if(entry.Swapped)verb=target!=null?(en?"Swap + hit":"교대 후 공격"):(en?"Swap":"위치 교환"); // 실제 위치 변화가 있으면 교대를 명시한다.
+            if(entry.Heal>0)verb=(entry.Recipient==actor?(en?"Heal":"회복"):ShortUnit(entry.Recipient))+"  +"+entry.Heal; // 제삼자 회복은 효과를 받은 소환수의 이름에 회복량을 붙인다.
             GUI.contentColor=entry.Heal>0?new Color(.55f,1,.66f):Color.white;Label(new Rect(13,y+24,105,23),verb,13); // 회복이 일어난 행동을 초록색으로 분리한다.
-            string detail=target!=null?ShortUnit(target):entry.Moved?"("+Board.X(entry.Cell)+", "+Board.Y(entry.Cell)+")":ShortUnit(entry.Recipient); // 대상 또는 이동 좌표를 구분한다.
+            string detail=target!=null?ShortUnit(target):entry.Moved || entry.Swapped?"("+Board.X(entry.Cell)+", "+Board.Y(entry.Cell)+")":ShortUnit(entry.Recipient); // 대상 또는 이동 좌표를 구분한다.
             if(target!=null && !entry.Banished)detail+=entry.Damage==0?(en?"  0":"  무효"):"  -"+entry.Damage; // 실제 차감한 양이나 방어된 결과를 드러낸다.
             GUI.contentColor=entry.Defeated?new Color(1,.67f,.54f):Color.white;Label(new Rect(13,y+46,105,24),detail,12); // 쓰러진 대상의 마지막 피해량을 남긴다.
         }
