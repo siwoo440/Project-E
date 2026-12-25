@@ -34,12 +34,15 @@ public sealed partial class Arena // 전투 시간과 입력을 동시에 정지
     {
         drag=-1; // 설정을 열 때 들고 있는 카드를 내려놓는다.
         pauseChoice=PauseChoice.None; // 새 메뉴를 열거나 닫을 때 이전의 확인 상태를 버린다.
+        videoOpen=false;if(open)videoPicked=false; // 상위 설정을 새로 열면 하위 메뉴의 임시 선택을 초기화한다.
         if(open){draft=prefs.Copy();Time.timeScale=0;return;} // 전투 행동과 컷인 시간을 정지한다.
         if(save && draft!=null) // 확인한 경우에만 적용한다.
         {
             prefs=draft; // 선택한 언어와 속도를 반영한다.
             if(!capturing){PlayerPrefs.SetString("options",JsonUtility.ToJson(prefs));PlayerPrefs.Save();} // 진행 저장과 별도로 유지한다.
+            if(!capturing && videoPicked)ApplyDisplay(prefs.Video); // 검수에서는 저장과 화면 변경을 모두 막고 일반 확인에서만 실제 옵션을 적용한다.
         }
+        videoPicked=false; // 적용 또는 취소를 마친 상태를 다음 메뉴로 넘기지 않는다.
         draft=null;Time.timeScale=screen=="Battle"?prefs.Rate:1;ApplyAudio(prefs); // 원래 설정으로 취소하거나 확정한 상태로 복귀한다.
     }
     int Volume(int y,string name,int amount) // 백분율을 변경한다.
@@ -51,7 +54,7 @@ public sealed partial class Arena // 전투 시간과 입력을 동시에 정지
     void OptionsMenu() // 설정창 외의 입력을 막는다.
     {
         var e=Event.current; // 단축키를 메뉴와 전투가 함께 사용한다.
-        if(e.type==EventType.KeyDown && e.keyCode==KeyCode.Escape){PauseEscape();e.Use();} // 취소가 기본 동작이다.
+        if(e.type==EventType.KeyDown && e.keyCode==KeyCode.Escape){if(videoOpen)CloseDisplay(false);else PauseEscape();e.Use();} // 취소가 기본 동작이다.
         if(draft==null) // 평상시에는 하나의 버튼만 보인다.
         {
             if(screen=="Battle") // 현재 턴을 유지하고 일시정지한다.
@@ -63,10 +66,13 @@ public sealed partial class Arena // 전투 시간과 입력을 동시에 정지
         }
         Fill(new Rect(0,0,1280,720),new Color(.01f,.04f,.12f,.64f)); // 배경과 메뉴를 구분한다.
         if(CanInterrupt && pauseChoice!=PauseChoice.None){PauseConfirm();return;} // 확인창 아래의 설정을 조작할 수 없게 한다.
+        if(videoOpen){DisplayMenu();return;} // 화면 설정에 들어가면 아래쪽 메뉴 입력을 차단한다.
         Art("Frame/Panel",new Rect(313,51,654,618)); // 설정판을 배치한다.
         Art("Control/Tab",new Rect(399,86,479,64));Label(new Rect(401,86,452,64),screen=="Battle"?"일시정지   ·   설정":"설정",25); // 현재 정지 상태를 명시한다.
         draft.Master=Volume(172,"전체 음량",draft.Master);draft.Music=Volume(227,"배경 음악",draft.Music);draft.Sfx=Volume(282,"효과음",draft.Sfx); // 세 채널의 음량을 선택한다.
-        if(Button(new Rect(423,336,427,56),draft.Mute?"음소거 ON":"음소거 OFF",17))draft.Mute=!draft.Mute; // 전체 소리를 끄거나 켠다.
+        if(Button(new Rect(402,336,224,56),draft.Mute?"음소거 ON":"음소거 OFF",17))draft.Mute=!draft.Mute; // 전체 소리를 끄거나 켠다.
+        string displayTitle=prefs.English?"Display":"화면 설정"; // 이미 적용된 언어를 기준으로 진입 버튼을 표시한다.
+        if(Button(new Rect(643,336,224,56),displayTitle+(videoPicked?"  *":""),17)){OpenDisplay();return;} // 선택한 값이 상위 확인을 기다리는 동안 별표를 붙인다.
         ApplyAudio(draft); // 슬라이더 변경을 미리 듣는다.
         Ink(new Rect(363,404,168,50),"전투 속도",17); // 전투 중에만 적용할 배속을 알린다.
         for(int i=0;i<speeds.Length;i++) // 1배, 1.5배, 2배를 선택한다.

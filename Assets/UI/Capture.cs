@@ -65,6 +65,7 @@ public sealed partial class Arena // 실제 게임 창의 프레임 버퍼만 �
     {
         profile=new Profile{Unlocked=4};selectedStage=1; // 실사용 저장을 열지 않고 새 검수 프로필을 만든다.
         draft=null;prefs=new Options();Time.timeScale=1;screen=key; // 배속과 언어를 기본값으로 되돌린다.
+        videoOpen=videoPicked=false; // 화면 설정을 촬영한 뒤 다른 검수 화면으로 상태를 넘기지 않는다.
         pauseChoice=PauseChoice.None; // 이전 화면의 경기 중단 요청이 다음 검수에 영향을 주지 않게 한다.
         routeTest=-1; // 이전 경로 검수의 가상 포인터가 남지 않게 한다.
         inspectTest=0; // 카드 안내 검수 상태를 장면마다 비운다.
@@ -157,6 +158,7 @@ public sealed partial class Arena // 실제 게임 창의 프레임 버퍼만 �
                 game=Match.Create(profile,selectedStage,false,49); // 같은 시드로 한국어와 영어 화면을 재현한다.
             }
             if(key=="Balance" || key=="BalanceEN"){prefs.English=key=="BalanceEN";InspectBalance(42);} // 실제 216경기의 검수 결과를 두 언어로 확인한다.
+            if(key=="Video" || key=="VideoEN" || key=="VideoDefault" || key=="DisplaySettings")VerifyDisplay(key); // 화면 선택과 취소를 검증한 뒤 임시 선택만 촬영한다.
             if(key=="Battle"){Begin();game.Place(2,9);game.Place(2,15);} // 실제 배치 규칙으로 두 기를 놓는다.
             yield return null;yield return null;yield return new WaitForEndOfFrame(); // 글꼴과 사용자 인터페이스가 그려지길 기다린다.
             yield return new WaitForSecondsRealtime(.4f);yield return new WaitForEndOfFrame(); // 그래픽 장치가 초기화될 때까지 기다린다.

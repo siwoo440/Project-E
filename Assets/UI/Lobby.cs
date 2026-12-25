@@ -10,7 +10,7 @@ public sealed partial class Arena // 타이틀과 아카데미 로비를 연결�
         {
             var file=Path.Combine(Application.streamingAssetsPath,name+".png"); // 게임 폴더의 이미지를 선택한다.
             if(!File.Exists(file))return null; // 누락된 리소스로 진행을 중단하지 않는다.
-            image=new Texture2D(2,2);image.LoadImage(File.ReadAllBytes(file),true);cache.Add(name,image); // 실제 크기로 로드하고 CPU 복제본을 해제한다.
+            image=new Texture2D(2,2);image.LoadImage(File.ReadAllBytes(file),true);image.filterMode=artworkFilter;cache.Add(name,image); // 이후 읽는 원화에도 확인한 필터 방식을 적용한다.
         }
         return image; // 그림 전체와 개별 애니메이션 프레임이 같은 데이터를 읽는다.
     }

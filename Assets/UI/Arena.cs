@@ -12,6 +12,7 @@ public sealed partial class Arena : MonoBehaviour // 전투 장면의 화면과 
         NumberText.Load(korean,capturing); // 번들에 포함된 숫자 글꼴과 대체 글꼴을 등록한다.
         AudioSetup(); // 촬영 음소거를 첫 프레임부터 유지한다.
         Application.targetFrameRate=60; // 기본 프레임 속도를 설정한다.
+        if(!capturing)ApplyDisplay(prefs.Video); // 일반 실행에서만 이미 확인한 화면 선택을 복원한다.
     }
     static Rect Tile(int i) => new Rect(132+(Board.X(i)-1)*145,127+(Board.Y(i)-1)*85,145,85); // 전장의 칸을 논리 화면 좌표에 대응시킨다.
     static void Fill(Rect r,Color color) // 지정한 영역에 단색 배경을 표시한다.
