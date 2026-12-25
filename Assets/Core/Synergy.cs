@@ -1,7 +1,7 @@
 using System.Linq; // 진영별 장수를 계산한다.
 public sealed partial class Profile // 덱 미리보기에 쓰이는 수치를 정의한다.
 {
-    public static readonly string[] Factions={"열정관","성운관","해류관","유산관"}; // 진영의 표시 순서를 고정한다.
+    public static readonly string[] Factions=CardCatalog.Teams; // 검증과 편성 표시에 공통 진영 목록을 사용한다.
     public double Average => Deck.Length==0?0:Deck.Average(id=>Card.Get(id).Cost); // 빈 덱의 평균 비용은 0으로 취급한다.
     public static int Level(int copies) => copies>=4?2:copies>=2?1:0; // 두 단계 문턱을 한곳에서 판정한다.
     public int Tier(string name) => Level(Deck.Count(id=>Card.Get(id).Faction==name)); // 덱의 중복 장수를 포함한다.

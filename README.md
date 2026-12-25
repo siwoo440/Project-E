@@ -132,6 +132,10 @@ Esc로 일시정지한 뒤 같은 경기 재시작 또는 로비 복귀를 고�
 
 ![영문 상점](Docs/Screenshots/ShopEN.png)
 
+### 카드 데이터와 능력 설명 통합
+
+카드 ID와 등급, 능력치 및 한·영 설명을 카드 목록에서 함께 관리합니다. 목록을 읽을 때 중복 ID와 잘못된 비용·진영을 검사합니다.
+
 ## 게임 화면
 
 Unity의 Battle 장면에서 게임 상태에 따라 아래 화면으로 전환합니다.
@@ -318,7 +322,8 @@ Unity의 Battle 장면에서 게임 상태에 따라 아래 화면으로 전환�
 | [44일차](https://github.com/siwoo440/Project-E/blob/a3f880a7aeead5bbd71523c428fcc9a9a2bddbbd/README.md) | 직접 조작하는 소환 실습 | 첫 배치 · 두 번째 소환 · 밀어내기 · 배치 취소 실습 · 시너지 실습 |
 | [45일차](https://github.com/siwoo440/Project-E/blob/3f54e38b23334132e5570c073f81b7bb7d5ddb1e/README.md) | 경기별 상대 편성과 보상 미리보기 | 경기 선택 · 해금 조건 · 고정 덱 안내 |
 | [46일차](https://github.com/siwoo440/Project-E/blob/4d79de3a125aaf7b4a1f660972826a180e31a216/README.md) | 승패에 따른 결과와 실제 지급 보상 표시 | 경기 결과 · 보스전 승리 · 일반전 패배 · 카드 첫 보상 · 영문 결과 |
-| 47일차 | 골드 상점과 인장 교환 | 로비 · 1막 완료 · 단품 상점 · 일반 팩 · 결제 확인 · 영문 상점 |
+| [47일차](https://github.com/siwoo440/Project-E/blob/5f531ff554bc7a9541e5abffe2a90542bd5bff2e/README.md) | 골드 상점과 인장 교환 | 로비 · 1막 완료 · 단품 상점 · 일반 팩 · 결제 확인 · 영문 상점 |
+| 48일차 | 카드 데이터와 능력 설명 통합 | 화면 변경 없음 |
 
 ## Windows 데모 0.1.0 검증
 

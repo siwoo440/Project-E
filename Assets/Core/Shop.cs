@@ -6,7 +6,7 @@ using System.Globalization; // 표시 언어와 관계없이 동일한 소수점
 public enum ShopGoods { Normal, Rare, Pack, TeamPack, Seal, SuperRare, Legendary } // 단품과 팩 및 인장 교환을 분리한다.
 public sealed class ShopOffer // 구매를 검토할 당시의 상품과 가격을 고정한다.
 {
-    static readonly string[] Grades={"N","R","SR","SSR"}; // 낮은 등급부터 확률을 나열한다.
+    static readonly string[] Grades=CardCatalog.Grades; // 카드 검사와 추첨에 같은 등급 순서를 사용한다.
     static readonly int[] Weights={60,25,12,3}; // 기획서의 기본 카드 추첨 가중치를 사용한다.
     readonly Card[][] pool; // 등급별 후보를 한 번만 나눈다.
     readonly int weight; // 실제 후보가 있는 등급의 합산 가중치를 기록한다.
